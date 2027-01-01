@@ -639,7 +639,7 @@ namespace MoonshineQuestTest {
 
         private static string NormWords(string s) {
             if (string.IsNullOrEmpty(s)) return "";
-            s = Regex.Replace(s.ToLowerInvariant(), @"[^a-z0-9\s]", " ");
+            s = Regex.Replace(s.ToLowerInvariant(), @"[^\p{L}\p{N}\s]", " ");
             return Regex.Replace(s, @"\s+", " ").Trim();
         }
 

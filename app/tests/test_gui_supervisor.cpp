@@ -336,6 +336,11 @@ TEST_CASE("command: an API's key goes in the environment and nowhere on the comm
     settings.autopilot = false;
     CHECK(has_arg(engine_command(paths, settings, key), "--no-autopilot"));
     settings.autopilot = true;
+    // Ambient wildlife is on by default and only emits --no-wildlife when disabled.
+    CHECK_FALSE(has_arg(engine_command(paths, settings, key), "--no-wildlife"));
+    settings.wildlife = false;
+    CHECK(has_arg(engine_command(paths, settings, key), "--no-wildlife"));
+    settings.wildlife = true;
 
     // No key is an empty one said out loud: a key in the environment the window was itself
     // started from is not the player's.

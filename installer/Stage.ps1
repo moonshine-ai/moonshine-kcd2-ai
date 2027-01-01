@@ -634,7 +634,7 @@ Write-Output "installer: $out"
 # unpacked Steam Workshop folder (workshop\moonshine_names\), built from the exact verified,
 # version-stamped mod folder staged above so both Tier 1 and Tier 2 ship from one release run.
 Step 'tier 1 mod (NexusMods + Steam Workshop)'
-& $Python (Join-Path $Repo 'scripts\package_tier1.py') --mod-dir (Join-Path $pkg 'mod\moonshine_names') --version $Version --out-dir $out --require-voice
+& $Python (Join-Path $Repo 'scripts\package_tier1.py') --mod-dir (Join-Path $pkg 'mod\moonshine_names') --version $Version --out-dir $out --require-voice --voice-packs all
 if ($LASTEXITCODE -ne 0) { Fail "package_tier1.py failed ($LASTEXITCODE)" }
 
 # The installer into the publish tree, and its hash into the published manifest. The same

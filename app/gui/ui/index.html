@@ -73,6 +73,29 @@
         </div>
         <small id="root-found"></small>
       </label>
+      <label class="field">
+        <span>Language</span>
+        <select id="set-language">
+          <option value="">Auto (match KCD2)</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch (German)</option>
+          <option value="cs">Čeština (Czech — typing only)</option>
+          <option value="fr">Français (French — typing only)</option>
+          <option value="es">Español (Spanish)</option>
+          <option value="ja">日本語 (Japanese)</option>
+          <option value="it">Italiano (Italian — typing only)</option>
+          <option value="pl">Polski (Polish — typing only)</option>
+          <option value="pt-BR">Português (Brasil — typing only)</option>
+          <option value="ko">한국어 (Korean — typing only)</option>
+          <option value="zh-Hans">简体中文 (Simplified Chinese)</option>
+          <option value="zh-Hant">繁體中文 (Traditional Chinese)</option>
+          <option value="ru">Русский (Russian — typing only)</option>
+          <option value="uk">Українська (Ukrainian — typing only)</option>
+          <option value="tr">Türkçe (Turkish — typing only)</option>
+          <option value="vi">Tiếng Việt (Vietnamese)</option>
+        </select>
+        <small>Voice input is enabled for languages with Moonshine streaming STT; other languages use typing.</small>
+      </label>
       <label class="check"><input type="checkbox" id="set-launch"><span>Start the game when I press Play</span></label>
       <label class="check"><input type="checkbox" id="set-autostart"><span>Press Play for me when Moonshine opens</span></label>
 
@@ -131,6 +154,7 @@
       <details class="more">
         <summary>Advanced</summary>
         <label class="check"><input type="checkbox" id="set-autopilot"><span>On-foot autopilot travel <small>Open the Map outdoors, point anywhere, and press A or E ("Walk here") to walk along paths automatically.</small></span></label>
+        <label class="check"><input type="checkbox" id="set-wildlife"><span>Ambient Bohemian wildlife <small>Adds native butterflies, moths, dragonflies, damselflies, and squirrels.</small></span></label>
         <label class="check"><input type="checkbox" id="set-experimental"><span>Enable experimental quests <small>Every quest in the mod can be offered, not only the finished stories. The unfinished ones may not play through. Takes effect when the game next loads a save.</small></span></label>
         <label class="check"><input type="checkbox" id="set-male-dance-bias"><span>Male NPCs hesitate to dance <small>When on, most male NPCs decline dance requests unless drinking or friendly comrades. Turn off to let male NPCs accept dances by the same rules as everyone else.</small></span></label>
         <label class="field">

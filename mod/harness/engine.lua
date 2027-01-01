@@ -1034,7 +1034,20 @@ function Engine.installGlobals()
             function e:SetAvailable(v) self.available = v end
             function e:OnReset() self.resetCount = (self.resetCount or 0) + 1 end
             function e:OnPropertyChange() self.propChangeCount = (self.propChangeCount or 0) + 1 end
-            function e:RenderShadow(on) self.castsShadow = (on == true) end
+            -- Faithfully model KCD2 WHGame.dll `0x37cc5dc` (`CScriptBind_Entity::RenderShadow`):
+            -- 1-arg `ent:RenderShadow(false)` leaves `iSlot = -1`, which takes the `orq $0x40000008`
+            -- branch and turns shadow casting ON! Only 2-arg `ent:RenderShadow(false, 0)` (`iSlot == 0`)
+            -- clears `ERF_CASTSHADOWMAPS` (`andq $-9`).
+            function e:RenderShadow(on, iSlot)
+                local slot = (iSlot ~= nil) and tonumber(iSlot) or -1
+                if slot == -1 or slot == 1 then
+                    self.castsShadow = true
+                elseif slot == 0 then
+                    self.castsShadow = false
+                else
+                    self.castsShadow = (on == true or on == 1)
+                end
+            end
             function e:GetFlags() return self.entityFlags end
             function e:SetFlags(mask, mode)
                 local m = tonumber(mask) or 0
@@ -1575,6 +1588,11 @@ function Engine.reset()
         Moonshine.bflyLastPlayerPos = nil
         Moonshine.bflyLastPlayerAt = 0
         Moonshine.bflyPlayerSpeed = 0
+    end
+    if Moonshine.CleanupAllWildlife then
+        Moonshine.CleanupAllWildlife("harness reset")
+        Moonshine.wlifeTickRunning = false
+        Moonshine.wlifeSeq = 0
     end
     if Moonshine.CleanupWorldLadders then Moonshine.CleanupWorldLadders(true) end
     for _, v in ipairs(Moonshine.danceVenues or {}) do v.paidUntil = nil end

@@ -121,12 +121,14 @@ struct Persona {
 extern const std::string_view kSpeaking;
 
 // What every NPC's system message begins with, and therefore what the backend is
-// being asked to keep: the world, then the rules above. Exposed so a test can assert
+// being asked to keep: the world, then the rules above (plus the target language
+// directive when speaking a non-English language). Exposed so a test can assert
 // the sharing rather than trust it, and so the app can prefill it at start-up.
-std::string shared_prefix(std::string_view world);
+std::string shared_prefix(std::string_view world, std::string_view language = "en");
 
 // The system message for one NPC: the shared prefix, then their sheet.
-std::string system_prompt(std::string_view world, const Persona& persona);
+std::string system_prompt(std::string_view world, const Persona& persona,
+                          std::string_view language = "en");
 
 // What the player's turn says when they have not said anything yet: the NPC speaks
 // first, so something has to tell the model that. Left empty, the model is handed a
@@ -146,7 +148,8 @@ extern const std::string_view kApproachedAgain;
 std::vector<Message> conversation(std::string_view world,
                                   const Persona& persona,
                                   const std::vector<Message>& history,
-                                  std::string_view said);
+                                  std::string_view said,
+                                  std::string_view language = "en");
 
 }  // namespace moonshine
 

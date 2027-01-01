@@ -92,9 +92,12 @@ if [[ -z "${audio_dir:-}" && -f "$out/Data/moonshine_names.pak" ]]; then
     fi
 fi
 
+tr_args=()
+[[ -d build/translations ]] && tr_args+=(--translations-dir build/translations)
+
 ./mod/build/kcd2modgen --db "$db" --out "$out" --dialogue \
     --assets "$assets" --assets-text mod/assets/text.tsv \
-    "${manifest_args[@]}" \
+    "${tr_args[@]}" "${manifest_args[@]}" \
     | sed 's/^/  /'
 
 # What this folder was built from: a hash of every tracked file the build reads, so that

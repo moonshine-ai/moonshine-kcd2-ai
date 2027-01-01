@@ -72,13 +72,13 @@ case("bfly_meadow_spawn_flight_and_startle", function(E, M, check)
 	E.advance(durMs)
 	check(b1.state == "perched" or b1.state == "hover_feed", "butterfly should land after Bezier flight, got " .. tostring(b1.state))
 
-	-- Startle liftoff when Henry draws a weapon right beside a perched butterfly
+	-- Startle liftoff when Henry draws a weapon within 1.0 m of a perched butterfly
 	b1.state = "perched"
 	b1.stateUntil = M.Now() + 30.0
-	player:SetWorldPos({ x = b1.pos.x, y = b1.pos.y - 1.1, z = b1.pos.z - 0.3 })
+	player:SetWorldPos({ x = b1.pos.x, y = b1.pos.y - 0.7, z = b1.pos.z - 0.3 })
 	player.human:DrawWeapon()
 	E.advance(120)
-	check(b1.state == "flying", "drawing weapon within 1.85m must startle perched butterfly into flight")
+	check(b1.state == "flying", "drawing weapon within 1.0m must startle perched butterfly into flight")
 	player.human:HolsterWeapon()
 
 	-- Any rain (including light drizzle `0.02` and moderate `0.26` KCD2 showers, even mid-tick
@@ -691,32 +691,36 @@ case("bfly_shared_ambient_entity_cap_and_furthest_fade_out", function(E, M, chec
 	check(M.AmbientActiveCount() == 5, "expected 5 active ambient wildlife entities at cap")
 	check(not frogRec.fadingOut and not snakeRec.fadingOut, "no entities should fade while <= 5")
 
-	-- Spawn 2 closer creatures at 2.5m and 1.8m: the 2 FURTHEST (`frogFar` at 18m and `snakeMid` at 14m)
-	-- must immediately begin fading out, cloning their slot-0 material and ramping opacity down!
+	-- Spawn 2 closer butterflies at 2.5m and 1.8m: because butterflies/moths have the lowest priority,
+	-- the 2 furthest BUTTERFLIES (`b9` at 9m and `b6` at 6m) must fade out first while the higher-priority
+	-- frog (18m) and grass snake (14m) stay active!
 	local b25 = M.BflySpawnOne("red_admiral", { code = "C", x = 500.0, y = 502.5, z = 40.0, topZ = 40.8 }, M.Now())
 	local b18 = M.BflySpawnOne("common_blue", { code = "H", x = 500.0, y = 501.8, z = 40.0, topZ = 40.6 }, M.Now())
 	check(b25 ~= nil and b18 ~= nil, "spawned two closer butterflies")
 	check(M.AmbientActiveCount() == 5, "non-fading active count must never exceed 5")
-	check(frogRec.fadingOut == true and snakeRec.fadingOut == true,
-		"the two furthest entities (18m frog, 14m grass_snake) must be chosen to fade out")
-	check(not b9.fadingOut and not b6.fadingOut and not b4.fadingOut and not b25.fadingOut and not b18.fadingOut,
-		"closer 5 entities must remain active without fading")
-	check(frogFar.matCloned == 0, "fading entity must CloneMaterial(0) before adjusting opacity")
+	check(b9.fadingOut == true and b6.fadingOut == true,
+		"the two furthest low-priority butterflies (9m, 6m) must be chosen to fade out first")
+	check(not frogRec.fadingOut and not snakeRec.fadingOut and not b4.fadingOut and not b25.fadingOut and not b18.fadingOut,
+		"higher-priority wildlife (frog, grass_snake) and closer 3 butterflies/moths must remain active")
+	check(b9.ent.matCloned == 0, "fading entity must CloneMaterial(0) before adjusting opacity")
 
 	-- Advance mid-fade (200 ms into 450 ms fade): opacity should be strictly between 0 and 1, entity still smoothly visible
+	local b9Name, b6Name = b9.name, b6.name
 	E.advance(200)
-	local midOpacity = frogFar:GetMaterialFloat(0, 0, "opacity")
+	local midOpacity = b9.ent:GetMaterialFloat(0, 0, "opacity")
 	check(midOpacity > 0.10 and midOpacity < 0.90,
 		string.format("expected mid-fade opacity in (0.10..0.90), got %.2f", midOpacity))
-	check(System.GetEntityByName("mn_frog_ent_1") ~= nil, "fading entity still present mid-fade")
+	check(System.GetEntityByName(b9Name) ~= nil, "fading entity still present mid-fade")
 
-	-- Advance past 450 ms fade duration: both furthest entities must be completely removed from the world!
+	-- Advance past 450 ms fade duration: both furthest butterflies must be completely removed from the world!
 	E.advance(350)
-	check(System.GetEntityByName("mn_frog_ent_1") == nil and System.GetEntityByName("mn_snake_ent_1") == nil,
+	check(System.GetEntityByName(b9Name) == nil and System.GetEntityByName(b6Name) == nil,
 		"furthest faded-out entities must disappear and be removed after ~0.45s")
 	local activeAfter, totalAfter = M.AmbientActiveCount()
 	check(activeAfter == 5 and totalAfter == 5,
 		string.format("pool must settle to exactly 5 total entities, got active=%d total=%d", activeAfter, totalAfter))
+	M.BflyRemoveEntity(frogFar)
+	M.BflyRemoveEntity(snakeMid)
 
 	-- 2. Live wl1 wall-torch scenario: 5 moths are initially occupied at distant lamps (11..16 m behind Henry)
 	--    and NPC villagers' torches; Henry turns off his own torch and faces a wall-mounted torch 1.1 m ahead.
@@ -793,6 +797,10 @@ case("bfly_two_sided_dorsal_and_ventral_wing_materials", function(_, M, check)
 			local spec2 = string.match(txt, 'Name="SubMtl2"[^>]-Specular="([^"]+)"')
 			check(spec2 == "0,0,0",
 				slug .. " SubMtl2 must set Specular=\"0,0,0\" so f90 grazing sky Fresnel stays 0 at middle distance, got " .. tostring(spec2))
+			local mf1 = tonumber(string.match(txt, 'Name="SubMtl1"[^>]-MtlFlags="(%d+)"'))
+			local mf2 = tonumber(string.match(txt, 'Name="SubMtl2"[^>]-MtlFlags="(%d+)"'))
+			check(mf1 ~= nil and (mf1 % 64) >= 32 and mf2 ~= nil and (mf2 % 64) >= 32,
+				slug .. " SubMtl1/SubMtl2 MtlFlags must set MTL_FLAG_NOSHADOW (0x20 = 32), got " .. tostring(mf1) .. "/" .. tostring(mf2))
 			local ind2 = tonumber(string.match(txt, 'Name="SubMtl2".-IndirectColor="([%d%.]+),'))
 			check(ind2 ~= nil and ind2 >= 0.50 and ind2 <= 0.70,
 				slug .. " SubMtl2 IndirectColor must lift shadow ambient without boosting direct sun, got " .. tostring(ind2))
@@ -890,6 +898,8 @@ case("bfly_non_herb_colorful_flowers_and_runtime_entities_spawn_butterflies", fu
 		string.format("flexible flower stem must track downwind arc (+x, -y, -z), got (%.4f, %.4f, %.4f)", fx0, fy0, fz0))
 
 	local windyBfly = M.BflySpawnOne("swallowtail", { code = "B", x = -448.0, y = -447.0, z = 50.65, topZ = 50.65, lift = 0.60, bendK = 0.076 }, M.Now())
+	windyBfly.state = "perched"
+	windyBfly.stateUntil = M.Now() + 10.0
 	local minY, maxY = 1e9, -1e9
 	for _ = 1, 35 do
 		E.advance(120)
@@ -908,6 +918,42 @@ case("bfly_non_herb_colorful_flowers_and_runtime_entities_spawn_butterflies", fu
 		check(not b.spec.nocturnal, "expected diurnal butterfly on daytime flower")
 	end
 	M.CleanupAllButterflies("done_non_herb_test")
+end)
+
+case("butterfly_moths_keep_moving_after_save_load_timer_wipe", function(E, M, check)
+	-- Regression test: CryEngine wipes all `Script.SetTimer` callbacks when a save finishes loading.
+	-- Previously, `bflyTickRunning` stayed `true` across `CleanupAllButterflies("load")` and/or a raw
+	-- `Script.SetTimer` wipe, causing newly spawned night moths to flap in place without ever stepping!
+	setupMeadow(E, M, 200.0, 200.0, 50.0, 23.0)
+
+	-- 1. Spawn active moths so `bflyTickRunning == true`, then simulate save-load timer wipe + CleanupAllButterflies("load")
+	M.UpdateButterflies(player:GetWorldPos())
+	check(#M.bflyActive >= 1 and M.bflyTickRunning == true, "initial night moths spawned with fast-tick armed")
+	E.timers = {}
+	M.CleanupAllButterflies("load")
+	check(M.bflyTickRunning == false, "CleanupAllButterflies('load') must clear bflyTickRunning")
+
+	-- Spawn post-load moths and verify they actively move from their initial positions!
+	M.UpdateButterflies(player:GetWorldPos())
+	check(#M.bflyActive >= 1, "post-load night moths spawned")
+	local m1 = M.bflyActive[1]
+	local x0, y0, z0 = m1.pos.x, m1.pos.y, m1.pos.z
+	E.advance(1200)
+	local moved1 = math.sqrt((m1.pos.x - x0) ^ 2 + (m1.pos.y - y0) ^ 2 + (m1.pos.z - z0) ^ 2)
+	check(moved1 > 0.15 and (m1.lastStepAt or 0) > 0,
+		string.format("moth must actively fly/orbit after save-load cleanup (moved=%.3fm, lastStepAt=%s)", moved1, tostring(m1.lastStepAt)))
+
+	-- 2. Simulate an unannounced mid-stream `Script.SetTimer` wipe (`E.timers = {}` while `bflyTickRunning == true`!)
+	--    and verify the next `UpdateButterflies` self-heals the stale timer chain and resumes movement!
+	E.timers = {}
+	E.now = E.now + 1000
+	local x1, y1, z1 = m1.pos.x, m1.pos.y, m1.pos.z
+	M.UpdateButterflies(player:GetWorldPos())
+	E.advance(1200)
+	local moved2 = math.sqrt((m1.pos.x - x1) ^ 2 + (m1.pos.y - y1) ^ 2 + (m1.pos.z - z1) ^ 2)
+	check(moved2 > 0.15,
+		string.format("moth must self-heal and resume flying after raw Script.SetTimer wipe (moved=%.3fm)", moved2))
+	M.CleanupAllButterflies("done_moth_timer_wipe_test")
 end)
 
 return { cases = cases, order = order }

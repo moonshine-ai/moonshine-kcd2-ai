@@ -957,12 +957,44 @@ void append_lua_conversation(std::string& s, const std::string& g, const std::st
     s += "\tend\n";
     s += "end\n";
     s += "\n";
-    s += "function " + g + ".VoiceScripted(key, who, text, soul)\n";
-    s += "\tif (text == nil or text == \"\") and key ~= nil and key ~= \"\" then\n";
-    s += "\t\tif Ui ~= nil and Ui.GetLocalizedString ~= nil then\n";
-    s += "\t\t\tpcall(function() text = Ui.GetLocalizedString(\"@\" .. key) end)\n";
+    // Resolves a localization key from the active Localization/<Lang>_xml.pak mounted at
+    // Localization/text__moonshine_names.xml. Loaded lazily once per run when g_language is
+    // non-English so MoonshineCaption subtitles match KCD2's active language for all 16 languages.
+    s += "function " + g + ".LocalizeKey(key, fallback)\n";
+    s += "\tif key == nil or key == \"\" then return fallback end\n";
+    s += "\tif " + g + ".locLoaded == nil then\n";
+    s += "\t\t" + g + ".locLoaded = true\n";
+    s += "\t\t" + g + ".locTable = {}\n";
+    s += "\t\tlocal lang = \"\"\n";
+    s += "\t\tif System ~= nil and System.GetCVar ~= nil then\n";
+    s += "\t\t\tpcall(function() lang = string.lower(tostring(System.GetCVar(\"g_language\") or \"\")) end)\n";
     s += "\t\tend\n";
-    s += "\t\tif (text == nil or text == \"\") and " + g + ".IsBakedVoice(key) then text = \" \" end\n";
+    s += "\t\tif lang ~= \"\" and lang ~= \"english\" and System ~= nil and System.LoadTextFile ~= nil then\n";
+    s += "\t\t\tlocal ok, xml = pcall(function() return System.LoadTextFile(\"Localization/text__moonshine_names.xml\") end)\n";
+    s += "\t\t\tif ok and type(xml) == \"string\" and #xml > 0 then\n";
+    s += "\t\t\t\tlocal n = 0\n";
+    s += "\t\t\t\tfor k, v in xml:gmatch(\"<Row><Cell>([^<]+)</Cell><Cell>[^<]*</Cell><Cell>([^<]*)</Cell></Row>\") do\n";
+    s += "\t\t\t\t\tif v ~= \"\" then\n";
+    s += "\t\t\t\t\t\tv = v:gsub(\"&apos;\", \"'\"):gsub(\"&quot;\", '\"'):gsub(\"&lt;\", \"<\"):gsub(\"&gt;\", \">\"):gsub(\"&amp;\", \"&\")\n";
+    s += "\t\t\t\t\t\t" + g + ".locTable[k] = v\n";
+    s += "\t\t\t\t\t\tn = n + 1\n";
+    s += "\t\t\t\t\tend\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\t\t" + g + ".Log(\"BRIDGE loc loaded \" .. tostring(n) .. \" strings for g_language=\" .. lang)\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\tlocal hit = " + g + ".locTable and " + g + ".locTable[key]\n";
+    s += "\tif hit ~= nil and hit ~= \"\" then return hit end\n";
+    s += "\treturn fallback\n";
+    s += "end\n\n";
+
+    s += "function " + g + ".VoiceScripted(key, who, text, soul)\n";
+    s += "\tif key ~= nil and key ~= \"\" then\n";
+    s += "\t\ttext = " + g + ".LocalizeKey(key, text)\n";
+    s += "\tend\n";
+    s += "\tif (text == nil or text == \"\") and key ~= nil and key ~= \"\" and " + g + ".IsBakedVoice(key) then\n";
+    s += "\t\ttext = \" \"\n";
     s += "\tend\n";
     s += "\tif text == nil or text == \"\" or text == \"...\" then return end\n";
     s += "\tif (key ~= nil and " + g + ".IsBakedVoice(key)) or (not " + g + ".active and not " + g + ".appAlive) then\n";

@@ -367,8 +367,12 @@ function M.AutopilotArmMaps(who)
 	M.AutopilotEnableMap(M.apActiveMap, M.ap.active == true and not (M.apMapUi ~= nil and M.apMapUi.open == true))
 	M.AutopilotEnableMap(M.apMapScreenMap, M.apMapUi ~= nil and M.apMapUi.open == true)
 	if not M.apQuestLogRegistered and UIAction ~= nil and UIAction.RegisterElementListener ~= nil then
-		M.apQuestLogListener.OnQuestLogEvent = function()
-			pcall(M.AutopilotSyncVanillaQuests)
+		M.apQuestLogListener.OnQuestLogEvent = function(_, _, instance, event)
+			local ev = tostring(event or "")
+			if ev == "OnInit" or ev == "OnHide" or ev == "OnUnload" or ev == "OnInstanceDestroyed" then
+				return
+			end
+			pcall(M.AutopilotSyncVanillaQuests, { only = "questlog", questLogInst = instance })
 		end
 		local ok = pcall(function()
 			UIAction.RegisterElementListener(M.apQuestLogListener, "ApseQuestLogList", -1, "", "OnQuestLogEvent")
@@ -646,31 +650,40 @@ function M.AutopilotParseQuestLog(arr)
 	return out
 end
 
-local function apGetUiArray(elem, name)
+local function apGetUiArray(elem, name, inst)
 	if UIAction == nil or UIAction.GetArray == nil then return nil end
 	local got = nil
+	if type(inst) == "number" and inst > 0 then
+		pcall(function()
+			got = UIAction.GetArray(elem, inst, name)
+		end)
+		if type(got) == "table" and #got > 0 then return got end
+	end
 	pcall(function()
 		got = UIAction.GetArray(elem, -1, name)
-	end)
-	if type(got) == "table" and #got > 0 then return got end
-	pcall(function()
-		got = UIAction.GetArray(elem, 0, name)
 	end)
 	if type(got) == "table" and #got > 0 then return got end
 	return nil
 end
 
-function M.AutopilotSyncVanillaQuests()
-	local qm = apGetUiArray("ApseMap", "QuestMarkers")
-	if type(qm) == "table" and #qm > 0 then
-		M.apMapCache.questMarkers = qm
-		M.apMapCache.parsedQuestMarkers = M.AutopilotParseQuestMarkers(qm)
+function M.AutopilotSyncVanillaQuests(opts)
+	opts = opts or {}
+	local only = opts.only
+	if only == nil or only == "map" then
+		local mapInst = opts.mapInst or (M.apMapUi and M.apMapUi.instanceId) or nil
+		local qm = apGetUiArray("ApseMap", "QuestMarkers", mapInst)
+		if type(qm) == "table" and #qm > 0 then
+			M.apMapCache.questMarkers = qm
+			M.apMapCache.parsedQuestMarkers = M.AutopilotParseQuestMarkers(qm)
+		end
 	end
-	local ql = apGetUiArray("ApseQuestLogList", "Quests")
-	if type(ql) == "table" and #ql > 0 then
-		local parsed = M.AutopilotParseQuestLog(ql)
-		for k, v in pairs(parsed) do
-			M.apMapCache.questTimes[k] = v
+	if only == nil or only == "questlog" then
+		local ql = apGetUiArray("ApseQuestLogList", "Quests", opts.questLogInst)
+		if type(ql) == "table" and #ql > 0 then
+			local parsed = M.AutopilotParseQuestLog(ql)
+			for k, v in pairs(parsed) do
+				M.apMapCache.questTimes[k] = v
+			end
 		end
 	end
 	local nTimes = 0
@@ -739,8 +752,9 @@ function M.AutopilotReadMapCursor()
 			order[#order + 1] = id
 		end
 	end
-	if M.apMapUi ~= nil then addInst(M.apMapUi.instanceId) end
-	addInst(0)
+	if M.apMapUi ~= nil and type(M.apMapUi.instanceId) == "number" and M.apMapUi.instanceId > 0 then
+		addInst(M.apMapUi.instanceId)
+	end
 	addInst(-1)
 	for _, inst in ipairs(order) do
 		local okX, rx = pcall(function() return UIAction.CallFunction("ApseMap", inst, "GetCurrentCursorPosX") end)
@@ -755,8 +769,9 @@ function M.AutopilotReadMapCursor()
 end
 
 function M.AutopilotIsMapVisible()
-	if UIAction ~= nil and UIAction.IsVisible ~= nil then
-		local ok, v = pcall(function() return UIAction.IsVisible("ApseMap", 0, "map") end)
+	local inst = M.apMapUi ~= nil and M.apMapUi.instanceId or nil
+	if type(inst) == "number" and inst > 0 and UIAction ~= nil and UIAction.IsVisible ~= nil then
+		local ok, v = pcall(function() return UIAction.IsVisible("ApseMap", inst, "map") end)
 		if ok then return v == true end
 	end
 	return M.apMapUi ~= nil and M.apMapUi.open == true
@@ -770,8 +785,10 @@ local function apMapInstances()
 			order[#order + 1] = id
 		end
 	end
-	if M.apMapUi ~= nil then addInst(M.apMapUi.instanceId) end
-	addInst(0)
+	if M.apMapUi ~= nil and type(M.apMapUi.instanceId) == "number" and M.apMapUi.instanceId > 0 then
+		addInst(M.apMapUi.instanceId)
+	end
+	addInst(-1)
 	return order
 end
 
@@ -1039,6 +1056,15 @@ end
 function M.AutopilotOnMapEvent(event, args, instance)
 	if event == nil then return end
 	local ev = tostring(event)
+	if ev == "OnInit" then
+		return
+	end
+	if ev == "OnHide" or ev == "OnUnload" or ev == "OnInstanceDestroyed" then
+		if M.apMapUi.open and (instance == nil or M.apMapUi.instanceId == nil or instance == M.apMapUi.instanceId) then
+			M.AutopilotOnMapClosed(ev)
+		end
+		return
+	end
 	if ev == "SetCheckpoint" and type(args) == "table" then
 		local x = tonumber(args.x or args[1])
 		local y = tonumber(args.y or args[2])
@@ -1049,12 +1075,14 @@ function M.AutopilotOnMapEvent(event, args, instance)
 	elseif ev == "ResetCheckpoint" then
 		M.apMapCache.checkpoint = nil
 	end
-	M.AutopilotSyncVanillaQuests()
-	if UIAction ~= nil and UIAction.GetArray ~= nil then
-		pcall(function()
-			local pm = apGetUiArray("ApseMap", "PoiMarkers")
-			if type(pm) == "table" and #pm > 0 then M.apMapCache.poiMarkers = pm end
-		end)
+	local function syncMapArrays()
+		M.AutopilotSyncVanillaQuests({ only = "map", mapInst = instance })
+		if UIAction ~= nil and UIAction.GetArray ~= nil then
+			pcall(function()
+				local pm = apGetUiArray("ApseMap", "PoiMarkers", instance)
+				if type(pm) == "table" and #pm > 0 then M.apMapCache.poiMarkers = pm end
+			end)
+		end
 	end
 	if ev == "OnUpdatingChanged" then
 		M.apMapUi.lastEventAt = apNow()
@@ -1065,11 +1093,14 @@ function M.AutopilotOnMapEvent(event, args, instance)
 			if upd == nil then upd = args[1] end
 		end
 		if upd == true or upd == 1 or upd == "true" then
-			if instance ~= nil and (M.apMapUi.instanceId == nil or instance ~= 0) then
+			if type(instance) == "number" and instance > 0 then
 				M.apMapUi.instanceId = instance
 			end
 			M.AutopilotSetMapOpen(true)
 		elseif upd == false or upd == 0 or upd == "false" then
+			if M.apMapUi.open then
+				syncMapArrays()
+			end
 			if M.apMapUi.open and not M.apMapUi.fadeAnchored then
 				M.apMapUi.fadeAnchored = true
 				local isCold = ((M.apMapUi.openedCount or 1) <= 1)
@@ -1086,10 +1117,13 @@ function M.AutopilotOnMapEvent(event, args, instance)
 		or ev == "OnUnhighlightFastTravelPoint"
 		or ev == "OnDoubleClicked" then
 		M.apMapUi.lastEventAt = apNow()
-		if instance ~= nil and (M.apMapUi.instanceId == nil or instance ~= 0) then
+		if type(instance) == "number" and instance > 0 then
 			M.apMapUi.instanceId = instance
 		end
 		M.AutopilotSetMapOpen(true)
+		if ev == "OnShow" or ev == "OnDoubleClicked" then
+			syncMapArrays()
+		end
 		if ev == "OnShow" then
 			M.apMapUi.cursorOnMap = true
 		elseif ev == "OnCursorOnActiveAreaChanged" and type(args) == "table" then
@@ -1119,10 +1153,6 @@ function M.AutopilotOnMapEvent(event, args, instance)
 		elseif ev == "OnUnhighlightFastTravelPoint" then
 			M.apMapUi.hoveredFastTravel = nil
 			M.AutopilotRenderHud()
-		end
-	elseif ev == "OnHide" or ev == "OnUnload" or ev == "OnInstanceDestroyed" then
-		if M.apMapUi.open and (instance == nil or M.apMapUi.instanceId == nil or instance == M.apMapUi.instanceId) then
-			M.AutopilotOnMapClosed(ev)
 		end
 	elseif ev == "OnPlayAudio" and type(args) == "table" then
 		local trigRaw = (args.TriggerName ~= nil) and args.TriggerName or ((args[0] ~= nil) and args[0] or args[1])

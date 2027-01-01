@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <!-- Common Blue (Polyommatus icarus) — Modrásek jehlice | Specimen: ETHZ AZ11-0386 (CC BY 4.0) -->
-<Material MtlFlags="524560" vertModifType="0">
+<Material MtlFlags="524592" vertModifType="0">
 	<SubMaterials>
-		<Material Name="SubMtl1" MtlFlags="524432" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.34,0.34,0.34" Specular="0,0,0" Opacity="1" Shininess="0" AlphaTest="0.32" vertModifType="0" LayerAct="1">
+		<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.34,0.34,0.34" Specular="0,0,0" Opacity="1" Shininess="0" AlphaTest="0.32" vertModifType="0" LayerAct="1">
 			<Textures>
 				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_butterfly/moonshine_common_blue_diff.tif" />
 				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_butterfly/moonshine_common_blue_ddna.tif" />
 			</Textures>
 			<PublicParams EmittanceMapGamma="1" IndirectColor="0.25,0.25,0.25" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
 		</Material>
-		<Material Name="SubMtl2" MtlFlags="524432" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.38,0.38,0.38" Specular="0,0,0" Opacity="1" Shininess="0" AlphaTest="0.32" vertModifType="0" LayerAct="1">
+		<Material Name="SubMtl2" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.38,0.38,0.38" Specular="0,0,0" Opacity="1" Shininess="0" AlphaTest="0.32" vertModifType="0" LayerAct="1">
 			<Textures>
 				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_butterfly/moonshine_common_blue_diff.tif" />
 				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_butterfly/moonshine_common_blue_ddna.tif" />

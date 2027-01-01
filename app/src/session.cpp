@@ -117,6 +117,8 @@ void Session::handle(const Event& event) {
         case Marker::Left:
             close();
             break;
+        case Marker::Lang:
+            break;
         case Marker::Said:
             // Typed in the game, so it is answered as though typed here. Said out loud
             // when there is nobody to answer, since a player who typed at a closed
@@ -647,7 +649,9 @@ Persona Session::persona_for(std::string_view soul, const Approach& approach,
         status("the save's record of " + record_.soul + " arrived without its end");
     }
     std::optional<Persona> found = find_ ? find_(soul, approach, anim, record_) : std::nullopt;
-    return found ? *found : stranger();
+    Persona out = found ? *found : stranger();
+    if (translations_ != nullptr) apply_translations(out, *translations_);
+    return out;
 }
 
 // The player has a soul in their sights from close enough to talk, and has not pressed.
@@ -1263,7 +1267,7 @@ std::string Session::judge(std::string_view said) {
     // a few tokens of answer -- measured on the way in rather than assumed, see on_timing.
     std::string verdict_text;
     try {
-        llm_.chat(judge_messages(conversation(world_, persona_, history_, said),
+        llm_.chat(judge_messages(conversation(world_, persona_, history_, said, language_),
                                  persona_.quest.question),
                   judge_options(options_),
                   [&](std::string_view delta) { verdict_text += delta; });
@@ -1815,7 +1819,7 @@ void Session::answer(std::string_view said, bool remember) {
         auto streamed_at = std::chrono::steady_clock::now();
         live = true;
         try {
-            timing = llm_.chat(conversation(world_, persona_, history_, said_now), options,
+            timing = llm_.chat(conversation(world_, persona_, history_, said_now, language_), options,
                                [&](std::string_view delta) {
                                    raw.append(delta);
                                    const std::size_t rfrom = raw.find_first_not_of(" \t\r\n");
@@ -3135,7 +3139,7 @@ std::optional<bool> Session::look_ahead(const std::function<bool()>& interrupted
     }
     std::string raw;
     try {
-        const Timing timing = llm_.chat(conversation(world_, guess.persona, {}, ""), options_,
+        const Timing timing = llm_.chat(conversation(world_, guess.persona, {}, "", language_), options_,
                                         [&](std::string_view delta) {
                                             raw.append(delta);
                                             if (interrupted()) throw Interrupted{};
@@ -3189,7 +3193,7 @@ bool Session::speculate(const std::function<bool()>& interrupted) {
     // words are the ones the settling expects; only nothing is shipped as it comes.
     std::string raw;
     try {
-        const Timing timing = llm_.chat(conversation(world_, persona_, history_, next->heard), options_,
+        const Timing timing = llm_.chat(conversation(world_, persona_, history_, next->heard, language_), options_,
                                         [&](std::string_view delta) {
                                             raw.append(delta);
                                             if (interrupted()) throw Interrupted{};

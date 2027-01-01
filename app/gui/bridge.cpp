@@ -62,7 +62,8 @@ json settings_json(const Settings& s) {
             {"launch_game", s.launch_game}, {"autostart", s.autostart}, {"api", s.api},
             {"api_url", s.api_url},     {"api_model", s.api_model}, {"api_extra", s.api_extra},
             {"api_guessing", s.api_guessing}, {"experimental_quests", s.experimental_quests},
-            {"male_dance_bias", s.male_dance_bias}, {"autopilot", s.autopilot}};
+            {"male_dance_bias", s.male_dance_bias}, {"autopilot", s.autopilot},
+            {"wildlife", s.wildlife}, {"language", s.language}};
 }
 
 // The settings the page sent, over the ones in force: a field it did not send is left as
@@ -90,6 +91,8 @@ Settings settings_from(const json& in, Settings s) {
     flag("experimental_quests", s.experimental_quests);
     flag("male_dance_bias", s.male_dance_bias);
     flag("autopilot", s.autopilot);
+    flag("wildlife", s.wildlife);
+    text("language", s.language);
     return s;
 }
 

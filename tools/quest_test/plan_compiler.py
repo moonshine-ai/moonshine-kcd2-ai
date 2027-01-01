@@ -73,7 +73,8 @@ class SkaldDecision:
 class SkaldDialog:
     """Unwraps `voiced_dialogue()`'s `seq -> seq__v -> seq__b` wrapper into a clean FSM."""
 
-    def __init__(self, xml_bytes: bytes):
+    def __init__(self, xml_bytes: bytes, ui_strings: dict[str, str] | None = None):
+        self.ui_strings = ui_strings or {}
         root = ET.fromstring(xml_bytes.decode("utf-8-sig"))
         if root.find(".//FaderDialog") is not None:
             dlg_node = root.find(".//FaderDialog")
@@ -135,6 +136,10 @@ class SkaldDialog:
             if txt_el is not None:
                 sn = txt_el.attrib.get("StringName", "")
                 tx = txt_el.attrib.get("Text", "")
+                if sn and self.ui_strings:
+                    loc_tx = self.ui_strings.get(sn.lstrip("@"))
+                    if loc_tx:
+                        tx = loc_tx
                 if tx:
                     out.append(
                         SkaldResponse(
@@ -155,6 +160,10 @@ class SkaldDialog:
         prompt_el = seq_el.find("UiPrompt")
         pkey = prompt_el.attrib.get("StringName", "") if prompt_el is not None else ""
         ptxt = prompt_el.attrib.get("Text", "") if prompt_el is not None else ""
+        if pkey and self.ui_strings:
+            loc_ptxt = self.ui_strings.get(pkey.lstrip("@"))
+            if loc_ptxt:
+                ptxt = loc_ptxt
         end_type = seq_el.attrib.get("EndType", "EndDialogue")
         goto_dec = seq_el.attrib.get("GoToDecision", "")
         exit_script = seq_el.attrib.get("ExitScript", "")
@@ -335,11 +344,12 @@ def parse_vec3(s: str) -> list[float] | None:
 
 
 class QuestRepository:
-    def __init__(self, db_path: Path, mod_dir: Path):
+    def __init__(self, db_path: Path, mod_dir: Path, language: str = "English"):
         self.db_path = db_path
         self.mod_dir = mod_dir
+        self.language = language or "English"
         self.data_pak = mod_dir / "Data" / "moonshine_names.pak"
-        self.xml_pak = mod_dir / "Localization" / "English_xml.pak"
+        self.xml_pak = mod_dir / "Localization" / f"{self.language}_xml.pak"
 
         self.conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
         self.conn.row_factory = sqlite3.Row
@@ -497,7 +507,10 @@ class QuestRepository:
         rel = f"Quests/moonshine_names/{lvl}/q_{qid}_{suffix}.xml"
         if rel not in self.pak_names:
             return None
-        return SkaldDialog(self.pak_zf.read(rel))
+        return SkaldDialog(
+            self.pak_zf.read(rel),
+            ui_strings=self.ui_strings if self.language != "English" else None,
+        )
 
     def find_quest_by_name_or_id(self, query: str) -> str:
         qlow = query.strip().lower()
@@ -721,6 +734,7 @@ class QuestRepository:
             "primary_quest_id": qid,
             "title": " -> ".join(self.quests[x]["name"] for x in qids),
             "path": path_name,
+            "language": self.language,
             "level": self.level_for_quest(qids[0]),
             "keyterms": self.extract_keyterms(qids),
             "steps": steps,
@@ -1745,12 +1759,13 @@ def main() -> None:
     ap.add_argument("--quest", type=str, help="Quest ID or title substring")
     ap.add_argument("--story", action="store_true", help="Follow chained story scenes after --quest")
     ap.add_argument("--path", type=str, default="canonical", help="Path name (default: canonical)")
+    ap.add_argument("--language", type=str, default="English", help="KCD2 localization language (default: English)")
     ap.add_argument("--list-paths", action="store_true", help="List available paths for --quest")
     ap.add_argument("--validate-all", action="store_true", help="Validate canonical plan compilation across quests")
     ap.add_argument("--out", type=Path, help="Output JSON path (stdout if omitted)")
     args = ap.parse_args()
 
-    repo = QuestRepository(args.db, args.mod_dir)
+    repo = QuestRepository(args.db, args.mod_dir, language=args.language)
 
     if args.validate_all:
         ok_cnt, err_cnt = 0, 0

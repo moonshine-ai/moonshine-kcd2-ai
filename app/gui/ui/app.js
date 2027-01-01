@@ -247,6 +247,7 @@
   function formSettings() {
     return {
       root: $('set-root').value.trim(),
+      language: $('set-language').value,
       launch_game: $('set-launch').checked,
       autostart: $('set-autostart').checked,
       mic: $('set-mic').checked,
@@ -259,6 +260,7 @@
       experimental_quests: $('set-experimental').checked,
       male_dance_bias: $('set-male-dance-bias').checked,
       autopilot: $('set-autopilot').checked,
+      wildlife: $('set-wildlife').checked,
       args: $('set-args').value.trim(),
     };
   }
@@ -323,6 +325,7 @@
   function fillSettings(s) {
     const set = s.settings;
     $('set-root').value = set.root;
+    $('set-language').value = set.language || '';
     $('set-launch').checked = set.launch_game;
     $('set-autostart').checked = set.autostart;
     $('set-mic').checked = set.mic;
@@ -336,6 +339,7 @@
     $('set-experimental').checked = set.experimental_quests;
     $('set-male-dance-bias').checked = set.male_dance_bias;
     $('set-autopilot').checked = set.autopilot;
+    $('set-wildlife').checked = set.wildlife;
     $('set-args').value = set.args;
     $('set-api-key').value = '';
     removeKey = false;

@@ -60,6 +60,10 @@ struct Settings {
 
     // On-foot autopilot travel along NPC paths (Tier 1 mod + Tier 2 voice "Walk to ...").
     bool autopilot = true;
+    // Ambient Bohemian wildlife creatures (butterflies, moths, dragonflies, damselflies, squirrels).
+    bool wildlife = true;
+    // Target language code ("en", "de", "cs", ...); empty means auto-detect from KCD2.
+    std::string language;
 
     // Who the last bug report was from, as they typed it, so that the next one does not
     // ask again. Both optional. Collect-Logs.ps1 leaves these two lines out of the copy of

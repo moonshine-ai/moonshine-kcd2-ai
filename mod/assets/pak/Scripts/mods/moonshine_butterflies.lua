@@ -5,6 +5,72 @@ local M = rawget(_G, "Moonshine")
 if type(M) ~= "table" then return end
 
 M.bflyEnabled = (M.bflyEnabled ~= false)
+M.wildlifeCfgPaths = {
+	"mods/moonshine_names/wildlife.cfg",
+	"wildlife.cfg",
+}
+
+function M.WildlifeParseConfig(txt)
+	local cfg = { enabled = true }
+	if type(txt) ~= "string" or txt == "" then return cfg end
+	for line in string.gmatch(txt, "[^\r\n]+") do
+		local clean = string.gsub(line, "#.*$", "")
+		local k, v = string.match(clean, "^%s*([%w_]+)%s*=%s*(.-)%s*$")
+		if k ~= nil and v ~= nil then
+			k = string.lower(k)
+			local lv = string.lower(v)
+			if k == "enabled" then
+				cfg.enabled = not (lv == "false" or lv == "0" or lv == "off" or lv == "no")
+			end
+		end
+	end
+	return cfg
+end
+
+function M.WildlifeLoadConfig()
+	local txt = nil
+	if System ~= nil and System.LoadTextFile ~= nil then
+		local prevHold = M.diskHold
+		local diskSwitched = false
+		if M.Disk ~= nil then
+			M.diskHold = true
+			pcall(function() M.Disk(1, true); diskSwitched = true end)
+		end
+		for _, path in ipairs(M.wildlifeCfgPaths) do
+			local ok, got = pcall(function() return System.LoadTextFile(path) end)
+			if ok and type(got) == "string" and got ~= "" then
+				txt = got
+				break
+			end
+		end
+		if diskSwitched then
+			pcall(function() M.Disk(2, true) end)
+			M.diskHold = prevHold
+		end
+	end
+	M.wildlifeConfig = M.WildlifeParseConfig(txt)
+	if M.Log ~= nil then
+		M.Log("BRIDGE wildlife config enabled=" .. tostring(M.wildlifeConfig.enabled))
+	end
+	return M.wildlifeConfig
+end
+
+function M.WildlifeIsEnabled()
+	if M.wildlifeTier2Enabled ~= nil then return M.wildlifeTier2Enabled == true end
+	return M.wildlifeConfig == nil or M.wildlifeConfig.enabled ~= false
+end
+
+function M.WildlifeSetEnabled(on)
+	local b = (on == true or on == 1 or on == "true" or on == "1")
+	M.wildlifeTier2Enabled = b
+	if M.Log ~= nil then
+		M.Log("BRIDGE wildlife tier2_enabled=" .. tostring(b))
+	end
+	if not b then
+		if M.CleanupAllButterflies ~= nil then M.CleanupAllButterflies("disabled") end
+		if M.CleanupAllWildlife ~= nil then M.CleanupAllWildlife("disabled") end
+	end
+end
 M.bflyHandMap = (M.modid or "moonshine_names") .. "_bfly_hand"
 M.bflyHandAnim = "mn_bfly_hand_loop"
 M.bflyHandLayer = 8
@@ -18,7 +84,7 @@ M.bflyMaxActive = M.ambientMaxEntities
 M.bflySpawnMinM = 1.1
 M.bflySpawnMaxM = 15.5
 M.bflyDespawnM = 24.0
-M.bflyLightScanRadius = 26.0
+M.bflyLightScanRadius = 19.0
 M.bflyBucketM = 24.0
 M.bflyTickMs = 20
 M.bflyFingerMinSec = 5.0
@@ -115,20 +181,32 @@ end
 function M.BflyPlayerNearOpenAir(pp, me)
 	if pp == nil then return false end
 	if not M.BflyPointIndoors(pp) then return true end
+	local now = M.Now()
+	local c = M.bflyOpenAirCache
+	if c ~= nil and now < c.untilAt then
+		local dx, dy, dz = pp.x - c.x, pp.y - c.y, pp.z - c.z
+		if dx * dx + dy * dy + dz * dz < 0.42 then
+			return c.val
+		end
+	end
 	local skipId = me and me.id or nil
 	local chest = { x = pp.x, y = pp.y, z = pp.z + 1.25 }
 	local radii = { 2.2, 4.6 }
+	local res = false
 	for ri = 1, #radii do
 		local r = radii[ri]
 		for a = 0, 7 do
 			local ang = a * 0.7853981633974483
 			local probe = { x = pp.x + math.cos(ang) * r, y = pp.y + math.sin(ang) * r, z = pp.z + 1.25 }
 			if not M.BflyPointIndoors(probe) and M.BflyRayHit(chest, probe, skipId) == nil then
-				return true
+				res = true
+				break
 			end
 		end
+		if res then break end
 	end
-	return false
+	M.bflyOpenAirCache = { x = pp.x, y = pp.y, z = pp.z, untilAt = now + 0.45, val = res }
+	return res
 end
 
 -- Check whether a butterfly/moth at `fromPos` can reach `targetPos` either directly or by
@@ -361,6 +439,8 @@ M.bflyEntities = M.bflyEntities or {}
 M.bflyGridLevel = M.bflyGridLevel or nil
 M.bflyGrid = M.bflyGrid or {}
 M.bflyTickRunning = false
+M.bflyTickGen = M.bflyTickGen or 0
+M.bflyTickAt = M.bflyTickAt or 0
 M.bflyHandMode = false
 M.bflyHandStartedAt = 0
 M.bflyHandButterfly = nil
@@ -380,6 +460,24 @@ M.bflyPlayerSpeed = 0
 local function bflyTimer(ms, fn)
 	Script.SetTimer(ms, function()
 		pcall(fn)
+	end)
+end
+
+-- Clear world shadow-map casting on any butterfly/moth entity.
+-- CRITICAL KCD2 `WHGame.dll` (`0x37cc5dc` `CScriptBind_Entity::RenderShadow`) TRAP:
+-- Calling 1-arg `ent:RenderShadow(false)` leaves `iSlot = -1` (`ecx = esi + 1 = 0`), which takes
+-- the `orq $0x40000008` branch and FORCES `ERF_CASTSHADOWMAPS | ERF_HAS_CASTSHADOWMAPS` ON!
+-- Always clear `ENTITY_FLAG_CASTSHADOW` (`2`) AND pass 2-arg `ent:RenderShadow(false, 0)` (`iSlot = 0`
+-- -> `andq $-9`, clearing `ERF_CASTSHADOWMAPS` on `IEntityRenderProxy`), plus `MTL_FLAG_NOSHADOW` (`0x20`) in `.mtl`.
+function M.BflyDisableWorldShadows(ent)
+	if ent == nil then return end
+	pcall(function()
+		if ent.SetFlags ~= nil then
+			ent:SetFlags(rawget(_G, "ENTITY_FLAG_CASTSHADOW") or 2, 2)
+		end
+		if ent.RenderShadow ~= nil then
+			ent:RenderShadow(false, 0)
+		end
 	end)
 end
 
@@ -426,6 +524,21 @@ function M.AmbientActiveCount()
 		end
 	end
 	return active, total
+end
+
+-- Number of non-fading, unprotected butterflies/moths currently in `M.ambientPool`.
+-- Higher-priority wildlife (dragonflies, frogs, salamanders, snakes, lizards, hedgehogs,
+-- squirrels, glow-worms) may reclaim these slots when their habitat conditions are met.
+function M.AmbientEvictableButterflyCount()
+	local n = 0
+	for i = 1, #(M.ambientPool or {}) do
+		local r = M.ambientPool[i]
+		if r ~= nil and r.isBfly and not r.fadingOut and M.AmbientEntityLive(r) then
+			local prot = (r == M.bflyHandButterfly) or (r.isProtected ~= nil and r.isProtected(r) == true)
+			if not prot then n = n + 1 end
+		end
+	end
+	return n
 end
 
 function M.StartAmbientFadeOut(rec, now, dur)
@@ -504,10 +617,15 @@ function M.EnforceAmbientEntityLimit(pp, now, customMax)
 		if not prot then
 			local rp = r.pos or refPos
 			local d2 = (rp.x - refPos.x) ^ 2 + (rp.y - refPos.y) ^ 2 + ((rp.z - refPos.z) * 0.5) ^ 2
-			evictable[#evictable + 1] = { rec = r, d2 = d2 }
+			-- Butterflies and moths have the lowest priority (`prio = 0`) so dragonflies, frogs,
+			-- salamanders, snakes, lizards, hedgehogs, squirrels, and glow-worms (`prio = 1`)
+			-- are preserved whenever the 5-entity ambient cap is exceeded.
+			local prio = r.isBfly and 0 or 1
+			evictable[#evictable + 1] = { rec = r, d2 = d2, prio = prio }
 		end
 	end
 	table.sort(evictable, function(a, b)
+		if a.prio ~= b.prio then return a.prio < b.prio end
 		if math.abs(a.d2 - b.d2) > 0.01 then return a.d2 > b.d2 end
 		return (a.rec.id or 0) < (b.rec.id or 0)
 	end)
@@ -724,6 +842,9 @@ function M.BflyStopHandPose(blendSec)
 end
 
 function M.CleanupAllButterflies(why)
+	M.bflyTickRunning = false
+	M.bflyTickGen = (M.bflyTickGen or 0) + 1
+	M.bflyTickAt = 0
 	if M.bflyHandMode then
 		M.bflyHandMode = false
 		M.BflySetHandMap(false)
@@ -732,6 +853,10 @@ function M.CleanupAllButterflies(why)
 	M.bflyHandButterfly = nil
 	M.bflyCachedLights = {}
 	M.bflyLightScanAt = 0
+	M.bflyLightScanOrigin = nil
+	M.bflyStaticLightAnchorCache = {}
+	M.bflyStaticLightAnchorCount = 0
+	M.bflyOpenAirCache = nil
 	M.bflyDynFlowers = {}
 	M.bflyDynFlowerScanAt = 0
 	M.BflyClearFingerShadow()
@@ -748,11 +873,16 @@ function M.CleanupAllButterflies(why)
 		M.bflySwarmName = ""
 		M.bflySwarmSlot = nil
 	end
+	local keptPool = {}
 	for _, r in ipairs(M.ambientPool or {}) do
-		M.BflyRemoveEntity(r.ent)
-		if r.name ~= nil then M.BflyRemoveEntity(r.name) end
+		if r.isBfly then
+			M.BflyRemoveEntity(r.ent)
+			if r.name ~= nil then M.BflyRemoveEntity(r.name) end
+		elseif M.AmbientEntityLive(r) then
+			keptPool[#keptPool + 1] = r
+		end
 	end
-	M.ambientPool = {}
+	M.ambientPool = keptPool
 	for _, b in ipairs(M.bflyActive or {}) do
 		if M.BflyClearWindSensor ~= nil then M.BflyClearWindSensor(b) end
 		M.BflyRemoveEntity(b.ent)
@@ -763,22 +893,30 @@ function M.CleanupAllButterflies(why)
 		M.BflyRemoveEntity(nm)
 	end
 	M.bflyEntities = {}
-	-- Sweep any saved mn_bfly_* placeholders from .whs save files so none turn into white cubes
-	pcall(function()
-		local me = M.Player()
-		if me ~= nil and me.GetWorldPos ~= nil and System.GetEntitiesInSphere ~= nil then
-			local pp = me:GetWorldPos()
-			if pp ~= nil then
-				local ents = System.GetEntitiesInSphere(pp, 60.0) or {}
-				for _, e in ipairs(ents) do
-					local nm = tostring(e and e.GetName and e:GetName() or "")
-					if string.sub(nm, 1, 8) == "mn_bfly_" then
-						M.BflyRemoveEntity(e)
+	if why == "world" or why == "load" or why == "reset" then
+		M.cachedLevelSoul = nil
+		M.cachedLevelName = nil
+		M.cachedLevelMissUntil = nil
+	end
+	-- Sweep any saved mn_bfly_* placeholders from .whs save files once per session/load
+	if not M.bflySaveSwept or why == "load" or why == "reset" then
+		M.bflySaveSwept = true
+		pcall(function()
+			local me = M.Player()
+			if me ~= nil and me.GetWorldPos ~= nil and System.GetEntitiesInSphere ~= nil then
+				local pp = me:GetWorldPos()
+				if pp ~= nil then
+					local ents = System.GetEntitiesInSphere(pp, 60.0) or {}
+					for _, e in ipairs(ents) do
+						local nm = tostring(e and e.GetName and e:GetName() or "")
+						if string.sub(nm, 1, 8) == "mn_bfly_" then
+							M.BflyRemoveEntity(e)
+						end
 					end
 				end
 			end
-		end
-	end)
+		end)
+	end
 	for i = 1, 24 do
 		M.BflyRemoveEntity("mn_bfly_ent_" .. i)
 		M.BflyRemoveEntity("mn_bfly_trig_" .. i)
@@ -815,41 +953,86 @@ function M.BflyCurrentLevelName(pp)
 	return nil
 end
 
+function M.BflyParseGridChunk(levelName)
+	local srcTbl = rawget(_G, "MoonshineButterflyFlowers")
+	if type(srcTbl) ~= "table" or M.bflyGridLevel ~= levelName then
+		M.bflyGridParsing = false
+		return
+	end
+	local raw = srcTbl[levelName]
+	if type(raw) ~= "string" or raw == "" then
+		M.bflyGridParsing = false
+		return
+	end
+	local sliceT0 = M.CpuClockMs ~= nil and M.CpuClockMs() or 0.0
+	local lifts = srcTbl.lifts or {}
+	local exactTops = srcTbl.exactTops
+	local bsz = M.bflyBucketM
+	local grid = M.bflyGrid
+	local len = #raw
+	local pos = M.bflyGridCursor or 1
+	local count = 0
+	-- Time-sliced parser (`<= 11.5 ms` real QPC wall-clock per 20 ms tick in live KCD2;
+	-- in the offline LuaJIT harness `Engine.seconds()` is fixed within a tick so all rows parse synchronously!).
+	while pos <= len do
+		local nl = string.find(raw, "\n", pos, true)
+		local lineEnd = nl and (nl - 1) or len
+		if lineEnd >= pos and string.byte(raw, lineEnd) == 13 then lineEnd = lineEnd - 1 end
+		if lineEnd >= pos then
+			local line = string.sub(raw, pos, lineEnd)
+			local code, xs, ys, zs, bks = string.match(line, "^(%u)%s+([%-%d%.]+)%s+([%-%d%.]+)%s+([%-%d%.]+)%s*([%-%d%.]*)$")
+			if code and xs and ys and zs then
+				local x, y, z = tonumber(xs), tonumber(ys), tonumber(zs)
+				local bendK = (bks ~= nil and bks ~= "") and tonumber(bks) or 0.0
+				if x and y and z then
+					local bx = math.floor(x / bsz)
+					local by = math.floor(y / bsz)
+					local key = bx * 8192 + by
+					local cell = grid[key]
+					if cell == nil then
+						cell = {}
+						grid[key] = cell
+					end
+					cell[#cell + 1] = {
+						code = code, x = x, y = y, z = z,
+						topZ = exactTops and z or nil,
+						lift = lifts[code] or 0.55,
+						bendK = bendK,
+					}
+				end
+			end
+		end
+		pos = nl and (nl + 1) or (len + 1)
+		count = count + 1
+		if (count % 256 == 0) and M.CpuClockMs ~= nil and (M.CpuClockMs() - sliceT0) >= 11.5 then
+			break
+		end
+	end
+	M.bflyGridCursor = pos
+	if M.CpuClockMs ~= nil and M.RecordCpuMs ~= nil then
+		M.RecordCpuMs("BflyParseGridChunk", M.CpuClockMs() - sliceT0)
+	end
+	if pos <= len then
+		M.bflyGridParsing = true
+		bflyTimer(20, function() M.BflyParseGridChunk(levelName) end)
+	else
+		M.bflyGridParsing = false
+	end
+end
+
 function M.BflyEnsureGrid(levelName)
 	local srcTbl = rawget(_G, "MoonshineButterflyFlowers")
 	if type(srcTbl) ~= "table" then return {} end
-	if M.bflyGridLevel == levelName and next(M.bflyGrid) ~= nil then
+	if M.bflyGridLevel == levelName and (M.bflyGridParsing or next(M.bflyGrid) ~= nil) then
 		return M.bflyGrid
 	end
 	M.bflyGrid = {}
 	M.bflyGridLevel = levelName
+	M.bflyGridCursor = 1
+	M.bflyGridParsing = false
 	local raw = srcTbl[levelName]
 	if type(raw) ~= "string" or raw == "" then return M.bflyGrid end
-	local lifts = srcTbl.lifts or {}
-	local bsz = M.bflyBucketM
-	for line in string.gmatch(raw, "[^\r\n]+") do
-		local code, xs, ys, zs, bks = string.match(line, "^(%u)%s+([%-%d%.]+)%s+([%-%d%.]+)%s+([%-%d%.]+)%s*([%-%d%.]*)$")
-		if code and xs and ys and zs then
-			local x, y, z = tonumber(xs), tonumber(ys), tonumber(zs)
-			local bendK = (bks ~= nil and bks ~= "") and tonumber(bks) or 0.0
-			if x and y and z then
-				local bx = math.floor(x / bsz)
-				local by = math.floor(y / bsz)
-				local key = bx * 8192 + by
-				local cell = M.bflyGrid[key]
-				if cell == nil then
-					cell = {}
-					M.bflyGrid[key] = cell
-				end
-				cell[#cell + 1] = {
-					code = code, x = x, y = y, z = z,
-					topZ = srcTbl.exactTops and z or nil,
-					lift = lifts[code] or 0.55,
-					bendK = bendK,
-				}
-			end
-		end
-	end
+	M.BflyParseGridChunk(levelName)
 	return M.bflyGrid
 end
 
@@ -940,37 +1123,67 @@ M.bflyEntityFlowerPatterns = {
 	{ pat = "taraxacum",         code = "D", bx =  0.010, by = -0.009, lift = 0.279 },
 }
 
+local kNonFlowerClasses = {
+	NPC = true, NPC_Female = true, Player = true, Dog = true, Horse = true,
+	Light = true, SwitchableLight = true, AnimLight = true, ReflexLight = true, EnvironmentLight = true,
+	AnimDoor = true, SmartObject = true, SchedulerHub = true, AIAnchor = true,
+	ActionTrigger = true, InteractionTrigger = true, AreaBox = true, WH_TriggerArea = true, TriggerArea = true,
+	AudioTriggerSpot = true, TagPoint = true, NavigationSeedPoint = true, LedgeObject = true,
+	Torch = true, MoonshineTorch = true, Lamp = true, MoonshineLantern = true,
+	ParticleEffect = true, Stash = true, RigidBodyEx = true, MissileWeapon = true,
+}
+
 function M.BflyInspectFlowerEntity(e)
-	if e == nil or e.GetWorldPos == nil then return nil end
-	local hidden = false
-	pcall(function() if e.IsHidden ~= nil and e:IsHidden() then hidden = true end end)
-	if hidden then return nil end
-	local nm = tostring(e.GetName and e:GetName() or "")
-	if string.sub(nm, 1, 8) == "mn_bfly_" then return nil end
-	local mdl = ""
-	pcall(function()
-		if e.Properties ~= nil then
-			mdl = tostring(e.Properties.object_Model or e.Properties.fileModel or e.Properties.Model or "")
-		end
-	end)
-	local hay = string.lower(nm .. " " .. mdl)
-	if hay == " "
-		or string.find(hay, "no_blossoms", 1, true)
-		or string.find(hay, "herbs_pouch", 1, true)
-		or string.find(hay, "dried", 1, true)
-		or string.find(hay, "potion", 1, true)
-		or string.find(hay, "flour", 1, true) then
+	if e == nil or kNonFlowerClasses[e.class] or e.GetWorldPos == nil then return nil end
+	local nm = e.GetName and e:GetName() or ""
+	if nm == "" or nm == "HolsterItem" or string.sub(nm, 1, 8) == "mn_bfly_" or string.sub(nm, 1, 9) == "mn_wlife_" then return nil end
+	local lnm = string.lower(tostring(nm))
+	if string.find(lnm, "no_blossoms", 1, true)
+		or string.find(lnm, "herbs_pouch", 1, true)
+		or string.find(lnm, "dried", 1, true)
+		or string.find(lnm, "potion", 1, true)
+		or string.find(lnm, "flour", 1, true) then
 		return nil
 	end
 	local matched = nil
 	for i = 1, #M.bflyEntityFlowerPatterns do
 		local rule = M.bflyEntityFlowerPatterns[i]
-		if string.find(hay, rule.pat, 1, true) then
+		if string.find(lnm, rule.pat, 1, true) then
 			matched = rule
 			break
 		end
 	end
-	if matched == nil then return nil end
+	-- Only marshal C++ `e.Properties` when `nm` itself didn't match AND `e` is a `BasicEntity` or harness table!
+	if matched == nil then
+		local mdl = ""
+		local rawP = (type(e) == "table") and (rawget(e, "Properties") or rawget(e, "properties")) or nil
+		if type(rawP) == "table" then
+			mdl = tostring(rawP.object_Model or rawP.fileModel or rawP.Model or "")
+		elseif e.class == "BasicEntity" and string.find(nm, "[", 1, true) == nil then
+			local props = e.Properties
+			if type(props) == "table" then
+				mdl = tostring(props.object_Model or props.fileModel or props.Model or "")
+			end
+		end
+		if mdl == "" then return nil end
+		local lmdl = string.lower(mdl)
+		if string.find(lmdl, "no_blossoms", 1, true)
+			or string.find(lmdl, "herbs_pouch", 1, true)
+			or string.find(lmdl, "dried", 1, true) then
+			return nil
+		end
+		for i = 1, #M.bflyEntityFlowerPatterns do
+			local rule = M.bflyEntityFlowerPatterns[i]
+			if string.find(lmdl, rule.pat, 1, true) then
+				matched = rule
+				break
+			end
+		end
+		if matched == nil then return nil end
+	end
+	local hidden = false
+	pcall(function() if e.IsHidden ~= nil and e:IsHidden() then hidden = true end end)
+	if hidden then return nil end
 	-- Skip items carried inside an actor's hand/inventory
 	local held = false
 	pcall(function()
@@ -1022,11 +1235,11 @@ function M.BflyNearbyEntityFlowers(pp, maxR)
 	if now < (M.bflyDynFlowerScanAt or 0) and M.bflyDynFlowerOrigin ~= nil then
 		local dx = pp.x - M.bflyDynFlowerOrigin.x
 		local dy = pp.y - M.bflyDynFlowerOrigin.y
-		if dx * dx + dy * dy < 9.0 then
+		if dx * dx + dy * dy < 36.0 then
 			return M.bflyDynFlowers or {}
 		end
 	end
-	M.bflyDynFlowerScanAt = now + 1.5
+	M.bflyDynFlowerScanAt = now + 4.5
 	M.bflyDynFlowerOrigin = { x = pp.x, y = pp.y, z = pp.z }
 	local found = {}
 	local ok, ents = pcall(function() return System.GetEntitiesInSphere(pp, maxR or M.bflySpawnMaxM) end)
@@ -1180,20 +1393,85 @@ function M.BflyResolveOutdoorLightAnchor(ep, skipEntId, liftLowFlame)
 	return nil
 end
 
+function M.BflyCachedStaticLightAnchor(x, y, z, skipEntId, liftLowFlame)
+	local cache = M.bflyStaticLightAnchorCache
+	if type(cache) ~= "table" then
+		cache = {}
+		M.bflyStaticLightAnchorCache = cache
+		M.bflyStaticLightAnchorCount = 0
+	end
+	local key = string.format("%.2f,%.2f,%.2f,%s", x, y, z, liftLowFlame and "1" or "0")
+	local hit = cache[key]
+	if hit ~= nil then
+		if not hit.ok then return nil end
+		return { x = hit.x, y = hit.y, z = hit.z }
+	end
+	local resolved = M.BflyResolveOutdoorLightAnchor({ x = x, y = y, z = z }, skipEntId, liftLowFlame)
+	if (M.bflyStaticLightAnchorCount or 0) >= 320 then
+		cache = {}
+		M.bflyStaticLightAnchorCache = cache
+		M.bflyStaticLightAnchorCount = 0
+	end
+	M.bflyStaticLightAnchorCount = (M.bflyStaticLightAnchorCount or 0) + 1
+	if resolved == nil then
+		cache[key] = { ok = false }
+		return nil
+	end
+	cache[key] = { ok = true, x = resolved.x, y = resolved.y, z = resolved.z }
+	return resolved
+end
+
 function M.BflyLightAccessibleOutdoors(ep, skipEntId)
 	return M.BflyResolveOutdoorLightAnchor(ep, skipEntId, false) ~= nil
 end
 
+local kLightCandidateClasses = {
+	Light = "light", light = "light",
+	SwitchableLight = "switchablelight", switchablelight = "switchablelight",
+	AnimLight = "animlight", animlight = "animlight",
+	Torch = "torch", torch = "torch",
+	MoonshineTorch = "moonshinetorch", moonshinetorch = "moonshinetorch",
+	Lamp = "lamp", lamp = "lamp",
+	MoonshineLantern = "moonshinelantern", moonshinelantern = "moonshinelantern",
+	RuntimePrefabAutoPhase = "runtimeprefabautophase", runtimeprefabautophase = "runtimeprefabautophase",
+	RuntimePrefab = "runtimeprefab", runtimeprefab = "runtimeprefab",
+	PickableItem = "pickableitem", pickableitem = "pickableitem",
+}
+
 function M.BflyInspectLightEntity(e, me, hourNow)
 	if e == nil or e.GetWorldPos == nil then return nil end
+	local rawCls = e.class
+	local cls = (rawCls ~= nil and kLightCandidateClasses[rawCls]) or nil
+	if cls == nil and type(rawCls) == "string" then
+		cls = kLightCandidateClasses[string.lower(rawCls)]
+	end
+	if cls == nil then
+		-- Never query C++ ScriptTable `__index` (`e.bIsBurning` / `e.bLit`) on non-light CryEngine entities!
+		-- Plain Lua tables in harness tests are checked via `rawget` in 0.05 us.
+		if type(e) ~= "table" or (rawget(e, "bIsBurning") == nil and rawget(e, "bLit") == nil) then
+			return nil
+		end
+	end
+
+	local nm = tostring(e.GetName and e:GetName() or "")
+	if string.sub(nm, 1, 8) == "mn_bfly_" or nm == "HolsterItem" then return nil end
+	local lnm = string.lower(nm)
+	cls = cls or string.lower(tostring(rawCls or ""))
+
+	if cls == "pickableitem" then
+		local rawLit = (type(e) == "table") and rawget(e, "bLit") or nil
+		if rawLit == nil and not string.find(lnm, "lantern", 1, true) and not string.find(lnm, "lamp", 1, true) and not string.find(lnm, "torch", 1, true) then
+			return nil
+		end
+		if e.bLit == nil
+			and not (type(e.nLightSlot) == "number" and e.nLightSlot >= 0)
+			and not (type(e.nParticleSlot) == "number" and e.nParticleSlot >= 0) then
+			return nil
+		end
+	end
 	local hidden = false
 	pcall(function() if e.IsHidden ~= nil and e:IsHidden() then hidden = true end end)
 	if hidden then return nil end
-
-	local nm = tostring(e.GetName and e:GetName() or "")
-	if string.sub(nm, 1, 8) == "mn_bfly_" then return nil end
-	local lnm = string.lower(nm)
-	local cls = string.lower(tostring(e.class or ""))
 
 	-- Skip non-physical fill/darkness/UI helper lights (`NPCAuxTorchLight` duplicates held `Torch` entities;
 	-- `negativ_light_*` are underground darkness volumes; `table_dice*` are tiny 0.44m board bounce helpers)
@@ -1239,7 +1517,7 @@ function M.BflyInspectLightEntity(e, me, hourNow)
 			if hp ~= nil then fz = math.max(ep.z + 0.35, hp.z + M.bflyMothEyeHeight) end
 		end
 		if holder == nil then
-			local resolved = M.BflyResolveOutdoorLightAnchor({ x = fx, y = fy, z = fz }, e.id, not gotSlot)
+			local resolved = M.BflyCachedStaticLightAnchor(fx, fy, fz, e.id, not gotSlot)
 			if resolved == nil then return nil end
 			fx, fy, fz = resolved.x, resolved.y, resolved.z
 		end
@@ -1286,7 +1564,7 @@ function M.BflyInspectLightEntity(e, me, hourNow)
 			if hp ~= nil then fz = math.max(ep.z + 0.15, hp.z + 1.48) end
 		end
 		if holder == nil then
-			local resolved = M.BflyResolveOutdoorLightAnchor({ x = fx, y = fy, z = fz }, e.id, not gotSlot)
+			local resolved = M.BflyCachedStaticLightAnchor(fx, fy, fz, e.id, not gotSlot)
 			if resolved == nil then return nil end
 			fx, fy, fz = resolved.x, resolved.y, resolved.z
 		end
@@ -1355,7 +1633,7 @@ function M.BflyInspectLightEntity(e, me, hourNow)
 			or string.find(lnm, "camp", 1, true) ~= nil
 			or string.find(lnm, "brazier", 1, true) ~= nil
 			or string.find(lnm, "forge", 1, true) ~= nil
-		local resolved = M.BflyResolveOutdoorLightAnchor({ x = lx, y = ly, z = lz }, e.id, liftLow)
+		local resolved = M.BflyCachedStaticLightAnchor(lx, ly, lz, e.id, liftLow)
 		if resolved == nil then return nil end
 
 		local prio = 1.65
@@ -1387,7 +1665,7 @@ function M.BflyInspectLightEntity(e, me, hourNow)
 			or string.find(lnm, "fire", 1, true) ~= nil
 		if isFixturePrefab then
 			local fz = ep.z + (string.find(lnm, "torch", 1, true) and 0.22 or 0.0)
-			local resolved = M.BflyResolveOutdoorLightAnchor({ x = ep.x, y = ep.y, z = fz }, e.id, not string.find(lnm, "torch", 1, true))
+			local resolved = M.BflyCachedStaticLightAnchor(ep.x, ep.y, fz, e.id, not string.find(lnm, "torch", 1, true))
 			if resolved ~= nil then
 				return {
 					code = "L", x = resolved.x, y = resolved.y, z = resolved.z, topZ = resolved.z,
@@ -1819,12 +2097,7 @@ function M.BflySpawnOne(speciesSlug, patch, now)
 	end
 	-- Butterflies and moths must NEVER cast world shadow-map shadows (finger contact shading is
 	-- handled exclusively by `M.BflyUpdateFingerShadow` while landing/perched on Henry's finger).
-	pcall(function()
-		if ent.RenderShadow ~= nil then ent:RenderShadow(false) end
-		if ent.SetFlags ~= nil then
-			ent:SetFlags(rawget(_G, "ENTITY_FLAG_CASTSHADOW") or 2, 2)
-		end
-	end)
+	M.BflyDisableWorldShadows(ent)
 
 	local initState = "perched"
 	if anchor.isLight then
@@ -2115,12 +2388,19 @@ function M.BflyHasNearbyInteractable(pp)
 end
 
 function M.BflyUpdatePrompt(me, pp)
-	if M.bflyHandMode or not M.BflyPlayerCanOfferHand(me) or M.BflyHasNearbyInteractable(pp) then
+	if M.bflyHandMode then
 		M.BflyClearPrompt()
 		return
 	end
+	-- Check `BflyFindLookedButterfly` (`< 0.003 ms` pure math; immediately nil for night moths & when not aiming
+	-- directly at a daytime butterfly!) BEFORE calling `BflyPlayerCanOfferHand` or `BflyHasNearbyInteractable`
+	-- (`GetEntitiesInSphere`), eliminating 50 Hz sphere scans!
 	local looked = M.BflyFindLookedButterfly(me)
 	if looked == nil then
+		M.BflyClearPrompt()
+		return
+	end
+	if not M.BflyPlayerCanOfferHand(me) or M.BflyHasNearbyInteractable(pp) then
 		M.BflyClearPrompt()
 		return
 	end
@@ -2299,15 +2579,10 @@ function M.BflyStepOne(b, me, pp, now)
 	end
 
 	-- CryEngine async `.cdf` loading resets BasicEntity scale and shadow flags a frame after SpawnEntity;
-	-- re-assert both so wingspans stay calibrated and moths/butterflies never cast world shadows.
-	if (b.shadowAssertTicks or 0) < 5 then
+	-- re-assert both (periodically as well as during initial stream-in) so moths/butterflies never cast world shadows.
+	if (b.shadowAssertTicks or 0) < 8 or ((b.stepCount or 0) % 25 == 0) then
 		b.shadowAssertTicks = (b.shadowAssertTicks or 0) + 1
-		pcall(function()
-			if b.ent.RenderShadow ~= nil then b.ent:RenderShadow(false) end
-			if b.ent.SetFlags ~= nil then
-				b.ent:SetFlags(rawget(_G, "ENTITY_FLAG_CASTSHADOW") or 2, 2)
-			end
-		end)
+		M.BflyDisableWorldShadows(b.ent)
 	end
 	if b.scale ~= nil and math.abs(b.scale - 1.0) > 0.03 and b.ent.SetScale ~= nil then
 		pcall(function()
@@ -2330,7 +2605,7 @@ function M.BflyStepOne(b, me, pp, now)
 		local dPlayer = math.sqrt((b.pos.x - pp.x) ^ 2 + (b.pos.y - pp.y) ^ 2)
 		local wep = false
 		pcall(function() if me.human and me.human.IsWeaponDrawn and me.human:IsWeaponDrawn() then wep = true end end)
-		if not M.bflyHandMode and dPlayer < 1.85 and (M.bflyPlayerSpeed > 2.4 or wep) then
+		if not M.bflyHandMode and dPlayer < 1.0 and (M.bflyPlayerSpeed > 2.4 or wep) then
 			local patches = M.BflyNearbyFlowers(pp, 4.0, 15.0)
 			local dest = nil
 			for attempt = 1, math.min(6, #patches) do
@@ -2563,12 +2838,20 @@ function M.BflyStepOne(b, me, pp, now)
 
 	elseif b.state == "orbit_light" then
 		local skipId = b.anchor and b.anchor.ent and b.anchor.ent.id or nil
-		local stillLit = M.BflyRefreshLightAnchor(b.anchor, me)
-		if stillLit and b.anchor.isHeld then
-			local sx, sy = M.BflyWallStandoff(b.anchor.x, b.anchor.y, b.anchor.z, 0.44, skipId)
-			b.anchor.x, b.anchor.y = sx, sy
+		local needRefresh = (now >= (b.nextAnchorRefresh or 0))
+		local stillLit = true
+		local reachable = (b.anchorReachable ~= false)
+		if needRefresh then
+			b.nextAnchorRefresh = now + ((b.anchor and b.anchor.isHeld) and 0.12 or 0.55)
+			stillLit = M.BflyRefreshLightAnchor(b.anchor, me)
+			if stillLit and b.anchor.isHeld then
+				local sx, sy = M.BflyWallStandoff(b.anchor.x, b.anchor.y, b.anchor.z, 0.44, skipId)
+				b.anchor.x, b.anchor.y = sx, sy
+			end
+			reachable = stillLit and M.BflyCanReachTarget(b.pos, b.anchor, skipId)
+			b.anchorReachable = reachable
 		end
-		if not stillLit or not M.BflyCanReachTarget(b.pos, b.anchor, skipId) then
+		if not stillLit or not reachable then
 			local alt = M.BflyPickAttractLight(b, pp, M.bflyCachedLights)
 			if alt ~= nil then
 				M.BflyStartFlight(b, M.BflyPerchAnchor(alt), now, false)
@@ -2733,8 +3016,10 @@ function M.BflyStepOne(b, me, pp, now)
 	return true
 end
 
-function M.BflyFastTick()
-	if not M.bflyEnabled or (#M.bflyActive == 0 and #(M.ambientPool or {}) == 0 and not M.bflyHandMode) then
+function M.BflyFastTick(gen)
+	if gen ~= nil and gen ~= M.bflyTickGen then return end
+	if not M.bflyEnabled or (#M.bflyActive == 0 and not M.bflyHandMode) then
+		M.BflyClearPrompt()
 		M.bflyTickRunning = false
 		return
 	end
@@ -2747,6 +3032,7 @@ function M.BflyFastTick()
 	end
 
 	local now = M.Now()
+	M.bflyTickAt = now
 	if M.bflyLastPlayerPos ~= nil and now > M.bflyLastPlayerAt then
 		local dt = math.max(0.02, now - M.bflyLastPlayerAt)
 		local stepDist = math.sqrt((pp.x - M.bflyLastPlayerPos.x) ^ 2 + (pp.y - M.bflyLastPlayerPos.y) ^ 2)
@@ -2762,10 +3048,15 @@ function M.BflyFastTick()
 	end
 
 	-- Periodically refresh nearby handheld/fixed torches & lanterns ONLY when it is dark!
+	local cpuT0 = M.CpuClockMs ~= nil and M.CpuClockMs() or nil
 	local isDarkNow = M.BflyIsDark()
+	-- Refresh `M.bflyCachedLights` at <= 0.67 Hz only when `UpdateButterflies` hasn't already scanned recently!
 	if isDarkNow then
-		if now >= (M.bflyLightScanAt or 0) then
-			M.bflyLightScanAt = now + 0.6
+		local lsOrg = M.bflyLightScanOrigin
+		local movedFar = (lsOrg == nil) or (((pp.x - lsOrg.x) ^ 2 + (pp.y - lsOrg.y) ^ 2) >= 9.0)
+		if now >= (M.bflyLightScanAt or 0) or movedFar then
+			M.bflyLightScanAt = now + 0.8
+			M.bflyLightScanOrigin = { x = pp.x, y = pp.y, z = pp.z }
 			M.bflyCachedLights = M.BflyNearbyNightLights(pp, M.bflyLightScanRadius)
 		end
 	else
@@ -2794,18 +3085,32 @@ function M.BflyFastTick()
 		end
 	end
 
-	if #M.bflyActive > 0 or #(M.ambientPool or {}) > 0 or M.bflyHandMode then
-		bflyTimer(M.bflyTickMs, M.BflyFastTick)
+	if #M.bflyActive > 0 or M.bflyHandMode then
+		local myGen = M.bflyTickGen
+		bflyTimer(M.bflyTickMs, function() M.BflyFastTick(myGen) end)
 	else
 		M.BflyClearPrompt()
 		M.bflyTickRunning = false
 	end
+	if cpuT0 ~= nil and M.RecordCpuMs ~= nil then
+		M.RecordCpuMs("BflyFastTick", M.CpuClockMs() - cpuT0)
+	end
 end
 
 function M.BflyEnsureFastTick()
-	if M.bflyTickRunning then return end
+	local now = M.Now()
+	local lastAt = M.bflyTickAt or 0
+	-- Guard against CryEngine wiping `Script.SetTimer` across save loads / level streaming:
+	-- if no fast-tick has landed in >= 0.60 s (or clock reset backwards), increment `bflyTickGen`
+	-- and arm a fresh single-owner timer chain so moths & butterflies never freeze in place!
+	if M.bflyTickRunning and now >= lastAt and (now - lastAt) < 0.60 then
+		return
+	end
+	M.bflyTickGen = (M.bflyTickGen or 0) + 1
+	local myGen = M.bflyTickGen
 	M.bflyTickRunning = true
-	bflyTimer(M.bflyTickMs, M.BflyFastTick)
+	M.bflyTickAt = now
+	bflyTimer(M.bflyTickMs, function() M.BflyFastTick(myGen) end)
 end
 
 -- Note: 2D sprite particle swarms (`meadow.swarm` using `textures/particles/butterfly_diff.tif`)
@@ -2827,12 +3132,22 @@ end
 
 function M.UpdateButterflies(pp)
 	if M.Console ~= nil then pcall(M.Console, "bfly") end
-	if not M.bflyEnabled or pp == nil then return end
+	if not M.bflyEnabled or not M.WildlifeIsEnabled() then
+		if #M.bflyActive > 0 or M.bflyHandMode then
+			M.CleanupAllButterflies("disabled")
+		end
+		return
+	end
+	if pp == nil then return end
+	local cpuT0 = M.CpuClockMs ~= nil and M.CpuClockMs() or nil
 	local me = M.Player()
 	local lv = M.BflyCurrentLevelName(pp)
 	if me == nil or lv == nil or not M.BflyPlayerNearOpenAir(pp, me) or not M.BflyWeatherClear() then
 		if #M.bflyActive > 0 or M.bflyHandMode then
 			M.CleanupAllButterflies("weather_or_indoors")
+		end
+		if cpuT0 ~= nil and M.RecordCpuMs ~= nil then
+			M.RecordCpuMs("UpdateButterflies", M.CpuClockMs() - cpuT0)
 		end
 		return
 	end
@@ -2843,7 +3158,8 @@ function M.UpdateButterflies(pp)
 	local isDay = (not isDark) and (hour >= 6.5 and hour <= 19.8)
 	local lights = isDark and M.BflyNearbyNightLights(pp, M.bflyLightScanRadius) or {}
 	M.bflyCachedLights = lights
-	M.bflyLightScanAt = now + 0.6
+	M.bflyLightScanOrigin = { x = pp.x, y = pp.y, z = pp.z }
+	M.bflyLightScanAt = now + 0.8
 	local playerEye = { x = pp.x, y = pp.y, z = pp.z + 1.55 }
 	local reachableLights = {}
 	for i = 1, #lights do
@@ -2884,13 +3200,15 @@ function M.UpdateButterflies(pp)
 	local activeAmbient = M.AmbientActiveCount()
 	local cam, fwd = M.StickCameraBasis(me)
 
-	-- Helper: distance from `pp` to the furthest currently non-fading, non-protected ambient creature
+	-- Helper: distance from `pp` to the furthest currently non-fading, non-protected butterfly/moth
+	-- (butterflies/moths never evict higher-priority wildlife like dragonflies, frogs, or hedgehogs).
 	local function furthestActiveAmbientDist()
 		local maxD = 0.0
 		local hasNpcHeld = false
 		for i = 1, #(M.ambientPool or {}) do
 			local r = M.ambientPool[i]
-			if not r.fadingOut and M.AmbientEntityLive(r) and r ~= M.bflyHandButterfly then
+			local prot = (r == M.bflyHandButterfly) or (r.isProtected ~= nil and r.isProtected(r) == true)
+			if r.isBfly and not r.fadingOut and not prot and M.AmbientEntityLive(r) then
 				local rp = r.pos or pp
 				local d = math.sqrt((rp.x - pp.x) ^ 2 + (rp.y - pp.y) ^ 2)
 				if d > maxD then maxD = d end
@@ -3044,4 +3362,9 @@ function M.UpdateButterflies(pp)
 		M.BflyEnsureFastTick()
 		M.BflyUpdatePrompt(me, pp)
 	end
+	if cpuT0 ~= nil and M.RecordCpuMs ~= nil then
+		M.RecordCpuMs("UpdateButterflies", M.CpuClockMs() - cpuT0)
+	end
 end
+
+M.WildlifeLoadConfig()

@@ -1,0 +1,534 @@
+#!/usr/bin/env python3
+"""Build 1024x1024 diffuse (_diff.tif) + CryEngine DirectX normal/smoothness (_ddna.tif)
+textures, .mtl materials (MTL_FLAG_NOSHADOW = 524464), and .cdf character definitions for
+Phases 1B, 2, and 4 of Bohemian Ambient Wildlife (mod/WILDLIFE_PLAN.md):
+
+  Phase 1B (Objects/characters/animals/moonshine_amphibian/):
+    - moonshine_edible_frog     (Pelophylax kl. esculentus — cg-bob Animated Frog rig)
+    - moonshine_marsh_frog      (Pelophylax ridibundus olive-bronze morph — cg-bob rig)
+    - moonshine_fire_salamander (Salamandra salamandra — snowmuffin rig)
+
+  Phase 2 (Objects/characters/animals/moonshine_reptile/):
+    - moonshine_grass_snake     (Natrix natrix — snowmuffin Natrix rig, unified 1024 atlas)
+    - moonshine_slow_worm       (Anguis fragilis — copper-bronze morph on Natrix rig)
+    - moonshine_adder           (Vipera berus — snowmuffin Vipera rig, unified 1024 atlas)
+    - moonshine_sand_lizard     (Lacerta agilis — emerald-flanked male on Podarcis rig)
+    - moonshine_wall_lizard     (Podarcis muralis — mottled stone-brown on Podarcis rig)
+
+  Phase 4 (Objects/characters/animals/moonshine_mammal/):
+    - moonshine_hedgehog        (Erinaceus roumanicus — katerynabondarenko rig)
+    - moonshine_red_squirrel    (Sciurus vulgaris rufous morph — animated3d Squirrel_A3 rig)
+    - moonshine_dark_squirrel   (Sciurus vulgaris dark Bohemian morph — Squirrel_A3 rig)
+    - moonshine_glowworm        (Lampyris noctiluca — segmented bioluminescent glow-worm)
+"""
+
+from __future__ import annotations
+
+import argparse
+import math
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+REPO = Path(__file__).resolve().parent.parent
+PAK = REPO / "mod/assets/pak"
+
+
+def save_tif_pair(out_tifs: Path, name: str, diff_rgba: np.ndarray, ddna_rgba: np.ndarray) -> None:
+    Image.fromarray(diff_rgba, "RGBA").save(out_tifs / f"{name}_diff.tif", compression="tiff_lzw")
+    Image.fromarray(diff_rgba, "RGBA").save(out_tifs / f"{name}_diff.png")
+    Image.fromarray(ddna_rgba, "RGBA").save(out_tifs / f"{name}_ddna.tif", compression="tiff_lzw")
+
+
+def height_to_ddna(h: np.ndarray, strength: float, smoothness: float | np.ndarray) -> np.ndarray:
+    dy, dx = np.gradient(h.astype(np.float32) * strength)
+    nx = -dx
+    ny = -dy
+    nz = np.ones_like(dx)
+    inv = 1.0 / np.sqrt(nx * nx + ny * ny + nz * nz)
+    out = np.zeros((h.shape[0], h.shape[1], 4), dtype=np.uint8)
+    out[:, :, 0] = np.clip((nx * inv * 0.5 + 0.5) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    out[:, :, 1] = np.clip((ny * inv * 0.5 + 0.5) * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    out[:, :, 2] = 255
+    if isinstance(smoothness, np.ndarray):
+        out[:, :, 3] = np.clip(smoothness * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    else:
+        out[:, :, 3] = int(round(float(smoothness) * 255.0))
+    return out
+
+
+def ogl_normal_to_ddna(nrm_im: Image.Image, rough_im: Image.Image | None, size: tuple[int, int], smooth_scale: float = 1.0, smooth_bias: float = 0.0) -> np.ndarray:
+    """Convert OpenGL (+Y) tangent normal + linear roughness into CryEngine DirectX (-Y) _ddna RGBA."""
+    nrm = np.asarray(nrm_im.convert("RGB").resize(size, Image.Resampling.LANCZOS), dtype=np.float32)
+    out = np.zeros((size[1], size[0], 4), dtype=np.uint8)
+    out[:, :, 0] = np.clip(nrm[:, :, 0], 0, 255).astype(np.uint8)
+    out[:, :, 1] = np.clip(255.0 - nrm[:, :, 1], 0, 255).astype(np.uint8)  # Flip +Y OpenGL -> -Y DirectX!
+    out[:, :, 2] = 255
+    if rough_im is not None:
+        rgh = np.asarray(rough_im.convert("L").resize(size, Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
+        sm = np.clip((1.0 - rgh) * smooth_scale + smooth_bias, 0.08, 0.92)
+        out[:, :, 3] = np.clip(sm * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    else:
+        out[:, :, 3] = int(round(np.clip(smooth_bias, 0.1, 0.9) * 255.0))
+    return out
+
+
+def dx_normal_to_ddna(nrm_im: Image.Image, rough_im: Image.Image | None, size: tuple[int, int], smooth_scale: float = 1.0, smooth_bias: float = 0.0) -> np.ndarray:
+    """Pack already-DirectX (-Y) tangent normal + roughness into CryEngine _ddna RGBA."""
+    nrm = np.asarray(nrm_im.convert("RGB").resize(size, Image.Resampling.LANCZOS), dtype=np.float32)
+    out = np.zeros((size[1], size[0], 4), dtype=np.uint8)
+    out[:, :, 0] = np.clip(nrm[:, :, 0], 0, 255).astype(np.uint8)
+    out[:, :, 1] = np.clip(nrm[:, :, 1], 0, 255).astype(np.uint8)
+    out[:, :, 2] = 255
+    if rough_im is not None:
+        rgh = np.asarray(rough_im.convert("L").resize(size, Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
+        sm = np.clip((1.0 - rgh) * smooth_scale + smooth_bias, 0.08, 0.92)
+        out[:, :, 3] = np.clip(sm * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    else:
+        out[:, :, 3] = int(round(np.clip(smooth_bias, 0.1, 0.9) * 255.0))
+    return out
+
+
+def write_single_submtl_and_cdf(
+    rel_dir: str,
+    mtl_name: str,
+    chr_name: str,
+    skin_name: str,
+    comment: str,
+    diffuse: str = "0.46,0.46,0.46",
+    specular: str = "0.012,0.012,0.012",
+    shininess: int = 24,
+    alpha_test: float = 0.0,
+    opacity: float = 1.0,
+    indirect: str = "0.35,0.35,0.35",
+    emissive: str = "",
+    second_submtl_spec: tuple[str, str, int] | None = None,
+) -> None:
+    out_dir = PAK / rel_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rel_lo = rel_dir.lower()
+    atest = f' AlphaTest="{alpha_test:.2f}"' if alpha_test > 0 else ""
+    emis = f' Emissive="{emissive}"' if emissive else ""
+
+    sub2 = ""
+    if second_submtl_spec is not None:
+        d2, sp2, sh2 = second_submtl_spec
+        sub2 = (
+            '\t\t<Material Name="SubMtl2" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" '
+            f'StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" '
+            f'Diffuse="{d2}" Specular="{sp2}" Opacity="1" Shininess="{sh2}" vertModifType="0" LayerAct="1">\n'
+            "\t\t\t<Textures>\n"
+            f'\t\t\t\t<Texture Map="Diffuse" File="{rel_lo}/{mtl_name}_diff.tif" />\n'
+            f'\t\t\t\t<Texture Map="Bumpmap" File="{rel_lo}/{mtl_name}_ddna.tif" />\n'
+            "\t\t\t</Textures>\n"
+            f'\t\t\t<PublicParams EmittanceMapGamma="1" IndirectColor="{indirect}" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />\n'
+            "\t\t</Material>\n"
+        )
+
+    mtl_xml = (
+        '<?xml version="1.0" encoding="us-ascii"?>\n'
+        f"<!-- {comment} -->\n"
+        '<Material MtlFlags="524592" vertModifType="0">\n'
+        "\t<SubMaterials>\n"
+        '\t\t<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" '
+        'StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" '
+        f'Diffuse="{diffuse}" Specular="{specular}"{emis} Opacity="{opacity:.2f}" Shininess="{shininess}"{atest} '
+        'vertModifType="0" LayerAct="1">\n'
+        "\t\t\t<Textures>\n"
+        f'\t\t\t\t<Texture Map="Diffuse" File="{rel_lo}/{mtl_name}_diff.tif" />\n'
+        f'\t\t\t\t<Texture Map="Bumpmap" File="{rel_lo}/{mtl_name}_ddna.tif" />\n'
+        "\t\t\t</Textures>\n"
+        f'\t\t\t<PublicParams EmittanceMapGamma="1" IndirectColor="{indirect}" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />\n'
+        "\t\t</Material>\n"
+        f"{sub2}"
+        "\t</SubMaterials>\n"
+        f'\t<PublicParams EmittanceMapGamma="1" IndirectColor="{indirect}" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />\n'
+        "</Material>\n"
+    )
+    (out_dir / f"{mtl_name}.mtl").write_text(mtl_xml, encoding="utf-8", newline="\n")
+
+    if chr_name and skin_name:
+        cdf_xml = (
+            '<?xml version="1.0" encoding="us-ascii"?>\n'
+            "<CharacterDefinition>\n"
+            f'\t<Model File="{rel_lo}/{chr_name}.chr" />\n'
+            "\t<AttachmentList>\n"
+            f'\t\t<Attachment Type="CA_SKIN" AName="body" '
+            f'Binding="{rel_lo}/{skin_name}.skin" '
+            f'Material="{rel_lo}/{mtl_name}.mtl" Flags="0" />\n'
+            "\t</AttachmentList>\n"
+            "</CharacterDefinition>\n"
+        )
+        (out_dir / f"{mtl_name}.cdf").write_text(cdf_xml, encoding="utf-8", newline="\n")
+
+
+def build_phase1b_amphibians(unpack: Path, out_tifs: Path) -> None:
+    rel = "Objects/characters/animals/moonshine_amphibian"
+    # 1. Edible Green Water Frog (Pelophylax kl. esculentus) from cg-bob common_frog_col1.png
+    c1 = np.asarray(Image.open(unpack / "frog/blender/textures/common_frog_col1.png").convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
+    c3 = np.asarray(Image.open(unpack / "frog/blender/textures/common_frog_col3.png").convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
+
+    # Enhance grass-emerald dorsal hue on Pelophylax kl. esculentus while keeping cream belly & dark spots
+    grn_mask = np.clip((c1[:, :, 1] - c1[:, :, 0]) * 4.5, 0.0, 1.0)
+    edible = c1.copy()
+    edible[:, :, 0] = np.clip(c1[:, :, 0] * (1.0 - 0.16 * grn_mask), 0.0, 1.0)
+    edible[:, :, 1] = np.clip(c1[:, :, 1] * (1.0 + 0.18 * grn_mask), 0.0, 1.0)
+    edible[:, :, 2] = np.clip(c1[:, :, 2] * (1.0 - 0.12 * grn_mask), 0.0, 1.0)
+
+    # Subtle moist amphibian skin micro-granulation heightfield
+    yy, xx = np.mgrid[0:1024, 0:1024].astype(np.float32)
+    lum = 0.299 * edible[:, :, 0] + 0.587 * edible[:, :, 1] + 0.114 * edible[:, :, 2]
+    pores = 0.5 + 0.25 * np.sin(xx * 0.45) * np.cos(yy * 0.45) + 0.25 * np.sin(xx * 1.1 + yy * 0.8)
+    h_frog = np.clip(lum * 0.65 + pores * 0.18, 0.0, 1.0)
+    ddna_frog = height_to_ddna(h_frog, strength=1.8, smoothness=0.76)
+
+    edible_rgba = np.dstack([np.clip(edible * 255.0 + 0.5, 0, 255).astype(np.uint8), np.full((1024, 1024), 255, dtype=np.uint8)])
+    save_tif_pair(out_tifs, "moonshine_edible_frog", edible_rgba, ddna_frog)
+    write_single_submtl_and_cdf(
+        rel, "moonshine_edible_frog", "moonshine_frog", "frog_body",
+        "Edible Green Water Frog (Pelophylax kl. esculentus) — cg-bob Animated Frog rig",
+        diffuse="0.46,0.48,0.44", specular="0.016,0.017,0.016", shininess=36,
+    )
+
+    # 2. Marsh Frog olive-bronze morph
+    marsh = np.clip(0.62 * c3 + 0.38 * c1, 0.0, 1.0)
+    marsh_rgba = np.dstack([np.clip(marsh * 255.0 + 0.5, 0, 255).astype(np.uint8), np.full((1024, 1024), 255, dtype=np.uint8)])
+    save_tif_pair(out_tifs, "moonshine_marsh_frog", marsh_rgba, height_to_ddna(h_frog, strength=1.8, smoothness=0.72))
+    write_single_submtl_and_cdf(
+        rel, "moonshine_marsh_frog", "moonshine_frog", "frog_body",
+        "Marsh Frog (Pelophylax ridibundus) — cg-bob Animated Frog rig",
+        diffuse="0.46,0.46,0.44", specular="0.015,0.016,0.015", shininess=34,
+    )
+
+    # 3. Fire Salamander (Salamandra salamandra — snowmuffin)
+    sal_d = unpack / "salamandra/textures"
+    sal_col = np.asarray(Image.open(sal_d / "Salamandra_BaseColor.png").convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS), dtype=np.uint8)
+    # Ensure bottom-right swatch [940:1024, 940:1024] is deep obsidian black for Face_LOD2 UVs!
+    sal_col = sal_col.copy()
+    sal_col[940:1024, 940:1024] = (10, 10, 12)
+    sal_rgba = np.dstack([sal_col, np.full((1024, 1024), 255, dtype=np.uint8)])
+    sal_ddna = ogl_normal_to_ddna(
+        Image.open(sal_d / "Salamandra_Normal.png"),
+        Image.open(sal_d / "Salamandra_Roughness.png"),
+        (1024, 1024),
+        smooth_scale=0.65,
+        smooth_bias=0.32,
+    )
+    save_tif_pair(out_tifs, "moonshine_fire_salamander", sal_rgba, sal_ddna)
+    write_single_submtl_and_cdf(
+        rel, "moonshine_fire_salamander", "moonshine_salamander", "salamander_body",
+        "European Fire Salamander (Salamandra salamandra) — snowmuffin rig",
+        diffuse="0.48,0.48,0.48", specular="0.018,0.018,0.019", shininess=42,
+        second_submtl_spec=("0.35,0.35,0.38", "0.028,0.028,0.030", 52),
+    )
+    print("built Phase 1B amphibians")
+
+
+def pack_snake_atlas(
+    body_col: Image.Image, body_nrm: Image.Image | None, body_rgh: Image.Image | None,
+    head_col: Image.Image, head_nrm: Image.Image | None, head_rgh: Image.Image | None,
+    rost_col: Image.Image, eye_col: Image.Image,
+    smooth_bias: float = 0.22,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Pack multi-material snake maps into unified 1024x1024 RGBA diffuse + DX _ddna!
+    UV convention (matches build_wildlife_rigs_wl1.py):
+      - Body:    u in [0.00..1.00], v in [0.50..1.00] -> img y in [0..512], x in [0..1024]
+      - Head:    u in [0.01..0.49], v in [0.01..0.49] -> img y in [512..1024], x in [0..512]
+      - Rostral: u in [0.51..0.74], v in [0.01..0.49] -> img y in [512..1024], x in [512..768]
+      - Eye:     u in [0.76..0.92], v in [0.26..0.49] -> img y in [512..768], x in [768..960]
+      - Swatches x in [960..1024]: Pupil y=[512..640], Mouth y=[640..768], Tongue y=[768..1024]
+    """
+    diff = np.zeros((1024, 1024, 4), dtype=np.uint8)
+    diff[:, :, 3] = 255
+    ddna = np.zeros((1024, 1024, 4), dtype=np.uint8)
+    ddna[:, :, 0] = 128
+    ddna[:, :, 1] = 128
+    ddna[:, :, 2] = 255
+    ddna[:, :, 3] = int(round((0.35 + smooth_bias) * 255))
+
+    diff[0:512, 0:1024, :3] = np.asarray(body_col.convert("RGB").resize((1024, 512), Image.Resampling.LANCZOS), dtype=np.uint8)
+    diff[512:1024, 0:512, :3] = np.asarray(head_col.convert("RGB").resize((512, 512), Image.Resampling.LANCZOS), dtype=np.uint8)
+    diff[512:1024, 512:768, :3] = np.asarray(rost_col.convert("RGB").resize((256, 512), Image.Resampling.LANCZOS), dtype=np.uint8)
+    diff[512:768, 768:960, :3] = np.asarray(eye_col.convert("RGB").resize((192, 256), Image.Resampling.LANCZOS), dtype=np.uint8)
+    diff[768:1024, 768:960, :3] = (24, 20, 20)
+    diff[512:640, 960:1024, :3] = (10, 10, 12)   # Pupil
+    diff[640:768, 960:1024, :3] = (34, 24, 24)   # Mouth seam
+    diff[768:1024, 960:1024, :3] = (38, 22, 26)  # Forked tongue
+
+    if body_nrm is not None:
+        ddna[0:512, 0:1024] = ogl_normal_to_ddna(body_nrm, body_rgh, (1024, 512), smooth_scale=0.65, smooth_bias=smooth_bias)
+    if head_nrm is not None:
+        ddna[512:1024, 0:512] = ogl_normal_to_ddna(head_nrm, head_rgh, (512, 512), smooth_scale=0.65, smooth_bias=smooth_bias)
+    ddna[512:768, 768:960, 3] = 225  # Glossy eye cornea
+    return diff, ddna
+
+
+def build_phase2_reptiles(unpack: Path, out_tifs: Path) -> None:
+    rel = "Objects/characters/animals/moonshine_reptile"
+
+    # 1. Bohemian Grass Snake (Natrix natrix) — enhance golden-cream neck collar on Natrix_Head + Body
+    nd = unpack / "natrix/textures"
+    nb_col = Image.open(nd / "Natrix_Body_BaseColor.png").convert("RGB")
+    nh_col = Image.open(nd / "Natrix_Head_BaseColor.png").convert("RGB")
+    nr_col = Image.open(nd / "Natrix_Rostral_BaseColor.png").convert("RGB")
+    eye_gold = Image.new("RGB", (128, 128), (156, 128, 52))
+
+    # Brighten warm cream-yellow collar band at posterior margin of Natrix_Head (`x > 0.78` in Natrix_Head_BaseColor)
+    nh_arr = np.asarray(nh_col, dtype=np.float32) / 255.0
+    hh, hw, _ = nh_arr.shape
+    yy, xx = np.mgrid[0:hh, 0:hw].astype(np.float32)
+    tx = xx / float(hw - 1)
+    ty = yy / float(hh - 1)
+    # Pale yellow collar crescents on left & right nape (`tx in [0.76..0.93]`, dorsal-lateral `ty in [0.18..0.44] & [0.56..0.82]`)
+    lat = np.exp(-((ty - 0.30) * 8.5) ** 2) + np.exp(-((ty - 0.70) * 8.5) ** 2)
+    collar = np.exp(-((tx - 0.84) * 16.0) ** 2) * np.clip(lat, 0.0, 1.0) * 0.78
+    blk_post = np.exp(-((tx - 0.93) * 20.0) ** 2) * np.clip(lat, 0.0, 1.0) * 0.72
+    nh_natrix = nh_arr * (1.0 - collar[:, :, None]) + np.array([0.92, 0.84, 0.36], dtype=np.float32)[None, None, :] * collar[:, :, None]
+    nh_natrix = nh_natrix * (1.0 - blk_post[:, :, None]) + np.array([0.05, 0.05, 0.05], dtype=np.float32)[None, None, :] * blk_post[:, :, None]
+
+    gs_diff, gs_ddna = pack_snake_atlas(
+        nb_col, Image.open(nd / "Natrix_Body_Normal.png"), Image.open(nd / "Natrix_Body_Roughness.png"),
+        Image.fromarray(np.clip(nh_natrix * 255.0 + 0.5, 0, 255).astype(np.uint8)),
+        Image.open(nd / "Natrix_Head_Normal.png"), Image.open(nd / "Natrix_Head_Roughness.png"),
+        nr_col, eye_gold, smooth_bias=0.20,
+    )
+    save_tif_pair(out_tifs, "moonshine_grass_snake", gs_diff, gs_ddna)
+    write_single_submtl_and_cdf(
+        rel, "moonshine_grass_snake", "moonshine_natrix", "natrix_body",
+        "Bohemian Grass Snake (Natrix natrix) — snowmuffin Natrix rig",
+        diffuse="0.46,0.46,0.45", specular="0.014,0.014,0.014", shininess=30,
+    )
+
+    # 2. Slow Worm (Anguis fragilis) — smooth burnished bronze-copper coat on Natrix rig!
+    nb_blur = np.asarray(nb_col.resize((1024, 512), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(6.0)), dtype=np.float32) / 255.0
+    lum_b = 0.299 * nb_blur[:, :, 0] + 0.587 * nb_blur[:, :, 1] + 0.114 * nb_blur[:, :, 2]
+    yb, xb = np.mgrid[0:512, 0:1024].astype(np.float32)
+    vy = yb / 511.0
+    # Dorsal bronze-gold midline (`vy ~ 0.50`) with rich dark copper-brown flanks
+    dors = np.exp(-((vy - 0.50) * 3.8) ** 2)
+    sw_body = np.dstack([
+        np.clip((0.32 + 0.34 * dors) * (0.75 + 0.45 * lum_b), 0.0, 1.0),
+        np.clip((0.20 + 0.23 * dors) * (0.75 + 0.45 * lum_b), 0.0, 1.0),
+        np.clip((0.11 + 0.10 * dors) * (0.75 + 0.45 * lum_b), 0.0, 1.0),
+    ])
+    nh_blur = np.asarray(nh_col.resize((512, 512), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(5.0)), dtype=np.float32) / 255.0
+    lum_h = 0.299 * nh_blur[:, :, 0] + 0.587 * nh_blur[:, :, 1] + 0.114 * nh_blur[:, :, 2]
+    sw_head = np.dstack([np.clip(0.54 * lum_h + 0.12, 0, 1), np.clip(0.37 * lum_h + 0.07, 0, 1), np.clip(0.20 * lum_h + 0.04, 0, 1)])
+
+    sw_diff, sw_ddna = pack_snake_atlas(
+        Image.fromarray(np.clip(sw_body * 255, 0, 255).astype(np.uint8)),
+        Image.open(nd / "Natrix_Body_Normal.png"), Image.open(nd / "Natrix_Body_Roughness.png"),
+        Image.fromarray(np.clip(sw_head * 255, 0, 255).astype(np.uint8)),
+        Image.open(nd / "Natrix_Head_Normal.png"), Image.open(nd / "Natrix_Head_Roughness.png"),
+        Image.fromarray(np.clip(sw_head[:256, :256] * 255, 0, 255).astype(np.uint8)),
+        Image.new("RGB", (128, 128), (110, 72, 36)),
+        smooth_bias=0.38,  # Glossy osteoderm scales!
+    )
+    save_tif_pair(out_tifs, "moonshine_slow_worm", sw_diff, sw_ddna)
+    write_single_submtl_and_cdf(
+        rel, "moonshine_slow_worm", "moonshine_natrix", "natrix_body",
+        "Slow Worm (Anguis fragilis) — snowmuffin Natrix rig",
+        diffuse="0.48,0.46,0.44", specular="0.018,0.016,0.014", shininess=38,
+    )
+
+    # 3. European Adder (Vipera berus — snowmuffin Vipera rig)
+    vd = unpack / "vipera/textures"
+    vp_diff, vp_ddna = pack_snake_atlas(
+        Image.open(vd / "Vipera_Body_BaseColor_v12.png"),
+        Image.open(vd / "Vipera_Neck11_Body_Normal.png"),
+        Image.open(vd / "Vipera_Body_Roughness_v12.png"),
+        Image.open(vd / "Vipera_Lip07_BaseColor.png"),
+        Image.open(vd / "Vipera_Neck11_Head_Normal.png"),
+        Image.open(vd / "Vipera_Lip07_Roughness.png"),
+        Image.open(vd / "Vipera_Front_BaseColor_v10.png"),
+        Image.open(vd / "Vipera_Eye_BaseColor_v9.png"),
+        smooth_bias=0.14,  # Matte keeled viper scales
+    )
+    save_tif_pair(out_tifs, "moonshine_adder", vp_diff, vp_ddna)
+    write_single_submtl_and_cdf(
+        rel, "moonshine_adder", "moonshine_vipera", "vipera_body",
+        "European Adder (Vipera berus) — snowmuffin Vipera rig",
+        diffuse="0.46,0.46,0.46", specular="0.011,0.011,0.011", shininess=20,
+    )
+
+    # 4 & 5. Wall Lizard (Podarcis muralis) & Breeding-Male Sand Lizard (Lacerta agilis)
+    pd = unpack / "podarcis/textures"
+    pod_col = np.asarray(Image.open(pd / "Podarcis_BaseColor.png").convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
+    pod_ddna = ogl_normal_to_ddna(
+        Image.open(pd / "Podarcis_Normal.png"),
+        Image.open(pd / "Podarcis_Roughness.png"),
+        (1024, 1024),
+        smooth_scale=0.65,
+        smooth_bias=0.18,
+    )
+    wl_rgba = np.dstack([np.clip(pod_col * 255.0 + 0.5, 0, 255).astype(np.uint8), np.full((1024, 1024), 255, dtype=np.uint8)])
+    save_tif_pair(out_tifs, "moonshine_wall_lizard", wl_rgba, pod_ddna)
+    write_single_submtl_and_cdf(
+        rel, "moonshine_wall_lizard", "moonshine_lizard", "lizard_body",
+        "Common Wall Lizard (Podarcis muralis) — snowmuffin Podarcis rig",
+        diffuse="0.46,0.46,0.45", specular="0.013,0.013,0.013", shininess=26,
+    )
+
+    # Sand Lizard (Lacerta agilis): dorsal pelt island sits in x in [40..440], y in [520..980] of 1024x1024!
+    # Measure dorsal island midline per row and tint lateral flanks vivid breeding-male emerald green!
+    sand = pod_col.copy()
+    lum_p = 0.299 * pod_col[:, :, 0] + 0.587 * pod_col[:, :, 1] + 0.114 * pod_col[:, :, 2]
+    for ry in range(480, 995):
+        xs = np.where(lum_p[ry, :450] > 0.04)[0]
+        if len(xs) >= 14:
+            x_mid = 0.5 * (xs[0] + xs[-1])
+            half_w = max(6.0, 0.5 * (xs[-1] - xs[0]))
+            dx_norm = np.abs(np.arange(450, dtype=np.float32) - x_mid) / half_w
+            # Flanks (`0.28 < dx_norm <= 1.0`) become bright emerald-green while preserving dark spots & vertebral band!
+            flank = np.clip((dx_norm - 0.24) / 0.28, 0.0, 1.0) * (lum_p[ry, :450] > 0.04).astype(np.float32)
+            row_lum = lum_p[ry, :450]
+            em_r = row_lum * 0.42
+            em_g = np.clip(row_lum * 1.48 + 0.04, 0.0, 0.88)
+            em_b = row_lum * 0.36
+            sand[ry, :450, 0] = sand[ry, :450, 0] * (1.0 - 0.78 * flank) + em_r * (0.78 * flank)
+            sand[ry, :450, 1] = sand[ry, :450, 1] * (1.0 - 0.78 * flank) + em_g * (0.78 * flank)
+            sand[ry, :450, 2] = sand[ry, :450, 2] * (1.0 - 0.78 * flank) + em_b * (0.78 * flank)
+
+    sl_rgba = np.dstack([np.clip(sand * 255.0 + 0.5, 0, 255).astype(np.uint8), np.full((1024, 1024), 255, dtype=np.uint8)])
+    save_tif_pair(out_tifs, "moonshine_sand_lizard", sl_rgba, pod_ddna)
+    write_single_submtl_and_cdf(
+        rel, "moonshine_sand_lizard", "moonshine_lizard", "lizard_body",
+        "Bohemian Sand Lizard (Lacerta agilis) — snowmuffin Podarcis rig",
+        diffuse="0.46,0.48,0.45", specular="0.013,0.014,0.013", shininess=26,
+    )
+    print("built Phase 2 reptiles")
+
+
+def build_phase4_mammals_and_glowworm(unpack: Path, out_tifs: Path) -> None:
+    rel = "Objects/characters/animals/moonshine_mammal"
+    out_dir = PAK / rel
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. Northern White-Breasted Hedgehog (Erinaceus roumanicus — katerynabondarenko)
+    hd = unpack / "hedgehog/Textures/Textures"
+    hh_col = np.asarray(Image.open(hd / "Hedgehog_Base_color.png").convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
+    # Slightly warm & lighten pale chest/ventral fur patches for Bohemian Erinaceus roumanicus
+    lum_hh = hh_col.mean(axis=2)
+    pale = np.clip((lum_hh - 0.42) * 2.2, 0.0, 1.0)
+    hh_col = np.clip(hh_col * (1.0 + 0.12 * pale[:, :, None]), 0.0, 1.0)
+    hh_rgba = np.dstack([np.clip(hh_col * 255.0 + 0.5, 0, 255).astype(np.uint8), np.full((1024, 1024), 255, dtype=np.uint8)])
+    hh_ddna = dx_normal_to_ddna(
+        Image.open(hd / "Hedgehog_Normal_DirectX.png"),
+        Image.open(hd / "Hedgehog_Roughness.png"),
+        (1024, 1024),
+        smooth_scale=0.45,
+        smooth_bias=0.10,
+    )
+    save_tif_pair(out_tifs, "moonshine_hedgehog", hh_rgba, hh_ddna)
+    write_single_submtl_and_cdf(
+        rel, "moonshine_hedgehog", "moonshine_hedgehog", "hedgehog_body",
+        "Northern White-Breasted Hedgehog (Erinaceus roumanicus) — katerynabondarenko rig",
+        diffuse="0.46,0.45,0.44", specular="0.008,0.008,0.008", shininess=14,
+    )
+
+    # 2 & 3. Eurasian Red Squirrel (Sciurus vulgaris — rufous & dark Bohemian morphs on Squirrel_A3)
+    sd = unpack / "squirrel/Textures_A3/Textures_A3"
+    sq_col = np.asarray(Image.open(sd / "Squirrel_A3_diffuseOriginal.png").convert("RGB").resize((1024, 1024), Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
+    sq_opa = np.asarray(Image.open(sd / "Opacity.png").convert("L").resize((1024, 1024), Image.Resampling.LANCZOS), dtype=np.uint8)
+    sq_ddna = dx_normal_to_ddna(
+        Image.open(sd / "Squirrel_A3_normal.png"),
+        None,
+        (1024, 1024),
+        smooth_bias=0.18,
+    )
+
+    # Identify cream-white chest/belly vs coat/tail fur (`white_mask`: low saturation & high luminance)
+    mx_c = sq_col.max(axis=2)
+    mn_c = sq_col.min(axis=2)
+    sat = (mx_c - mn_c) / np.maximum(mx_c, 1e-4)
+    lum_sq = 0.299 * sq_col[:, :, 0] + 0.587 * sq_col[:, :, 1] + 0.114 * sq_col[:, :, 2]
+    white_belly = np.clip((lum_sq - 0.52) * 4.0, 0.0, 1.0) * np.clip((0.26 - sat) * 5.0, 0.0, 1.0)
+    coat_mask = np.clip(1.0 - white_belly, 0.0, 1.0) * (lum_sq > 0.08).astype(np.float32)
+
+    # Rufous Bohemian Sciurus vulgaris: rich warm chestnut-russet coat + crisp cream belly!
+    ruf = sq_col.copy()
+    ruf[:, :, 0] = np.clip(sq_col[:, :, 0] * (1.0 + 0.26 * coat_mask), 0.0, 1.0)
+    ruf[:, :, 1] = np.clip(sq_col[:, :, 1] * (1.0 - 0.06 * coat_mask), 0.0, 1.0)
+    ruf[:, :, 2] = np.clip(sq_col[:, :, 2] * (1.0 - 0.24 * coat_mask), 0.0, 1.0)
+    ruf_rgba = np.dstack([np.clip(ruf * 255.0 + 0.5, 0, 255).astype(np.uint8), sq_opa])
+    save_tif_pair(out_tifs, "moonshine_red_squirrel", ruf_rgba, sq_ddna)
+    write_single_submtl_and_cdf(
+        rel, "moonshine_red_squirrel", "moonshine_squirrel", "squirrel_body",
+        "Eurasian Red Squirrel rufous morph (Sciurus vulgaris) — animated3d Squirrel_A3 rig",
+        diffuse="0.46,0.45,0.44", specular="0.007,0.007,0.007", shininess=12, alpha_test=0.32,
+    )
+
+    # Dark Bohemian woodland morph: deep chocolate-charcoal coat & tail + contrasting white belly!
+    drk_target = np.dstack([lum_sq * 0.34 + 0.02, lum_sq * 0.25 + 0.015, lum_sq * 0.20 + 0.012])
+    drk = sq_col * (1.0 - 0.88 * coat_mask[:, :, None]) + drk_target * (0.88 * coat_mask[:, :, None])
+    drk_rgba = np.dstack([np.clip(drk * 255.0 + 0.5, 0, 255).astype(np.uint8), sq_opa])
+    save_tif_pair(out_tifs, "moonshine_dark_squirrel", drk_rgba, sq_ddna)
+    write_single_submtl_and_cdf(
+        rel, "moonshine_dark_squirrel", "moonshine_squirrel", "squirrel_body",
+        "Eurasian Red Squirrel dark Bohemian morph (Sciurus vulgaris) — animated3d Squirrel_A3 rig",
+        diffuse="0.46,0.45,0.44", specular="0.007,0.007,0.007", shininess=12, alpha_test=0.32,
+    )
+
+    # 4. Midsummer Glow-Worm (Lampyris noctiluca — 512x512 segmented tergites + glowing chartreuse lantern!)
+    gw_diff = np.zeros((512, 512, 4), dtype=np.uint8)
+    gw_diff[:, :, 3] = 255
+    yg, xg = np.mgrid[0:512, 0:512].astype(np.float32) / 511.0
+    # Top half (`v in [0.5..1.0]`): velvety dark brown-sepia larval segments with pale rose-ochre lateral margins
+    seg = 0.78 + 0.22 * np.cos(yg * 2.0 * math.pi * 10.0)
+    edge_m = np.exp(-((np.abs(xg - 0.5) - 0.42) * 14.0) ** 2)
+    gw_top = np.dstack([
+        (0.16 + 0.26 * edge_m) * seg,
+        (0.11 + 0.16 * edge_m) * seg,
+        (0.08 + 0.09 * edge_m) * seg,
+    ])
+    gw_diff[0:256, :, :3] = np.clip(gw_top[:256] * 255.0 + 0.5, 0, 255).astype(np.uint8)
+    # Bottom half (`v in [0.0..0.5]`): bioluminescent chartreuse-lime abdominal lantern (`560 nm`)!
+    gw_diff[256:512, :, :3] = (162, 255, 68)
+    gw_ddna = height_to_ddna(seg, strength=1.6, smoothness=0.35)
+    save_tif_pair(out_tifs, "moonshine_glowworm", gw_diff, gw_ddna)
+
+    # Glow-worm .mtl: SubMtl1 = dark segmented body, SubMtl2 = glowing bioluminescent lantern (high Emittance/GlowAmount!)
+    rel_lo = rel.lower()
+    gw_mtl = (
+        '<?xml version="1.0" encoding="us-ascii"?>\n'
+        "<!-- Midsummer Glow-Worm (Lampyris noctiluca) -->\n"
+        '<Material MtlFlags="524592" vertModifType="0">\n'
+        "\t<SubMaterials>\n"
+        '\t\t<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" '
+        'StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" '
+        'Diffuse="0.44,0.42,0.40" Specular="0.010,0.010,0.010" Opacity="1" Shininess="18" vertModifType="0" LayerAct="1">\n'
+        "\t\t\t<Textures>\n"
+        f'\t\t\t\t<Texture Map="Diffuse" File="{rel_lo}/moonshine_glowworm_diff.tif" />\n'
+        f'\t\t\t\t<Texture Map="Bumpmap" File="{rel_lo}/moonshine_glowworm_ddna.tif" />\n'
+        "\t\t\t</Textures>\n"
+        '\t\t\t<PublicParams EmittanceMapGamma="1" IndirectColor="0.35,0.35,0.35" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />\n'
+        "\t\t</Material>\n"
+        '\t\t<Material Name="SubMtl2" MtlFlags="524464" Shader="Illum" GenMask="20000000000000" '
+        'StringGenMask="" SurfaceType="" MatTemplate="" '
+        'Diffuse="0.95,1.00,0.55" Specular="0.010,0.020,0.005" Emissive="0.58,1.00,0.18" GlowAmount="2.8" Opacity="1" Shininess="12" vertModifType="0" LayerAct="1">\n'
+        "\t\t\t<Textures>\n"
+        f'\t\t\t\t<Texture Map="Diffuse" File="{rel_lo}/moonshine_glowworm_diff.tif" />\n'
+        "\t\t\t</Textures>\n"
+        '\t\t\t<PublicParams EmittanceMapGamma="1" IndirectColor="1.0,1.0,1.0" />\n'
+        "\t\t</Material>\n"
+        "\t</SubMaterials>\n"
+        "</Material>\n"
+    )
+    (out_dir / "moonshine_glowworm.mtl").write_text(gw_mtl, encoding="utf-8", newline="\n")
+    print("built Phase 4 mammals & glow-worm")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--unpack-dir", type=Path, required=True)
+    ap.add_argument("--out-tifs", type=Path, required=True)
+    args = ap.parse_args()
+
+    args.out_tifs.mkdir(parents=True, exist_ok=True)
+    build_phase1b_amphibians(args.unpack_dir, args.out_tifs)
+    build_phase2_reptiles(args.unpack_dir, args.out_tifs)
+    build_phase4_mammals_and_glowworm(args.unpack_dir, args.out_tifs)
+
+
+if __name__ == "__main__":
+    main()

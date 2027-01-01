@@ -1240,12 +1240,14 @@ def write_mtl_and_cdf(sp: dict) -> None:
         ventral_diff = "0.46,0.46,0.46"
         ventral_indirect = "0.60,0.60,0.60"
 
+    # MtlFlags: 0x80000 (MTL_64BIT_SHADERGENMASK=524288) | 0x20 (MTL_FLAG_NOSHADOW=32) | 0x10 (MTL_FLAG_LIGHTING=16)
+    # Parent adds 0x100 (MTL_FLAG_MULTI_SUBMTL=256) -> 524592; children add 0x80 (MTL_FLAG_PURE_CHILD=128) -> 524464.
     mtl_xml = (
         '<?xml version="1.0" encoding="us-ascii"?>\n'
         f"<!-- {sp['common']} ({sp['latin']}) — {sp['czech']} | Specimen: {sp['institution']} {sp['catalog']} ({sp['license']}) -->\n"
-        '<Material MtlFlags="524544" vertModifType="0">\n'
+        '<Material MtlFlags="524592" vertModifType="0">\n'
         "\t<SubMaterials>\n"
-        '\t\t<Material Name="SubMtl1" MtlFlags="524416" Shader="Illum" GenMask="20000010000000" '
+        '\t\t<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" '
         'StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" '
         f'Diffuse="{dorsal_diff}" Specular="{spec_rgb}" Opacity="1" Shininess="{shininess}" '
         'AlphaTest="0.32" vertModifType="0" LayerAct="1">\n'
@@ -1255,7 +1257,7 @@ def write_mtl_and_cdf(sp: dict) -> None:
         "\t\t\t</Textures>\n"
         '\t\t\t<PublicParams EmittanceMapGamma="1" IndirectColor="0.25,0.25,0.25" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />\n'
         "\t\t</Material>\n"
-        '\t\t<Material Name="SubMtl2" MtlFlags="524416" Shader="Illum" GenMask="20000010000000" '
+        '\t\t<Material Name="SubMtl2" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" '
         'StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" '
         f'Diffuse="{ventral_diff}" Specular="0,0,0" Opacity="1" Shininess="0" '
         'AlphaTest="0.32" vertModifType="0" LayerAct="1">\n'

@@ -865,4 +865,67 @@ case("autopilot_map_disables_and_toasts_in_blocked_location", function(E, M, che
 	E.labels = { interior = false }
 end)
 
+case("autopilot_map_no_reentrant_inst0", function(E, M, check)
+	setupWorld(E, M)
+	local UI = rawget(_G, "UIAction")
+	local origGetArray = UI.GetArray
+	local origCallFn = UI.CallFunction
+	local origIsVis = UI.IsVisible
+	local inst0Calls = {}
+	local teardownGetArrays = 0
+	local inTeardown = false
+
+	UI.GetArray = function(elem, inst, name)
+		if (elem == "ApseMap" or elem == "ApseQuestLogList") and inst == 0 then
+			inst0Calls[#inst0Calls + 1] = "GetArray:" .. tostring(elem) .. ":" .. tostring(name)
+		end
+		if inTeardown then teardownGetArrays = teardownGetArrays + 1 end
+		return origGetArray and origGetArray(elem, inst, name) or nil
+	end
+	UI.CallFunction = function(elem, inst, fn, ...)
+		if elem == "ApseMap" and inst == 0 then
+			inst0Calls[#inst0Calls + 1] = "CallFunction:" .. tostring(fn)
+		end
+		return origCallFn and origCallFn(elem, inst, fn, ...) or nil
+	end
+	UI.IsVisible = function(elem, inst, ...)
+		if elem == "ApseMap" and inst == 0 then
+			inst0Calls[#inst0Calls + 1] = "IsVisible"
+		end
+		return origIsVis and origIsVis(elem, inst, ...) or false
+	end
+
+	local ok, err = pcall(function()
+		inTeardown = true
+		M.AutopilotOnMapEvent("OnInit", {}, 130725)
+		M.AutopilotOnMapEvent("OnInit", {}, 0)
+		inTeardown = false
+
+		M.AutopilotOnMapEvent("OnShow", {}, 130725)
+		M.AutopilotIsMapVisible()
+		M.AutopilotReadMapCursor()
+		M.AutopilotSetMapMarker(100, 200)
+		M.AutopilotClearMapMarker()
+
+		inTeardown = true
+		M.AutopilotOnMapEvent("OnUpdateTooltip", {}, 130725)
+		M.AutopilotOnMapEvent("OnInstanceDestroyed", {}, 0)
+		M.AutopilotOnMapEvent("OnUnload", {}, 0)
+		M.AutopilotOnMapEvent("OnHide", {}, 130725)
+		if M.apQuestLogListener and M.apQuestLogListener.OnQuestLogEvent then
+			M.apQuestLogListener.OnQuestLogEvent(M.apQuestLogListener, "ApseQuestLogList", 0, "OnUnload", {})
+			M.apQuestLogListener.OnQuestLogEvent(M.apQuestLogListener, "ApseQuestLogList", 0, "OnInstanceDestroyed", {})
+		end
+		inTeardown = false
+	end)
+
+	UI.GetArray = origGetArray
+	UI.CallFunction = origCallFn
+	UI.IsVisible = origIsVis
+
+	check(ok, "map lifecycle test raised: " .. tostring(err))
+	check(#inst0Calls == 0, "must never call UIAction on ApseMap/ApseQuestLogList instance 0: " .. table.concat(inst0Calls, ", "))
+	check(teardownGetArrays == 0, "must not call UIAction.GetArray during OnInit/OnUpdateTooltip/teardown, got " .. tostring(teardownGetArrays))
+end)
+
 return { cases = cases, order = order }

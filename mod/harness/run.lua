@@ -34,6 +34,11 @@ for _, name in ipairs(bflySuite.order) do
     suite.order[#suite.order + 1] = name
     suite.cases[name] = bflySuite.cases[name]
 end
+local wlifeSuite = dofile(here .. "/wildlife_cases.lua")
+for _, name in ipairs(wlifeSuite.order) do
+    suite.order[#suite.order + 1] = name
+    suite.cases[name] = wlifeSuite.cases[name]
+end
 local muttSuite = dofile(here .. "/mutt_care_cases.lua")
 for _, name in ipairs(muttSuite.order) do
     suite.order[#suite.order + 1] = name
