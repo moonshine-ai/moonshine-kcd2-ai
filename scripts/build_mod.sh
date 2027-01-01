@@ -97,7 +97,7 @@ tr_args=()
 
 ./mod/build/kcd2modgen --db "$db" --out "$out" --dialogue \
     --assets "$assets" --assets-text mod/assets/text.tsv \
-    "${tr_args[@]}" "${manifest_args[@]}" \
+    ${tr_args[@]+"${tr_args[@]}"} "${manifest_args[@]}" \
     | sed 's/^/  /'
 
 # What this folder was built from: a hash of every tracked file the build reads, so that
