@@ -105,6 +105,7 @@ std::vector<std::string> common_arguments(const Paths& paths, const Settings& se
     if (settings.experimental_quests) args.push_back("--all-quests");
     if (!settings.male_dance_bias) args.push_back("--no-male-dance-bias");
     if (!settings.autopilot) args.push_back("--no-autopilot");
+    if (!settings.wildlife) args.push_back("--no-wildlife");
     if (!settings.language.empty()) {
         args.push_back("--language");
         args.push_back(settings.language);

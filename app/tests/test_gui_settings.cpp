@@ -249,3 +249,18 @@ TEST_CASE("settings: autopilot defaults on and round-trips through moonshine.cfg
     s.autopilot = true;
     CHECK(merge_settings(text, s) == "# mine\n");
 }
+
+TEST_CASE("settings: wildlife defaults on and round-trips through moonshine.cfg") {
+    Settings s;
+    CHECK(s.wildlife);
+    CHECK(parse_settings("wildlife = perhaps\n").wildlife);
+    CHECK_FALSE(parse_settings("wildlife = off\n").wildlife);
+
+    s.wildlife = false;
+    const std::string text = merge_settings("# mine\n", s);
+    CHECK(text == "# mine\nwildlife = off\n");
+    CHECK_FALSE(parse_settings(text).wildlife);
+
+    s.wildlife = true;
+    CHECK(merge_settings(text, s) == "# mine\n");
+}

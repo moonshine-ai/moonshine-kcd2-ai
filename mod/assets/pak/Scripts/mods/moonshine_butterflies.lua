@@ -5,6 +5,72 @@ local M = rawget(_G, "Moonshine")
 if type(M) ~= "table" then return end
 
 M.bflyEnabled = (M.bflyEnabled ~= false)
+M.wildlifeCfgPaths = {
+	"mods/moonshine_names/wildlife.cfg",
+	"wildlife.cfg",
+}
+
+function M.WildlifeParseConfig(txt)
+	local cfg = { enabled = true }
+	if type(txt) ~= "string" or txt == "" then return cfg end
+	for line in string.gmatch(txt, "[^\r\n]+") do
+		local clean = string.gsub(line, "#.*$", "")
+		local k, v = string.match(clean, "^%s*([%w_]+)%s*=%s*(.-)%s*$")
+		if k ~= nil and v ~= nil then
+			k = string.lower(k)
+			local lv = string.lower(v)
+			if k == "enabled" then
+				cfg.enabled = not (lv == "false" or lv == "0" or lv == "off" or lv == "no")
+			end
+		end
+	end
+	return cfg
+end
+
+function M.WildlifeLoadConfig()
+	local txt = nil
+	if System ~= nil and System.LoadTextFile ~= nil then
+		local prevHold = M.diskHold
+		local diskSwitched = false
+		if M.Disk ~= nil then
+			M.diskHold = true
+			pcall(function() M.Disk(1, true); diskSwitched = true end)
+		end
+		for _, path in ipairs(M.wildlifeCfgPaths) do
+			local ok, got = pcall(function() return System.LoadTextFile(path) end)
+			if ok and type(got) == "string" and got ~= "" then
+				txt = got
+				break
+			end
+		end
+		if diskSwitched then
+			pcall(function() M.Disk(2, true) end)
+			M.diskHold = prevHold
+		end
+	end
+	M.wildlifeConfig = M.WildlifeParseConfig(txt)
+	if M.Log ~= nil then
+		M.Log("BRIDGE wildlife config enabled=" .. tostring(M.wildlifeConfig.enabled))
+	end
+	return M.wildlifeConfig
+end
+
+function M.WildlifeIsEnabled()
+	if M.wildlifeTier2Enabled ~= nil then return M.wildlifeTier2Enabled == true end
+	return M.wildlifeConfig == nil or M.wildlifeConfig.enabled ~= false
+end
+
+function M.WildlifeSetEnabled(on)
+	local b = (on == true or on == 1 or on == "true" or on == "1")
+	M.wildlifeTier2Enabled = b
+	if M.Log ~= nil then
+		M.Log("BRIDGE wildlife tier2_enabled=" .. tostring(b))
+	end
+	if not b then
+		if M.CleanupAllButterflies ~= nil then M.CleanupAllButterflies("disabled") end
+		if M.CleanupAllWildlife ~= nil then M.CleanupAllWildlife("disabled") end
+	end
+end
 M.bflyHandMap = (M.modid or "moonshine_names") .. "_bfly_hand"
 M.bflyHandAnim = "mn_bfly_hand_loop"
 M.bflyHandLayer = 8
@@ -460,6 +526,21 @@ function M.AmbientActiveCount()
 	return active, total
 end
 
+-- Number of non-fading, unprotected butterflies/moths currently in `M.ambientPool`.
+-- Higher-priority wildlife (dragonflies, frogs, salamanders, snakes, lizards, hedgehogs,
+-- squirrels, glow-worms) may reclaim these slots when their habitat conditions are met.
+function M.AmbientEvictableButterflyCount()
+	local n = 0
+	for i = 1, #(M.ambientPool or {}) do
+		local r = M.ambientPool[i]
+		if r ~= nil and r.isBfly and not r.fadingOut and M.AmbientEntityLive(r) then
+			local prot = (r == M.bflyHandButterfly) or (r.isProtected ~= nil and r.isProtected(r) == true)
+			if not prot then n = n + 1 end
+		end
+	end
+	return n
+end
+
 function M.StartAmbientFadeOut(rec, now, dur)
 	if rec == nil or rec.fadingOut then return false end
 	rec.fadingOut = true
@@ -536,10 +617,15 @@ function M.EnforceAmbientEntityLimit(pp, now, customMax)
 		if not prot then
 			local rp = r.pos or refPos
 			local d2 = (rp.x - refPos.x) ^ 2 + (rp.y - refPos.y) ^ 2 + ((rp.z - refPos.z) * 0.5) ^ 2
-			evictable[#evictable + 1] = { rec = r, d2 = d2 }
+			-- Butterflies and moths have the lowest priority (`prio = 0`) so dragonflies, frogs,
+			-- salamanders, snakes, lizards, hedgehogs, squirrels, and glow-worms (`prio = 1`)
+			-- are preserved whenever the 5-entity ambient cap is exceeded.
+			local prio = r.isBfly and 0 or 1
+			evictable[#evictable + 1] = { rec = r, d2 = d2, prio = prio }
 		end
 	end
 	table.sort(evictable, function(a, b)
+		if a.prio ~= b.prio then return a.prio < b.prio end
 		if math.abs(a.d2 - b.d2) > 0.01 then return a.d2 > b.d2 end
 		return (a.rec.id or 0) < (b.rec.id or 0)
 	end)
@@ -3046,7 +3132,13 @@ end
 
 function M.UpdateButterflies(pp)
 	if M.Console ~= nil then pcall(M.Console, "bfly") end
-	if not M.bflyEnabled or pp == nil then return end
+	if not M.bflyEnabled or not M.WildlifeIsEnabled() then
+		if #M.bflyActive > 0 or M.bflyHandMode then
+			M.CleanupAllButterflies("disabled")
+		end
+		return
+	end
+	if pp == nil then return end
 	local cpuT0 = M.CpuClockMs ~= nil and M.CpuClockMs() or nil
 	local me = M.Player()
 	local lv = M.BflyCurrentLevelName(pp)
@@ -3108,14 +3200,15 @@ function M.UpdateButterflies(pp)
 	local activeAmbient = M.AmbientActiveCount()
 	local cam, fwd = M.StickCameraBasis(me)
 
-	-- Helper: distance from `pp` to the furthest currently non-fading, non-protected ambient creature
+	-- Helper: distance from `pp` to the furthest currently non-fading, non-protected butterfly/moth
+	-- (butterflies/moths never evict higher-priority wildlife like dragonflies, frogs, or hedgehogs).
 	local function furthestActiveAmbientDist()
 		local maxD = 0.0
 		local hasNpcHeld = false
 		for i = 1, #(M.ambientPool or {}) do
 			local r = M.ambientPool[i]
 			local prot = (r == M.bflyHandButterfly) or (r.isProtected ~= nil and r.isProtected(r) == true)
-			if not r.fadingOut and not prot and M.AmbientEntityLive(r) then
+			if r.isBfly and not r.fadingOut and not prot and M.AmbientEntityLive(r) then
 				local rp = r.pos or pp
 				local d = math.sqrt((rp.x - pp.x) ^ 2 + (rp.y - pp.y) ^ 2)
 				if d > maxD then maxD = d end
@@ -3273,3 +3366,5 @@ function M.UpdateButterflies(pp)
 		M.RecordCpuMs("UpdateButterflies", M.CpuClockMs() - cpuT0)
 	end
 end
+
+M.WildlifeLoadConfig()

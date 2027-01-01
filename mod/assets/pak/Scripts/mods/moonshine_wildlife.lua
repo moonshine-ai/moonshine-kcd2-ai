@@ -1636,7 +1636,12 @@ end
 
 function M.WlifeFastTick(gen)
 	if gen ~= nil and gen ~= M.wlifeTickGen then return end
-	if not M.wlifeEnabled or #M.wlifeActive == 0 then
+	if not M.wlifeEnabled or (M.WildlifeIsEnabled ~= nil and not M.WildlifeIsEnabled()) then
+		if #M.wlifeActive > 0 then M.CleanupAllWildlife("disabled") end
+		M.wlifeTickRunning = false
+		return
+	end
+	if #M.wlifeActive == 0 then
 		M.wlifeTickRunning = false
 		return
 	end
@@ -1708,7 +1713,11 @@ function M.WlifeEnsureFastTick()
 end
 
 function M.UpdateWildlife(pp)
-	if not M.wlifeEnabled or pp == nil then return end
+	if not M.wlifeEnabled or (M.WildlifeIsEnabled ~= nil and not M.WildlifeIsEnabled()) then
+		if #M.wlifeActive > 0 then M.CleanupAllWildlife("disabled") end
+		return
+	end
+	if pp == nil then return end
 	if M.bflyHandMode then return end
 	local cpuT0 = M.CpuClockMs ~= nil and M.CpuClockMs() or nil
 	local function finishCpu()
@@ -1769,7 +1778,8 @@ function M.UpdateWildlife(pp)
 	local maxGlobal = M.ambientMaxEntities or 5
 	local function slotsLeft()
 		local active = M.AmbientActiveCount ~= nil and M.AmbientActiveCount() or #M.wlifeActive
-		return math.max(0, maxGlobal - active)
+		local evictableBfly = M.AmbientEvictableButterflyCount ~= nil and M.AmbientEvictableButterflyCount() or 0
+		return math.max(0, maxGlobal - (active - evictableBfly))
 	end
 
 	if not openAir then

@@ -145,6 +145,7 @@ std::vector<Entry> entries_of(const Settings& s) {
         {"experimental_quests", word(s.experimental_quests), s.experimental_quests == d.experimental_quests},
         {"male_dance_bias", word(s.male_dance_bias), s.male_dance_bias == d.male_dance_bias},
         {"autopilot", word(s.autopilot), s.autopilot == d.autopilot},
+        {"wildlife", word(s.wildlife), s.wildlife == d.wildlife},
         {"language", one_line(s.language), one_line(s.language).empty()},
         {"report_name", one_line(s.report_name), one_line(s.report_name).empty()},
         {"report_email", one_line(s.report_email), one_line(s.report_email).empty()},
@@ -159,6 +160,7 @@ bool Settings::operator==(const Settings& o) const {
            api_url == o.api_url && api_model == o.api_model && api_extra == o.api_extra &&
            api_guessing == o.api_guessing && experimental_quests == o.experimental_quests &&
            male_dance_bias == o.male_dance_bias && autopilot == o.autopilot &&
+           wildlife == o.wildlife &&
            language == o.language &&
            report_name == o.report_name && report_email == o.report_email;
 }
@@ -195,6 +197,7 @@ Settings parse_settings(std::string_view text) {
     s.experimental_quests = flag("experimental_quests", s.experimental_quests);
     s.male_dance_bias = flag("male_dance_bias", s.male_dance_bias);
     s.autopilot = flag("autopilot", s.autopilot);
+    s.wildlife = flag("wildlife", s.wildlife);
     s.language = text_of("language");
     s.report_name = text_of("report_name");
     s.report_email = text_of("report_email");

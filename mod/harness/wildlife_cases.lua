@@ -323,4 +323,86 @@ case("wildlife_perf_cache_and_cpu_budget_warn", function(E, M, check)
 	M.cpuWarnCount = prevWarns
 end)
 
+case("wildlife_butterflies_lowest_priority_in_5_entity_cap", function(E, M, check)
+	-- Fill all 5 ambient slots with 5 butterflies near a sunlit pond (`y >= 1885.2`):
+	-- higher-priority wildlife (Odonata, frog, grass snake) must reclaim slots and fade out
+	-- the butterflies FIRST, even if a butterfly is closer to Henry than a dragonfly!
+	setupWaterside(E, M, 42.0, 1882.0, 166.80, 13.5, function(pt)
+		if pt.y >= 1885.2 then return 1.10 end
+		return -1000
+	end)
+	for k = 1, 5 do
+		M.BflySpawnOne("peacock", {
+			code = "C", x = 42.0 + (k - 3) * 0.4, y = 1883.2, z = 167.35, topZ = 167.35, lift = 0.55,
+		}, M.Now())
+	end
+	check(M.AmbientActiveCount() == 5 and #M.bflyActive == 5, "5 butterflies fill all 5 ambient slots")
+
+	-- Now run UpdateWildlife at the pond: dragonflies/frogs/snake must spawn and evict butterflies first!
+	M.UpdateWildlife(player:GetWorldPos())
+	local liveWlife, liveBfly = 0, 0
+	for _, w in ipairs(M.wlifeActive) do if not w.fadingOut then liveWlife = liveWlife + 1 end end
+	for _, b in ipairs(M.bflyActive) do if not b.fadingOut then liveBfly = liveBfly + 1 end end
+	check(liveWlife >= 3, "higher-priority pond wildlife reclaims slots from butterflies (got " .. tostring(liveWlife) .. ")")
+	check(M.AmbientActiveCount() <= 5, "total non-fading creatures stay capped at 5 (got " .. tostring(M.AmbientActiveCount()) .. ")")
+
+	-- Subsequent UpdateButterflies must NEVER evict active non-butterfly wildlife!
+	local beforeWlife = liveWlife
+	M.UpdateButterflies(player:GetWorldPos())
+	local afterWlife = 0
+	for _, w in ipairs(M.wlifeActive) do if not w.fadingOut then afterWlife = afterWlife + 1 end end
+	check(afterWlife == beforeWlife,
+		string.format("UpdateButterflies never evicts higher-priority wildlife (before=%d, after=%d)", beforeWlife, afterWlife))
+
+	-- Hand-perched butterfly (`M.bflyHandButterfly`) remains protected even when wildlife spawns!
+	setupWaterside(E, M, 900.0, 900.0, 115.0, 21.5, -1000)
+	local handBfly = M.BflySpawnOne("peacock", {
+		code = "C", x = 900.0, y = 901.0, z = 115.8, topZ = 115.8, lift = 0.55,
+	}, M.Now())
+	M.bflyHandButterfly = handBfly
+	for k = 1, 4 do
+		M.WlifeSpawnHedgehog({ x = 900.0 + k * 2.0, y = 905.0, z = 115.0 }, { x = 1, y = 0, z = 0 }, player:GetWorldPos(), M.Now())
+	end
+	M.WlifeSpawnHedgehog({ x = 901.0, y = 902.0, z = 115.0 }, { x = 1, y = 0, z = 0 }, player:GetWorldPos(), M.Now())
+	check(not handBfly.fadingOut, "butterfly perched on Henry's hand is never evicted")
+	M.bflyHandButterfly = nil
+end)
+
+case("wildlife_disable_via_cfg_and_tier2_toggle", function(E, M, check)
+	-- 1. Standalone `mods/moonshine_names/wildlife.cfg` (`enabled = false`) disables both butterflies & wildlife!
+	setupWaterside(E, M, 42.0, 1882.0, 166.80, 13.5, function(pt)
+		if pt.y >= 1885.2 then return 1.10 end
+		return -1000
+	end)
+	M.wildlifeTier2Enabled = nil
+	E.files["mods/moonshine_names/wildlife.cfg"] = "# standalone override\nenabled = false\n"
+	local cfg = M.WildlifeLoadConfig()
+	check(cfg.enabled == false and M.WildlifeIsEnabled() == false, "wildlife.cfg enabled = false disables wildlife")
+
+	M.UpdateButterflies(player:GetWorldPos())
+	M.UpdateWildlife(player:GetWorldPos())
+	check(#M.bflyActive == 0 and #M.wlifeActive == 0, "zero butterflies or wildlife spawn when wildlife.cfg disables them")
+
+	-- Re-enable via wildlife.cfg -> creatures spawn normally
+	E.files["mods/moonshine_names/wildlife.cfg"] = "enabled = true\n"
+	M.WildlifeLoadConfig()
+	check(M.WildlifeIsEnabled() == true, "wildlife.cfg enabled = true re-enables wildlife")
+	M.UpdateButterflies(player:GetWorldPos())
+	M.UpdateWildlife(player:GetWorldPos())
+	check((#M.bflyActive + #M.wlifeActive) >= 1, "creatures spawn when enabled")
+
+	-- 2. Companion app Tier 2 toggle (`Moonshine.WildlifeSetEnabled(false)`) immediately removes all active creatures!
+	M.WildlifeSetEnabled(false)
+	check(M.WildlifeIsEnabled() == false, "WildlifeSetEnabled(false) overrides config")
+	check(#M.bflyActive == 0 and #M.wlifeActive == 0, "WildlifeSetEnabled(false) immediately cleans up active butterflies & wildlife")
+	M.UpdateButterflies(player:GetWorldPos())
+	M.UpdateWildlife(player:GetWorldPos())
+	check(#M.bflyActive == 0 and #M.wlifeActive == 0, "no creatures spawn while WildlifeSetEnabled(false)")
+
+	-- Restore default enabled state for subsequent tests
+	M.wildlifeTier2Enabled = nil
+	E.files["mods/moonshine_names/wildlife.cfg"] = nil
+	M.WildlifeLoadConfig()
+end)
+
 return { cases = cases, order = order }

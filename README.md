@@ -65,6 +65,7 @@ Central Bohemian wildlife inhabits Kuttenberg and Trosky according to habitat, t
 - **Rainy-weather fire salamanders:** Black-and-yellow Fire Salamanders emerge on damp forest paths and stream banks during rainfall and cool dawn/dusk hours.
 - **Reptiles:** Ringed Grass Snakes bask on pond banks and swim across the water when startled, alongside copper Slow Worms, European Adders, emerald Sand Lizards, and Wall Lizards on sunny banks and stone walls.
 - **Mammals & midsummer glow-worms:** Northern White-Breasted Hedgehogs snuffle along village paths at dusk and curl into a spiny ball if Henry or Mutt gets close; Eurasian Red Squirrels (rufous and dark Bohemian morphs) forage near tree trunks and bound vertically up the bark into the canopy; Midsummer Glow-Worms softly light dark woodland brooks at night away from town torches.
+- To disable all added creatures, set `enabled = false` in `mods/moonshine_names/wildlife.cfg` (standalone Tier 1) or untick **Ambient Bohemian wildlife** under **Settings > Advanced** in the Moonshine companion app (Tier 2).
 
 ### Quests & stories
 

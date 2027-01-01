@@ -387,6 +387,8 @@ struct Args {
     bool male_dance_bias = true;
     // --no-autopilot disables Tier 1/Tier 2 on-foot autopilot travel in the mod.
     bool autopilot = true;
+    // --no-wildlife disables all added ambient wildlife creatures in the mod.
+    bool wildlife = true;
     // Target language code ("en", "de", "cs", ...); empty defaults to English / game language.
     std::string language;
     // One soul to inspect. The question "why did that NPC say that" starts with what
@@ -463,6 +465,7 @@ void usage() {
         "                  the game, the save's own switches left alone\n"
         "  --no-male-dance-bias  disable historical hesitation for male NPCs when asked to dance\n"
         "  --no-autopilot  disable on-foot autopilot travel and voice target navigation\n"
+        "  --no-wildlife   disable all added ambient wildlife creatures\n"
         "  --language CODE target language code (en, de, cs, ...; default: match game/en)\n"
         "  --root DIR      game directory holding kcd.log (default: found)\n"
         "  --user DIR      what the engine calls %USER%, holding profiles and saves\n"
@@ -612,6 +615,7 @@ Args parse(int argc, char** argv, bool* stop) {
         else if (arg == "--no-male-dance-bias") args.male_dance_bias = false;
         else if (arg == "--male-dance-bias") args.male_dance_bias = true;
         else if (arg == "--no-autopilot") args.autopilot = false;
+        else if (arg == "--no-wildlife") args.wildlife = false;
         else if (arg == "--language") args.language = value();
         else if (arg == "--root") args.root = value();
         else if (arg == "--user") args.user = value();
@@ -1656,6 +1660,9 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
                         session.hook(
                             std::string("Moonshine.AutopilotSetEnabled(") + (args.autopilot ? "true" : "false") + ")",
                             args.autopilot ? "autopilot enabled" : "autopilot disabled (--no-autopilot)");
+                        session.hook(
+                            std::string("Moonshine.WildlifeSetEnabled(") + (args.wildlife ? "true" : "false") + ")",
+                            args.wildlife ? "wildlife enabled" : "wildlife disabled (--no-wildlife)");
                     }
                     continue;
                 }

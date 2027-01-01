@@ -691,32 +691,36 @@ case("bfly_shared_ambient_entity_cap_and_furthest_fade_out", function(E, M, chec
 	check(M.AmbientActiveCount() == 5, "expected 5 active ambient wildlife entities at cap")
 	check(not frogRec.fadingOut and not snakeRec.fadingOut, "no entities should fade while <= 5")
 
-	-- Spawn 2 closer creatures at 2.5m and 1.8m: the 2 FURTHEST (`frogFar` at 18m and `snakeMid` at 14m)
-	-- must immediately begin fading out, cloning their slot-0 material and ramping opacity down!
+	-- Spawn 2 closer butterflies at 2.5m and 1.8m: because butterflies/moths have the lowest priority,
+	-- the 2 furthest BUTTERFLIES (`b9` at 9m and `b6` at 6m) must fade out first while the higher-priority
+	-- frog (18m) and grass snake (14m) stay active!
 	local b25 = M.BflySpawnOne("red_admiral", { code = "C", x = 500.0, y = 502.5, z = 40.0, topZ = 40.8 }, M.Now())
 	local b18 = M.BflySpawnOne("common_blue", { code = "H", x = 500.0, y = 501.8, z = 40.0, topZ = 40.6 }, M.Now())
 	check(b25 ~= nil and b18 ~= nil, "spawned two closer butterflies")
 	check(M.AmbientActiveCount() == 5, "non-fading active count must never exceed 5")
-	check(frogRec.fadingOut == true and snakeRec.fadingOut == true,
-		"the two furthest entities (18m frog, 14m grass_snake) must be chosen to fade out")
-	check(not b9.fadingOut and not b6.fadingOut and not b4.fadingOut and not b25.fadingOut and not b18.fadingOut,
-		"closer 5 entities must remain active without fading")
-	check(frogFar.matCloned == 0, "fading entity must CloneMaterial(0) before adjusting opacity")
+	check(b9.fadingOut == true and b6.fadingOut == true,
+		"the two furthest low-priority butterflies (9m, 6m) must be chosen to fade out first")
+	check(not frogRec.fadingOut and not snakeRec.fadingOut and not b4.fadingOut and not b25.fadingOut and not b18.fadingOut,
+		"higher-priority wildlife (frog, grass_snake) and closer 3 butterflies/moths must remain active")
+	check(b9.ent.matCloned == 0, "fading entity must CloneMaterial(0) before adjusting opacity")
 
 	-- Advance mid-fade (200 ms into 450 ms fade): opacity should be strictly between 0 and 1, entity still smoothly visible
+	local b9Name, b6Name = b9.name, b6.name
 	E.advance(200)
-	local midOpacity = frogFar:GetMaterialFloat(0, 0, "opacity")
+	local midOpacity = b9.ent:GetMaterialFloat(0, 0, "opacity")
 	check(midOpacity > 0.10 and midOpacity < 0.90,
 		string.format("expected mid-fade opacity in (0.10..0.90), got %.2f", midOpacity))
-	check(System.GetEntityByName("mn_frog_ent_1") ~= nil, "fading entity still present mid-fade")
+	check(System.GetEntityByName(b9Name) ~= nil, "fading entity still present mid-fade")
 
-	-- Advance past 450 ms fade duration: both furthest entities must be completely removed from the world!
+	-- Advance past 450 ms fade duration: both furthest butterflies must be completely removed from the world!
 	E.advance(350)
-	check(System.GetEntityByName("mn_frog_ent_1") == nil and System.GetEntityByName("mn_snake_ent_1") == nil,
+	check(System.GetEntityByName(b9Name) == nil and System.GetEntityByName(b6Name) == nil,
 		"furthest faded-out entities must disappear and be removed after ~0.45s")
 	local activeAfter, totalAfter = M.AmbientActiveCount()
 	check(activeAfter == 5 and totalAfter == 5,
 		string.format("pool must settle to exactly 5 total entities, got active=%d total=%d", activeAfter, totalAfter))
+	M.BflyRemoveEntity(frogFar)
+	M.BflyRemoveEntity(snakeMid)
 
 	-- 2. Live wl1 wall-torch scenario: 5 moths are initially occupied at distant lamps (11..16 m behind Henry)
 	--    and NPC villagers' torches; Henry turns off his own torch and faces a wall-mounted torch 1.1 m ahead.
