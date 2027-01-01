@@ -1398,6 +1398,7 @@ local function qtTalkSkaldStep(stepIdx, step, nextFn)
 		end
 
 		local function aimAndPressE()
+			qtCmd("steer_stop")
 			npc = qtResolveEntity(soul) or npc
 			local npNow = npc and npc:GetWorldPos() or nil
 			local ppNow = me:GetWorldPos()

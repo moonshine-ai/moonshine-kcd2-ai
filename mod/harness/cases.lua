@@ -7538,18 +7538,27 @@ end
 
 case("Switches: a new game has the named stories on and every other quest off, a story as a whole", function(E, M, check)
     shippedDefaults(M)
-    local on = { "Forget Me Not", "Plump as a Friar", "In the Stocks", "Holy Jest", "Words Must Not Fail", "A Beggar's Heart", "A Bump in the Night" }
+    local on = {
+        "Forget Me Not", "Plump as a Friar", "In the Stocks", "Holy Jest",
+        "Words Must Not Fail", "A Beggar's Heart", "A Bump in the Night",
+        "Hard Nut to Crack", "Charity Begins at Home", "The Beggar's Secret",
+        "Words at the Well", "Reap What You Sow",
+    }
     for _, name in ipairs(on) do
         local id = byName(M, name)
         check(id ~= nil and M.QuestOn(id), name .. " is on")
     end
     -- Their other scenes, linked either way round, come with them.
-    for _, name in ipairs({ "Back on the Altar", "A Witness Before the Bailiff", "Letter of the Law", "Blind Pride", "Proof Against Her", "Digging in the Dark" }) do
+    for _, name in ipairs({
+        "Back on the Altar", "A Witness Before the Bailiff", "Letter of the Law",
+        "Blind Pride", "Proof Against Her", "Digging in the Dark",
+        "Through the Back Door", "Hush Money", "A Cow in the Dark", "Mending the Flock",
+    }) do
         local id = byName(M, name)
         check(id ~= nil and M.QuestOn(id), name .. " goes with its story")
     end
-    -- Nothing else: Charity Begins at Home, and any scene linked only to what is off.
-    for _, name in ipairs({ "Charity Begins at Home", "Dirty Linen", "A Mason's Due", "The Cursed Coat", "A Little Bird" }) do
+    -- Nothing else: Dirty Linen, and any scene linked only to what is off.
+    for _, name in ipairs({ "Dirty Linen", "A Mason's Due", "The Cursed Coat", "A Little Bird" }) do
         local id = byName(M, name)
         if id ~= nil then check(not M.QuestOn(id), name .. " is off") end
     end
@@ -7567,7 +7576,7 @@ end)
 
 case("Switches: an off quest is not offered, and /enable gives it back, a story as the app sends it", function(E, M, check)
     shippedDefaults(M)
-    local id, q = byName(M, "Charity Begins at Home")
+    local id, q = byName(M, "Dirty Linen")
     local giver = E.soul(q.giver)
     check(not M.QuestOn(id) and M.QuestOfferable(id) == false, "off, so not offerable")
     local acts = E.look(giver)
@@ -7595,7 +7604,7 @@ end)
 
 case("Switches: an errand taken up goes on when its quest is switched off, and the dump says what is off", function(E, M, check)
     shippedDefaults(M)
-    local id, q = byName(M, "Charity Begins at Home")
+    local id, q = byName(M, "Dirty Linen")
     M.QuestSwitch({ id }, true)
     M.state.quests[id] = { accepted = true }
     M.QuestSwitch({ id }, false)
@@ -7617,7 +7626,7 @@ end)
 
 case("Switches: they are in the save, and a save from before them has the shipped defaults", function(E, M, check)
     shippedDefaults(M)
-    local id = byName(M, "Charity Begins at Home")
+    local id = byName(M, "Dirty Linen")
     local stocks = byName(M, "In the Stocks")
     M.QuestSwitch({ id }, true)
     M.QuestSwitch({ stocks }, false)
@@ -7639,7 +7648,7 @@ case("Switches: the app's experimental-quests setting puts every quest on for th
     -- QuestAll(false) the other way round; the line answers with the new stand, so the
     -- hook is sent once per change.
     shippedDefaults(M)
-    local id = byName(M, "Charity Begins at Home")
+    local id = byName(M, "Dirty Linen")
     local stocks = byName(M, "In the Stocks")
     M.QuestSwitch({ stocks }, false)
     local mark = E.mark()

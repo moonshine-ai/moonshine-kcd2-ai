@@ -52,19 +52,21 @@ else
     paths=("$path_name")
 fi
 
-# Verify $host uses direct local LAN/Wi-Fi (never Tailscale 100.64.0.0/10 or utun*)
+# Verify $host never uses Tailscale (100.64.0.0/10 or *.ts.net); for private LAN IPs also reject VPN utun*
 resolved_host="$(ssh -G "$host" 2>/dev/null | awk '$1 == "hostname" { print $2; exit }')"
 if [[ "$resolved_host" =~ ^100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\. ]] || [[ "$resolved_host" == *.ts.net ]]; then
-    echo "ERROR: $host resolves to Tailscale address ($resolved_host); expected local LAN/Wi-Fi IP." >&2
+    echo "ERROR: $host resolves to Tailscale address ($resolved_host); expected direct LAN or cloud IP." >&2
     exit 2
 fi
-if command -v route >/dev/null 2>&1 && [[ "$resolved_host" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+if command -v route >/dev/null 2>&1 && [[ "$resolved_host" =~ ^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[0-1])\.) ]]; then
     route_if="$(route -n get "$resolved_host" 2>/dev/null | awk '/interface:/ { print $2; exit }')"
     if [[ "$route_if" == utun* ]]; then
         echo "ERROR: Route to $host ($resolved_host) goes over VPN/Tailscale ($route_if); expected local LAN/Wi-Fi." >&2
         exit 2
     fi
     echo "Verified local LAN route to $host ($resolved_host via ${route_if:-lan})"
+else
+    echo "Verified direct route to $host ($resolved_host)"
 fi
 
 # Source host_env.sh in a subshell to read MN_AUTOPILOT & MN_GAME for $host
@@ -204,7 +206,17 @@ ps_src = Path(sys.argv[1]).read_text(encoding="utf-8")
 old_focus = "if (($now - $lastFocus).TotalSeconds -gt 20) {"
 new_focus = "if (-not $settled -and ($now - $lastFocus).TotalSeconds -gt 20) {"
 assert old_focus in ps_src, "Expected 20s MoonshineFocus check in wl1_autopilot.ps1"
-ps_patched = ps_src.replace(old_focus, new_focus, 1).replace("[int]$IdleSec = 180,", "[int]$IdleSec = 75,", 1)
+old_wake = "if ($started -and $proc -and $levelSeen -and -not $reloadAskedAt"
+new_wake = "if ($started -and $proc -and $autoLoaded -and -not $reloadAskedAt"
+assert old_wake in ps_src, "Expected quiet-75s wake check in wl1_autopilot.ps1"
+old_idle = "if ($started -and $proc -and (($now - $lastNews).TotalSeconds -gt $IdleSec)) {"
+new_idle = "if ($started -and $proc -and (($now - $lastNews).TotalSeconds -gt $(if ($autoLoaded) { 75 } else { 240 }))) {"
+assert old_idle in ps_src, "Expected IdleSec check in wl1_autopilot.ps1"
+ps_patched = (
+    ps_src.replace(old_focus, new_focus, 1)
+    .replace(old_wake, new_wake, 1)
+    .replace(old_idle, new_idle, 1)
+)
 Path(sys.argv[2]).write_text(ps_patched, encoding="utf-8")
 
 sh_src = Path(sys.argv[3]).read_text(encoding="utf-8")
@@ -223,7 +235,8 @@ out_sh.write_text(sh_src, encoding="utf-8")
 out_sh.chmod(0o755)
 PY
 
-    MN_HOST="$host" GAME_ARGS='-devmode' BASELINE="$baseline_win" CFG="s_NoFocusVolume = 1" \
+    MN_HOST="$host" MN_AUTOPILOT_SHOT="$run_dir/autopilot_shot.png" MN_SHOTS_DIR="$run_dir/autopilot_shots" \
+        GAME_ARGS='-devmode' BASELINE="$baseline_win" CFG="s_NoFocusVolume = 1" \
         "$ap_sh_patched" "$steps_lua" "$timeout_sec" | tee "$report_txt" \
         | rg --line-buffered 'BRIDGE (probe qtest|auto loaded|auto quitting)|game exited|LOAD FAILED|TIMEOUT|IDLE' || true
 

@@ -45,15 +45,32 @@ $OcrCropScript = {
         $dec = Await-WinRt ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($ras)) ([Windows.Graphics.Imaging.BitmapDecoder])
         $sbmp = Await-WinRt ($dec.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
         $res = Await-WinRt ($script:OcrEngine.RecognizeAsync($sbmp)) ([Windows.Media.Ocr.OcrResult])
+        # WinRT OcrEngine deskews images when background edges/poles look tilted (TextAngle in degrees CW around image center)
+        # and reports Word.BoundingRect in the rotated frame! Un-rotate back to true bitmap pixels so 4K gold-banner Y never shifts.
+        $angDeg = if ($null -ne $res.TextAngle) { [double]$res.TextAngle } else { 0.0 }
+        $hasRot = ([Math]::Abs($angDeg) -gt 0.05)
+        $rad = $angDeg * [Math]::PI / 180.0
+        $cosA = [Math]::Cos($rad); $sinA = [Math]::Sin($rad)
+        $imgCx = $sbmp.PixelWidth * 0.5; $imgCy = $sbmp.PixelHeight * 0.5
         $sb = New-Object System.Text.StringBuilder
         foreach ($ln in $res.Lines) {
             $minX = 99999.0; $minY = 99999.0; $maxX = 0.0; $maxY = 0.0
             foreach ($w in $ln.Words) {
                 $r = $w.BoundingRect
-                if ($r.X -lt $minX) { $minX = $r.X }
-                if ($r.Y -lt $minY) { $minY = $r.Y }
-                if (($r.X + $r.Width) -gt $maxX) { $maxX = $r.X + $r.Width }
-                if (($r.Y + $r.Height) -gt $maxY) { $maxY = $r.Y + $r.Height }
+                if ($hasRot) {
+                    $wcX = ($r.X + $r.Width * 0.5) - $imgCx
+                    $wcY = ($r.Y + $r.Height * 0.5) - $imgCy
+                    $uX = $imgCx + ($wcX * $cosA - $wcY * $sinA)
+                    $uY = $imgCy + ($wcX * $sinA + $wcY * $cosA)
+                    $rx0 = $uX - $r.Width * 0.5; $ry0 = $uY - $r.Height * 0.5
+                    $rx1 = $uX + $r.Width * 0.5; $ry1 = $uY + $r.Height * 0.5
+                } else {
+                    $rx0 = $r.X; $ry0 = $r.Y; $rx1 = $r.X + $r.Width; $ry1 = $r.Y + $r.Height
+                }
+                if ($rx0 -lt $minX) { $minX = $rx0 }
+                if ($ry0 -lt $minY) { $minY = $ry0 }
+                if ($rx1 -gt $maxX) { $maxX = $rx1 }
+                if ($ry1 -gt $maxY) { $maxY = $ry1 }
             }
             $ww = [Math]::Max(1.0, $maxX - $minX)
             $hh = [Math]::Max(1.0, $maxY - $minY)
@@ -647,11 +664,29 @@ namespace MoonshineQuestTest {
 
         // Merge horizontal fragments on the same Y line first, then merge multi-line wrapped choice prompts!
         public List<OcrLineBox> GroupMenuOptions(List<OcrLineBox> rawLines, double cropWidth) {
+            // KCD2 renders all choices of a menu in a single column on EITHER the left half (< 0.46W) OR the right half (> 0.54W).
+            // Determine the active column side first so stray OCR noise on NPC gold brocade / sunlit walls on the opposite side is ignored!
+            double leftWeight = 0.0, rightWeight = 0.0;
+            foreach (var rb in rawLines) {
+                string cl = Regex.Replace(rb.Text, @"^[\+\*\•\-\✦\♦\·]+\s*|\s*[\+\*\•\-\✦\♦\·]+$", "").Trim();
+                if (cl.Length <= 1) continue;
+                double cx = rb.X + rb.W * 0.5;
+                double wt = cl.Length + (rb.IsGoldHighlighted ? 40.0 : 0.0);
+                if (cx < cropWidth * 0.48) leftWeight += wt;
+                else if (cx > cropWidth * 0.52) rightWeight += wt;
+            }
+            bool menuOnLeft = (leftWeight >= rightWeight);
+
             // Pass 1: Merge side-by-side fragments split across the same horizontal text line
             var lineMerged = new List<OcrLineBox>();
             foreach (var b in rawLines) {
                 string cleaned = Regex.Replace(b.Text, @"^[\+\*\•\-\✦\♦\·]+\s*|\s*[\+\*\•\-\✦\♦\·]+$", "").Trim();
                 if (string.IsNullOrEmpty(cleaned) || cleaned.Length <= 1) continue;
+                double cxB = b.X + b.W * 0.5;
+                if (leftWeight + rightWeight > 0) {
+                    if (menuOnLeft && b.X > cropWidth * 0.48) continue;
+                    if (!menuOnLeft && (b.X + b.W) < cropWidth * 0.52) continue;
+                }
                 b.Text = cleaned;
 
                 bool joinedSameLine = false;
@@ -661,8 +696,10 @@ namespace MoonshineQuestTest {
                     double cyB = b.Y + b.H * 0.5;
                     double overlapY = Math.Min(ex.Y + ex.H, b.Y + b.H) - Math.Max(ex.Y, b.Y);
                     double minH = Math.Max(1.0, Math.Min(ex.H, b.H));
-                    // Two distinct vertical menu options NEVER overlap vertically; any Y-overlapping boxes belong to the same option!
-                    if (overlapY > 0.20 * minH || Math.Abs(cyA - cyB) < Math.Max(ex.H, b.H) * 0.55) {
+                    double horizGap = Math.Max(0.0, Math.Max(b.X - (ex.X + ex.W), ex.X - (b.X + b.W)));
+                    // Require horizontal adjacency so opposite-side noise can never fuse onto a menu row!
+                    if (horizGap < Math.Max(48.0, minH * 2.5)
+                        && (overlapY > 0.20 * minH || Math.Abs(cyA - cyB) < Math.Max(ex.H, b.H) * 0.55)) {
                         if (b.X < ex.X) ex.Text = b.Text + " " + ex.Text;
                         else ex.Text = ex.Text + " " + b.Text;
                         double aEx = Math.Max(1.0, ex.W * ex.H);
@@ -692,8 +729,9 @@ namespace MoonshineQuestTest {
                     double leftDiff = Math.Abs(b.X - prev.X);
                     double rightDiff = Math.Abs((b.X + b.W) - (prev.X + prev.W));
                     double alignTol = Math.Max(45.0, prev.H * 2.0);
-                    bool bothGold = b.IsGoldHighlighted && prev.IsGoldHighlighted && gapY < Math.Max(26.0, prev.H * 1.25);
-                    bool sameAlignWrapped = (gapY < Math.Max(18.0, prev.H * 0.80)
+                    bool bothGold = b.IsGoldHighlighted && prev.IsGoldHighlighted && gapY < Math.Max(22.0, prev.H * 1.10);
+                    // At 1920x1080, distinct single-line rows sit ~16-24px apart while wrapped continuation lines sit ~2-8px apart!
+                    bool sameAlignWrapped = (gapY < Math.Min(10.5, prev.H * 0.46)
                         && b.IsGoldHighlighted == prev.IsGoldHighlighted
                         && (leftDiff < alignTol || rightDiff < alignTol));
                     if (bothGold || sameAlignWrapped) {
@@ -991,8 +1029,9 @@ namespace MoonshineQuestTest {
                                 if (sc > topMatch) { topMatch = sc; topIdx = oi; }
                             }
                             // Fast wrong-menu check: if an interactive gold menu has sat on screen for >=7 polls (~2s)
-                            // without containing `wantPrompt` (e.g. generic QA menu when quest wasn't offerable), exit in 2s instead of 160s!
-                            if (topMatch < 0.32) {
+                            // without containing `wantPrompt` (e.g. generic QA menu 'Can I ask you something?' scoring ~0.36
+                            // against 'I have what you asked for.'), exit in 2s so quest_agent.lua can re-aim and retry!
+                            if (topMatch < 0.48) {
                                 unmatchedMenuPolls++;
                                 stableMenuPolls = 0;
                                 prevMenuSig = "";
@@ -1673,7 +1712,7 @@ namespace MoonshineQuestTest {
             double dxM = x - _lastCheckX, dyM = y - _lastCheckY, dzM = z - _lastCheckZ;
             double moved3d = Math.Sqrt(dxM * dxM + dyM * dyM + dzM * dzM);
             bool inTightSpace = onStairs || flatIndoors;
-            if (moved3d >= (inTightSpace ? 0.28 : 0.40) || !_wHeld) {
+            if (moved3d >= (inTightSpace ? 0.28 : 0.40) || !_wHeld || distGoal <= _stopDist + 1.15) {
                 _lastCheckX = x; _lastCheckY = y; _lastCheckZ = z; _lastProgressTime = DateTime.Now;
             } else if ((DateTime.Now - _lastProgressTime).TotalSeconds >= (inTightSpace ? 3.5 : 2.8)) {
                 _lastProgressTime = DateTime.Now;

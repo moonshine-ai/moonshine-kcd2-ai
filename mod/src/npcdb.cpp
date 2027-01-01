@@ -2158,6 +2158,11 @@ const char* const kQuestsOnByDefault[] = {
     "Words Must Not Fail",
     "A Beggar's Heart",
     "A Bump in the Night",
+    "Hard Nut to Crack",
+    "Charity Begins at Home",
+    "The Beggar's Secret",
+    "Words at the Well",
+    "Reap What You Sow",
 };
 
 std::string lowered(std::string s) {
