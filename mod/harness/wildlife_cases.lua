@@ -88,12 +88,12 @@ case("wildlife_odonata_flight_hover_perch_no_shadow_and_weather_guards", functio
 	check(w1.state == "hover_guard", "skim_dart brakes cleanly into mid-air hover_guard, got " .. tostring(w1.state))
 	check(w1.pos.z >= 96.18, "Odonata stays above water surface elevation")
 
-	-- Test continuous flight: hovering Odonata never perch and startle out over water when Henry draws a weapon nearby
+	-- Test continuous flight: hovering Odonata never perch and startle out over water when Henry draws a weapon within 1 m
 	w1.hoverOrigin = { x = 600.5, y = 602.2, z = 96.45 }
 	w1.pos = { x = 600.5, y = 602.2, z = 96.45 }
 	w1.state = "hover_guard"
 	w1.stateUntil = M.Now() + 20.0
-	player:SetWorldPos({ x = 600.5, y = 600.9, z = 95.0 })
+	player:SetWorldPos({ x = 600.5, y = 601.4, z = 95.0 })
 	player.human:DrawWeapon()
 	E.advance(120)
 	check(w1.state == "skim_dart", "drawing weapon near hovering Odonata startles it out over water")
@@ -159,12 +159,12 @@ case("wildlife_phase1b_frogs_splash_and_rainy_salamander", function(E, M, check)
 	check(frog ~= nil and frog.state == "frog_sit", "edible_frog spawned sitting on shoreline")
 	check(frog.ent.castsShadow == false and (frog.ent:GetFlags() % 4) < 2, "frog casts no world shadow")
 
-	-- Approach within 2.2 m -> leaps along ballistic arc into water & splashes with ripple effect!
+	-- Approach within 1.0 m -> leaps along ballistic arc into water & splashes with ripple effect!
 	M.wlifeLastSound = nil
 	local splashFx = nil
 	local origSpawnFx = Particle.SpawnEffect
 	Particle.SpawnEffect = function(name, pos, dir, scale) splashFx = { name = name, pos = pos, scale = scale } end
-	player:SetWorldPos({ x = 610.0, y = 612.8, z = 95.0 })
+	player:SetWorldPos({ x = 610.0, y = 613.9, z = 95.0 })
 	E.advance(80)
 	check(frog.state == "frog_leap", "approaching shoreline frog triggers ballistic frog_leap, got " .. tostring(frog.state))
 	E.advance(800)
@@ -211,18 +211,18 @@ case("wildlife_phase2_snakes_swim_and_lizards_dart", function(E, M, check)
 		{ x = 0, y = 1, z = 0 }, player:GetWorldPos(), M.Now())
 	check(gs ~= nil and gs.state == "rep_bask", "grass_snake spawned basking on bank")
 	check(gs.ent.castsShadow == false and (gs.ent:GetFlags() % 4) < 2, "grass_snake casts no world shadow")
-	player:SetWorldPos({ x = 700.0, y = 702.5, z = 100.0 })
+	player:SetWorldPos({ x = 700.0, y = 704.1, z = 100.0 })
 	E.advance(120)
 	check(gs.state == "rep_flee" or gs.state == "rep_swim", "approaching grass_snake startles into flee/swim, got " .. tostring(gs.state))
 	E.advance(1200)
 	check(gs.state == "rep_swim", "grass_snake transitions into surface swimming on water entry, got " .. tostring(gs.state))
 
-	-- 3. Sand lizard darts briskly away when approached within 2.8 m
+	-- 3. Sand lizard darts briskly away when approached within 1.0 m
 	local liz = M.WlifeSpawnReptile("sand_lizard", { x = 705.0, y = 700.0, z = 100.0 },
 		{ x = 1, y = 0, z = 0 }, player:GetWorldPos(), M.Now())
 	check(liz ~= nil and liz.state == "rep_bask", "sand_lizard spawned basking")
 	local lx0 = liz.pos.x
-	player:SetWorldPos({ x = 703.2, y = 700.0, z = 100.0 })
+	player:SetWorldPos({ x = 704.2, y = 700.0, z = 100.0 })
 	E.advance(300)
 	check(liz.state == "rep_flee" and liz.pos.x > lx0 + 0.3,
 		string.format("sand_lizard darts briskly away on approach (state=%s, dx=%.2f)", tostring(liz.state), liz.pos.x - lx0))
@@ -235,9 +235,9 @@ case("wildlife_phase4_hedgehog_curl_squirrel_climb_and_glowworm", function(E, M,
 	check(hog ~= nil and hog.state == "hog_walk", "hedgehog spawns waddling at dusk/night")
 	check(hog.ent.castsShadow == false and (hog.ent:GetFlags() % 4) < 2, "hedgehog casts no world shadow")
 
-	player:SetWorldPos({ x = 900.0, y = 902.5, z = 115.0 })
+	player:SetWorldPos({ x = 900.0, y = 903.8, z = 115.0 })
 	E.advance(120)
-	check(hog.state == "hog_curling", "approaching within 2.8 m triggers hedgehog_curl, got " .. tostring(hog.state))
+	check(hog.state == "hog_curling", "approaching within 1.0 m triggers hedgehog_curl, got " .. tostring(hog.state))
 	E.advance(3200)
 	check(hog.state == "hog_ball", "hedgehog transitions into stationary hog_ball after curl, got " .. tostring(hog.state))
 
@@ -257,10 +257,10 @@ case("wildlife_phase4_hedgehog_curl_squirrel_climb_and_glowworm", function(E, M,
 	check(sq ~= nil and sq.state == "sq_forage", "red_squirrel spawns foraging near trunk base")
 	check(sq.ent.castsShadow == false, "red_squirrel casts no world shadow")
 
-	-- Step within 6.5 m -> bounds to trunk -> climbs vertically up bark!
-	player:SetWorldPos({ x = 920.0, y = 921.5, z = 115.0 })
+	-- Step within 1.0 m -> bounds to trunk -> climbs vertically up bark!
+	player:SetWorldPos({ x = sq.pos.x, y = sq.pos.y - 0.7, z = 115.0 })
 	E.advance(120)
-	check(sq.state == "sq_bound", "squirrel bounds toward tree trunk when Henry comes within 6.5 m, got " .. tostring(sq.state))
+	check(sq.state == "sq_bound", "squirrel bounds toward tree trunk when Henry comes within 1.0 m, got " .. tostring(sq.state))
 	E.advance(1200)
 	check(sq.state == "sq_climb" or sq.state == "sq_peek",
 		"squirrel transitions to vertical bark climb, got " .. tostring(sq.state))

@@ -72,13 +72,13 @@ case("bfly_meadow_spawn_flight_and_startle", function(E, M, check)
 	E.advance(durMs)
 	check(b1.state == "perched" or b1.state == "hover_feed", "butterfly should land after Bezier flight, got " .. tostring(b1.state))
 
-	-- Startle liftoff when Henry draws a weapon right beside a perched butterfly
+	-- Startle liftoff when Henry draws a weapon within 1.0 m of a perched butterfly
 	b1.state = "perched"
 	b1.stateUntil = M.Now() + 30.0
-	player:SetWorldPos({ x = b1.pos.x, y = b1.pos.y - 1.1, z = b1.pos.z - 0.3 })
+	player:SetWorldPos({ x = b1.pos.x, y = b1.pos.y - 0.7, z = b1.pos.z - 0.3 })
 	player.human:DrawWeapon()
 	E.advance(120)
-	check(b1.state == "flying", "drawing weapon within 1.85m must startle perched butterfly into flight")
+	check(b1.state == "flying", "drawing weapon within 1.0m must startle perched butterfly into flight")
 	player.human:HolsterWeapon()
 
 	-- Any rain (including light drizzle `0.02` and moderate `0.26` KCD2 showers, even mid-tick

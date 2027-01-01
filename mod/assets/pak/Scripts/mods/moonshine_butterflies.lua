@@ -2605,7 +2605,7 @@ function M.BflyStepOne(b, me, pp, now)
 		local dPlayer = math.sqrt((b.pos.x - pp.x) ^ 2 + (b.pos.y - pp.y) ^ 2)
 		local wep = false
 		pcall(function() if me.human and me.human.IsWeaponDrawn and me.human:IsWeaponDrawn() then wep = true end end)
-		if not M.bflyHandMode and dPlayer < 1.85 and (M.bflyPlayerSpeed > 2.4 or wep) then
+		if not M.bflyHandMode and dPlayer < 1.0 and (M.bflyPlayerSpeed > 2.4 or wep) then
 			local patches = M.BflyNearbyFlowers(pp, 4.0, 15.0)
 			local dest = nil
 			for attempt = 1, math.min(6, #patches) do

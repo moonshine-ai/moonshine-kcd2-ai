@@ -1068,10 +1068,7 @@ local function stepAmphibian(w, me, pp, now, stepDt)
 	local dPlayer = math.sqrt((w.pos.x - pp.x) ^ 2 + (w.pos.y - pp.y) ^ 2)
 	if w.spec.kind == "frog" then
 		if w.state == "frog_sit" then
-			local wep = false
-			pcall(function() if me.human and me.human.IsWeaponDrawn and me.human:IsWeaponDrawn() then wep = true end end)
-			local startleDist = ((M.bflyPlayerSpeed or 0) > 2.4 or wep) and 3.6 or 2.2
-			if dPlayer < startleDist then
+			if dPlayer < 1.0 then
 				M.WlifeFrogStartLeap(w, now)
 				return true
 			end
@@ -1145,7 +1142,7 @@ end
 local function stepReptile(w, me, pp, now, stepDt)
 	local dPlayer = math.sqrt((w.pos.x - pp.x) ^ 2 + (w.pos.y - pp.y) ^ 2)
 	local isSnake = (w.spec.kind == "snake")
-	local startleR = isSnake and 3.2 or 2.8
+	local startleR = 1.0
 
 	if w.state == "rep_bask" then
 		if dPlayer < startleR then
@@ -1224,7 +1221,7 @@ local function stepMammal(w, me, pp, now, stepDt)
 		end
 
 		if w.state == "hog_walk" then
-			if threatD < 2.8 then
+			if threatD < 1.0 then
 				w.state = "hog_curling"
 				w.curlUntil = now + 3.0
 				M.WlifePlayClip(w, w.spec.curlClip, 1.0, 0.14, false)
@@ -1261,7 +1258,7 @@ local function stepMammal(w, me, pp, now, stepDt)
 	elseif w.spec.kind == "squirrel" then
 		local tr = w.trunk
 		if w.state == "sq_forage" then
-			if dPlayer < 6.5 and tr ~= nil then
+			if dPlayer < 1.0 and tr ~= nil then
 				w.state = "sq_bound"
 				M.WlifePlayClip(w, w.spec.runClip, 1.15, 0.12, true)
 				return true
@@ -1391,7 +1388,7 @@ function M.WlifeStepOne(w, me, pp, now)
 		local dPlayer = math.sqrt(d2)
 		local wep = false
 		pcall(function() if me.human and me.human.IsWeaponDrawn and me.human:IsWeaponDrawn() then wep = true end end)
-		if dPlayer < 2.05 and ((M.bflyPlayerSpeed or 0) > 1.7 or dPlayer < 1.15 or wep) then
+		if dPlayer < 1.0 and ((M.bflyPlayerSpeed or 0) > 1.7 or dPlayer < 0.85 or wep) then
 			local esc = info and pickWaterSkimTarget(info, pp, w.pos, w.id + math.floor(now * 10)) or nil
 			if esc ~= nil then
 				M.WlifeStartSkimDart(w, esc, now, true)
