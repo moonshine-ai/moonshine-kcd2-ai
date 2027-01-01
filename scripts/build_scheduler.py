@@ -768,6 +768,8 @@ def resolve(spec: dict, hubs: dict, taken_wrappers: set[str] | None = None) -> d
         if anchor is None:
             raise ValueError(f"{who}: nothing the home hub leads to has a position")
     limit = MAX_WRAPPER_METRES if spec["tag"] else DAY_WRAPPER_METRES
+    if spec.get("point"):
+        limit = max(limit, 500.0)
     candidate_sets = [(spec.get("objects") or [], False)]
     if spec.get("fallback_objects"):
         candidate_sets.append((spec["fallback_objects"], True))
