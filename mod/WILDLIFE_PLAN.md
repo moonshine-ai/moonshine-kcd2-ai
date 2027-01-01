@@ -50,24 +50,15 @@ Living design and implementation roadmap for expanding *Talk to Anyone*'s ambien
   - Dedicated `moonshine_odonata.chr` skeleton (head, thorax, segmented abdomen, tucked raptorial legs, and 4 independent fore/hind wing chains) + 4 `.caf` clips (`odonata_fly_dart.caf`, `odonata_hover.caf`, `dragonfly_perch.caf`, `demoiselle_perch.caf`).
   - Real-time water discovery via `Moonshine.StickWaterDepth(pt)` (`AI.IsPointInWaterRegion`) scanning `2.5–15 m` around Henry; perches on waterside blooms/reeds or hovers/skims directly over `waterZ`.
 
-#### Phase 1B: Pond Frogs & Rainy-Weather Fire Salamanders (Amphibia) — *Implemented*
-- **Species:**
-  1. **Edible Green Water Frog (*Pelophylax kl. esculentus*, *skokan zelený*) & Marsh Frog (*P. ridibundus*):** Commercial rigged `moonshine_frog.chr` (`cg-bob` Animated Frog). Sits along pond/stream shorelines (`Moonshine.StickShoreline`, `frog_idle.caf`) with occasional `a_l_frogs01..04` croaks; when Henry approaches within `3.6 m` (or sprints/draws weapon within `5.2 m`), leaps along a ballistic arc (`frog_jump.caf`) into `depth >= 0.20 m` water, triggers `f_n_water_ground_splash`, and dives/fades beneath `waterZ`.
-  2. **Fire Salamander (*Salamandra salamandra*, *mlok skvrnitý*):** Commercial rigged `moonshine_salamander.chr` (`snowmuffin` Salamandra_LOD2). Spawns **specifically during rain** (`rain > 0.005`) or damp early-morning/dusk shaded paths, walking along two-point terrain-aligned slopes (`salamander_walk.caf` <-> `salamander_idle.caf`).
+#### Phase 1B: Pond Frogs & Rainy-Weather Fire Salamanders (Amphibia) — *Archived (`archive/amphibians-reptiles-hedgehogs-glowworms`)*
+
+- Deferred from this release and preserved on `archive/amphibians-reptiles-hedgehogs-glowworms`.
 
 ---
 
-### Phase 2 — Sunny Banks, Rocks & Stone Walls (Reptilia) — *Implemented*
+### Phase 2 — Sunny Banks, Rocks & Stone Walls (Reptilia) — *Archived (`archive/amphibians-reptiles-hedgehogs-glowworms`)*
 
-#### Grass Snakes (*Natrix natrix*), Slow Worms & European Adders
-- **Species on commercial rigged `moonshine_natrix.chr` & `moonshine_vipera.chr` (`snowmuffin`):**
-  1. **Grass Snake (*Natrix natrix*, *užovka obojková*):** Olive-slate (`77 cm`) with cream-yellow and black neck collar; basks near pond banks (`natrix_idle.caf`), startles into slither (`natrix_slither.caf`), and **swims smoothly across `waterZ`** when entering water (`StickWaterDepth > 0.08`).
-  2. **Slow Worm (*Anguis fragilis*, *slepýš křehký*):** Smooth bronze-copper morph (`0.50×` scale on `moonshine_natrix.chr`) on woodland tracks.
-  3. **European Adder (*Vipera berus*, *zmije obecná*):** Stockier grey/brown with dark dorsal zigzag (`58 cm`, `moonshine_vipera.chr`) on sunny rocky/dry clearings.
-- **Slope conformity:** Two-point `M.WlifeGroundPose` raycast aligns root pitch and roll to uneven banks so neither head nor tail clips or floats.
-
-#### Sand Lizards (*Lacerta agilis*) & Wall Lizards (*Podarcis muralis*)
-- Commercial rigged `moonshine_lizard.chr` (`snowmuffin` Podarcis_muralis_LOD2) textured for both emerald-flanked breeding-male Bohemian Sand Lizards (`sand_lizard`, `1.08×`) and mottled Common Wall Lizards (`wall_lizard`, `1.0×`); alternates `lizard_idle.caf` with quick repositions and darts away at `~1.8 m/s` when approached within `2.8 m`.
+- Deferred from this release and preserved on `archive/amphibians-reptiles-hedgehogs-glowworms` (Grass Snake, Slow Worm, European Adder, Sand Lizard, Wall Lizard).
 
 ---
 
@@ -77,15 +68,12 @@ Living design and implementation roadmap for expanding *Talk to Anyone*'s ambien
 
 ---
 
-### Phase 4 — Dusk Gardens, Woodland Canopies & Night Woods — *Implemented*
+### Phase 4 — Woodland Canopies — *Implemented (Squirrels); Hedgehogs & Glow-Worms Archived (`archive/amphibians-reptiles-hedgehogs-glowworms`)*
 
-1. **Northern White-Breasted Hedgehog (*Erinaceus roumanicus*, *ježek východní*):**
-   - Commercial rigged `moonshine_hedgehog.chr` (`katerynabondarenko`). Forages at dusk and night (`hedgehog_walk.caf`) and curls defensively (`hedgehog_curl.caf` -> `hedgehog_ball_idle.caf`) whenever Henry or Mutt comes within `2.8 m`, uncurling once clear (`> 4.8 m`).
-2. **Eurasian Red Squirrel (*Sciurus vulgaris*, *veverka obecná*):**
+1. **Eurasian Red Squirrel (*Sciurus vulgaris*, *veverka obecná*):**
    - Commercial rigged `moonshine_squirrel.chr` (`animated3d` Squirrel_A3 + procedural ear tufts), supporting both rufous (`red_squirrel`, 65%) and native Bohemian dark morphs (`dark_squirrel`, 35%).
-   - Dynamic vertical trunk discovery (`M.WlifeFindTreeTrunk`) drives a 3-state loop: `sq_forage` (`squirrel_eat`/`squirrel_idle`) -> `sq_bound` (`squirrel_run` to trunk base within `6.5 m`) -> `sq_climb` (aligned vertically up the bark via `WlifeAnglesFromBasis`, pausing once at `~2.6 m` to peek before fading into the canopy).
-3. **Midsummer Glow-Worms (*Lampyris noctiluca*, *svatojánská muška*):**
-   - Emissive segmented `moonshine_glowworm.cgf` (`SubMtl2` chartreuse `560 nm` glow) + subtle non-shadow `0.35 m` point light (`nCastShadows = 0`) along dark night brooks away from town torches.
+   - Dynamic vertical trunk discovery (`M.WlifeFindTreeTrunk`) drives a return-to-foraging loop: `sq_forage` (`squirrel_eat`/`squirrel_idle`) -> `sq_bound` (`squirrel_run` to trunk base within `1.0 m`) -> `sq_climb` -> `sq_peek` (waits on trunk until Henry backs `>= 2.2 m` away for 10 s) -> `sq_descend` -> `sq_return` -> `sq_forage`.
+2. **Hedgehogs & Midsummer Glow-Worms:** Preserved on `archive/amphibians-reptiles-hedgehogs-glowworms`.
 
 ---
 

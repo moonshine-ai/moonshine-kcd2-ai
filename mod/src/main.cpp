@@ -895,8 +895,8 @@ int main(int argc, char** argv) {
         if (!std::filesystem::exists(o.out + "/wildlife.cfg")) {
             kcd2::write_file(o.out + "/wildlife.cfg",
                              "# Moonshine ambient Bohemian wildlife (Tier 1 standalone config)\n"
-                             "# Set enabled = false to disable all added creatures (butterflies, moths,\n"
-                             "# dragonflies, frogs, salamanders, snakes, lizards, hedgehogs, squirrels, glow-worms).\n"
+                             "# Set enabled = false to disable all added creatures\n"
+                             "# (butterflies, moths, dragonflies, damselflies, and squirrels).\n"
                              "enabled = true\n");
         }
 

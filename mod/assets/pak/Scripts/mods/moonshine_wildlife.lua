@@ -1,9 +1,6 @@
 -- Central Bohemian Ambient Wildlife for Moonshine (mod/WILDLIFE_PLAN.md).
---   Phase 1A (Odonata):    Beautiful Demoiselle, Emperor Dragonfly, Broad-Bodied Chaser
---   Phase 1B (Amphibians): Edible Water Frog, Marsh Frog, European Fire Salamander
---   Phase 2  (Reptiles):   Grass Snake, Slow Worm, European Adder, Sand Lizard, Wall Lizard
---   Phase 4  (Mammals & Glow-Worms): Northern White-Breasted Hedgehog, Eurasian Red Squirrel
---                                    (rufous + dark Bohemian morph), Midsummer Glow-Worm
+--   Phase 1A (Odonata):  Beautiful Demoiselle, Emperor Dragonfly, Broad-Bodied Chaser
+--   Phase 4  (Mammals):  Eurasian Red Squirrel (rufous + dark Bohemian morph)
 --
 -- Shares `Moonshine.ambientPool` (`Moonshine.ambientMaxEntities = 5`, `0.45s` smooth fade-out)
 -- and zero-world-shadow invariants (`M.BflyDisableWorldShadows`) with `moonshine_butterflies.lua`.
@@ -54,98 +51,7 @@ M.wlifeOdonataSpecies = {
 	},
 }
 
-M.wlifeAmphibianSpecies = {
-	edible_frog = {
-		cdf = "Objects/characters/animals/moonshine_amphibian/moonshine_edible_frog.cdf",
-		scale = 1.0,
-		kind = "frog",
-		idleClip = "frog_idle",
-		jumpClip = "frog_jump",
-		walkClip = "frog_walk",
-	},
-	marsh_frog = {
-		cdf = "Objects/characters/animals/moonshine_amphibian/moonshine_marsh_frog.cdf",
-		scale = 1.15,
-		kind = "frog",
-		idleClip = "frog_idle",
-		jumpClip = "frog_jump",
-		walkClip = "frog_walk",
-	},
-	fire_salamander = {
-		cdf = "Objects/characters/animals/moonshine_amphibian/moonshine_fire_salamander.cdf",
-		scale = 1.0,
-		kind = "salamander",
-		idleClip = "salamander_idle",
-		walkClip = "salamander_walk",
-		walkSpeed = 0.038,
-		halfSpan = 0.09,
-	},
-}
-
-M.wlifeReptileSpecies = {
-	grass_snake = {
-		cdf = "Objects/characters/animals/moonshine_reptile/moonshine_grass_snake.cdf",
-		scale = 1.0,
-		kind = "snake",
-		canSwim = true,
-		idleClip = "natrix_idle",
-		moveClip = "natrix_slither",
-		moveSpeed = 0.40,
-		halfSpan = 0.28,
-	},
-	slow_worm = {
-		cdf = "Objects/characters/animals/moonshine_reptile/moonshine_slow_worm.cdf",
-		scale = 0.50,
-		kind = "snake",
-		canSwim = false,
-		idleClip = "natrix_idle",
-		moveClip = "natrix_slither",
-		moveSpeed = 0.19,
-		halfSpan = 0.16,
-	},
-	adder = {
-		cdf = "Objects/characters/animals/moonshine_reptile/moonshine_adder.cdf",
-		scale = 1.0,
-		kind = "snake",
-		canSwim = false,
-		idleClip = "vipera_idle",
-		moveClip = "vipera_slither",
-		moveSpeed = 0.34,
-		halfSpan = 0.22,
-	},
-	sand_lizard = {
-		cdf = "Objects/characters/animals/moonshine_reptile/moonshine_sand_lizard.cdf",
-		scale = 1.08,
-		kind = "lizard",
-		idleClip = "lizard_idle",
-		moveClip = "lizard_walk",
-		walkSpeed = 0.28,
-		dartSpeed = 1.75,
-		halfSpan = 0.08,
-	},
-	wall_lizard = {
-		cdf = "Objects/characters/animals/moonshine_reptile/moonshine_wall_lizard.cdf",
-		scale = 1.0,
-		kind = "lizard",
-		idleClip = "lizard_idle",
-		moveClip = "lizard_walk",
-		walkSpeed = 0.30,
-		dartSpeed = 1.85,
-		halfSpan = 0.075,
-	},
-}
-
 M.wlifeMammalSpecies = {
-	hedgehog = {
-		cdf = "Objects/characters/animals/moonshine_mammal/moonshine_hedgehog.cdf",
-		scale = 1.0,
-		kind = "hedgehog",
-		walkClip = "hedgehog_walk",
-		curlClip = "hedgehog_curl",
-		ballClip = "hedgehog_ball_idle",
-		walkSpeed = 0.18,
-		halfSpan = 0.11,
-	},
 	red_squirrel = {
 		cdf = "Objects/characters/animals/moonshine_mammal/moonshine_red_squirrel.cdf",
 		scale = 1.0,
@@ -170,17 +76,9 @@ M.wlifeMammalSpecies = {
 		climbSpeed = 2.15,
 		halfSpan = 0.13,
 	},
-	glowworm = {
-		cgf = "Objects/characters/animals/moonshine_mammal/moonshine_glowworm.cgf",
-		mtl = "Objects/characters/animals/moonshine_mammal/moonshine_glowworm",
-		scale = 1.0,
-		kind = "glowworm",
-	},
 }
 
 M.wlifeSeq = M.wlifeSeq or 0
-M.wlifeSfxSeq = M.wlifeSfxSeq or 0
-M.wlifeLastSound = M.wlifeLastSound or nil
 M.wlifeActive = M.wlifeActive or {}
 M.wlifeEntities = M.wlifeEntities or {}
 M.wlifeTickRunning = false
@@ -246,11 +144,9 @@ function M.WlifeAnglesFromBasis(fwd, up)
 	return { x = rx, y = ry, z = rz }
 end
 
--- Two-point ground slope conformity helper for snakes, lizards, salamanders, and hedgehogs.
--- Samples ground height ahead (`+dir * halfSpan`) and behind (`-dir * halfSpan`) so long bodies
--- follow sloped banks and paths cleanly without floating or clipping.
+-- Two-point ground slope conformity helper for ground-foraging squirrels.
 function M.WlifeGroundPose(x, y, refZ, dir, halfSpan)
-	local hs = halfSpan or 0.16
+	local hs = halfSpan or 0.13
 	local fx, fy = (dir and dir.x) or 0.0, (dir and dir.y) or 1.0
 	local fl = math.sqrt(fx * fx + fy * fy)
 	if fl < 1e-4 then fx, fy = 0.0, 1.0 else fx, fy = fx / fl, fy / fl end
@@ -266,18 +162,6 @@ function M.WlifeGroundPose(x, y, refZ, dir, halfSpan)
 	return gz, M.WlifeAnglesFromBasis(slopeFwd, up)
 end
 
--- Play a one-shot world sound via a fresh uniquely-named unoccluded `AudioTriggerSpot` (SKILL.md §9).
-function M.WlifePlayWorldSound(x, y, z, triggerName)
-	if triggerName == nil or triggerName == "" then return false end
-	M.wlifeSfxSeq = (M.wlifeSfxSeq or 0) + 1
-	local nm = "mn_wlife_sfx_" .. tostring(M.wlifeSfxSeq)
-	M.wlifeLastSound = { at = M.Now(), trigger = triggerName, x = x, y = y, z = z, name = nm }
-	if M.SpotEntity == nil or M.Sound == nil then return false end
-	local spot = M.SpotEntity(nm, x, y, z, 0)
-	if spot == nil then return false end
-	return M.Sound(spot, triggerName)
-end
-
 function M.WlifePlayClip(w, clip, speed, blend, loop)
 	if w == nil or w.ent == nil or clip == nil then return end
 	local spd = speed or 1.0
@@ -291,62 +175,7 @@ function M.WlifePlayClip(w, clip, speed, blend, loop)
 	end)
 end
 
--- Locate Mutt (if nearby) so hedgehogs curl defensively for both Henry and Mutt!
--- Caches Mutt's entity handle (`O(1)` `GetWorldPos` on 20 ms ticks; only scans sphere at <= 0.4 Hz when uncached).
-function M.WlifeFindDogPos(pp)
-	if pp == nil or System == nil then return nil end
-	if M.wlifeDogEnt ~= nil then
-		local pos = nil
-		local alive = false
-		pcall(function()
-			if M.wlifeDogEnt.id ~= nil and System.GetEntity ~= nil then
-				alive = (System.GetEntity(M.wlifeDogEnt.id) == M.wlifeDogEnt)
-			else
-				alive = true
-			end
-			if alive and M.wlifeDogEnt.GetWorldPos ~= nil then
-				pos = M.wlifeDogEnt:GetWorldPos()
-			end
-		end)
-		if alive and pos ~= nil then
-			return pos
-		end
-		M.wlifeDogEnt = nil
-	end
-	local now = M.Now()
-	if now < (M.wlifeDogScanAt or 0) or System.GetEntitiesInSphere == nil then
-		return nil
-	end
-	M.wlifeDogScanAt = now + 2.5
-	local foundPos = nil
-	pcall(function()
-		local ents = System.GetEntitiesInSphere(pp, 14.0) or {}
-		for _, e in ipairs(ents) do
-			if e ~= nil and e.GetWorldPos ~= nil then
-				local cls = tostring(e.class or "")
-				local nm = string.lower(tostring(e.GetName and e:GetName() or ""))
-				if cls == "Dog" or string.find(nm, "mutt", 1, true) or string.find(nm, "player_dog", 1, true) then
-					M.wlifeDogEnt = e
-					foundPos = e:GetWorldPos()
-					break
-				end
-			end
-		end
-	end)
-	return foundPos
-end
-
-local function wlifeRemoveAuxiliary(w)
-	if w == nil then return end
-	if w.glowLight ~= nil or w.glowLightName ~= nil then
-		if M.BflyRemoveEntity ~= nil then
-			if w.glowLight ~= nil then M.BflyRemoveEntity(w.glowLight) end
-			if w.glowLightName ~= nil then M.BflyRemoveEntity(w.glowLightName) end
-		end
-		if w.glowLightName ~= nil then M.wlifeEntities[w.glowLightName] = nil end
-		w.glowLight = nil
-		w.glowLightName = nil
-	end
+local function wlifeRemoveAuxiliary(_w)
 end
 
 local function wlifeStaticRay(from, dir, skipId)
@@ -370,31 +199,18 @@ local function wlifeStaticRay(from, dir, skipId)
 end
 
 -- Check whether a given wildlife taxon/species is ecologically active right now.
-function M.WlifeNicheValid(taxon, species, hour, isDark, rain, openAir)
+function M.WlifeNicheValid(taxon, _species, hour, isDark, rain, openAir)
 	local isRaining = (rain or 0) > (M.bflyMaxRainIntensity or 0.005)
 	if taxon == "odonata" then
 		return openAir and (not isRaining) and (not isDark) and hour >= 7.0 and hour <= 19.6
-	elseif taxon == "amphibian" then
-		if species == "fire_salamander" then
-			return openAir and (isRaining or (not isDark and (hour <= 9.5 or hour >= 17.5)))
-		end
-		return openAir and (rain or 0) <= 0.03 and hour >= 7.0 and hour <= 21.5
-	elseif taxon == "reptile" then
-		return openAir and (not isRaining) and (not isDark) and hour >= 7.5 and hour <= 19.2
 	elseif taxon == "mammal" then
-		if species == "hedgehog" then
-			return openAir and (not isRaining) and (isDark or hour >= 18.5 or hour <= 6.3)
-		elseif species == "glowworm" then
-			return openAir and isDark and (rain or 0) <= 0.01
-		else
-			return openAir and (not isRaining) and (not isDark) and hour >= 6.8 and hour <= 19.3
-		end
+		return openAir and (not isRaining) and (not isDark) and hour >= 6.8 and hour <= 19.3
 	end
 	return false
 end
 
 -- =============================================================================
--- WATERSIDE SCANNER (shared by Phase 1A Odonata, Phase 1B Frogs, Phase 2 Grass Snake, Phase 4 Glow-Worm)
+-- WATERSIDE SCANNER (Phase 1A Odonata)
 -- =============================================================================
 
 function M.WlifeSampleWaterAt(x, y, refZ)
@@ -774,187 +590,8 @@ function M.WlifeChooseNextAction(w, info, pp, now)
 end
 
 -- =============================================================================
--- PHASE 1B: AMPHIBIANS (Pond Frogs & Rainy-Weather Fire Salamanders)
+-- PHASE 4: MAMMALS (Eurasian Red Squirrel — rufous & dark Bohemian morphs)
 -- =============================================================================
-
-function M.WlifeSpawnAmphibian(speciesSlug, pos, waterTarget, pp, now)
-	local spec = M.wlifeAmphibianSpecies[speciesSlug]
-	if spec == nil or pos == nil then return nil end
-
-	local dir = { x = 0, y = 1, z = 0 }
-	if waterTarget ~= nil then
-		local dx, dy = waterTarget.x - pos.x, waterTarget.y - pos.y
-		local dl = math.sqrt(dx * dx + dy * dy)
-		if dl > 1e-3 then dir = { x = dx / dl, y = dy / dl, z = 0 } end
-	else
-		local yaw = (((M.wlifeSeq or 0) * 113.0) % 360.0) * math.pi / 180.0
-		dir = { x = math.cos(yaw), y = math.sin(yaw), z = 0 }
-	end
-
-	local gz, ang = M.WlifeGroundPose(pos.x, pos.y, pos.z, dir, spec.halfSpan or 0.08)
-	local sp = { x = pos.x, y = pos.y, z = gz }
-	local ent, nm = spawnWildlifeEntity("amp", spec.cdf, sp, dir, spec.scale or 1.0)
-	if ent == nil then return nil end
-	if ent.SetAngles ~= nil then pcall(function() ent:SetAngles(ang) end) end
-
-	local w = {
-		id = M.wlifeSeq,
-		name = nm,
-		ent = ent,
-		isBfly = false,
-		isWildlife = true,
-		taxon = "amphibian",
-		species = speciesSlug,
-		spec = spec,
-		scale = spec.scale or 1.0,
-		pos = sp,
-		dir = dir,
-		state = (spec.kind == "frog") and "frog_sit" or "sal_walk",
-		waterTarget = waterTarget,
-		nextCroakAt = now + wlifeRand(1.2, 4.0),
-		stateUntil = now + wlifeRand(4.0, 9.0),
-		clip = "",
-		clipSpeed = 1.0,
-	}
-
-	if spec.kind == "frog" then
-		M.WlifePlayClip(w, spec.idleClip, wlifeRand(0.92, 1.08), 0.14, true)
-	else
-		M.WlifePlayClip(w, spec.walkClip, 0.95, 0.16, true)
-	end
-
-	M.wlifeActive[#M.wlifeActive + 1] = w
-	if M.RegisterAmbientEntity ~= nil then M.RegisterAmbientEntity(w, pp, now) end
-	M.WlifeEnsureFastTick()
-	return w
-end
-
-function M.WlifeFrogStartLeap(w, now)
-	if w == nil or w.state == "frog_leap" or w.state == "frog_dive" then return end
-	local wt = w.waterTarget
-	if wt == nil then
-		wt = { x = w.pos.x + w.dir.x * 1.45, y = w.pos.y + w.dir.y * 1.45, waterZ = w.pos.z - 0.08 }
-	end
-	local dx, dy = wt.x - w.pos.x, wt.y - w.pos.y
-	local dl = math.sqrt(dx * dx + dy * dy)
-	local jumpDist = math.min(2.1, math.max(1.1, dl))
-	if dl > 1e-3 then
-		dx, dy = dx / dl, dy / dl
-		w.dir = { x = dx, y = dy, z = 0 }
-	else
-		dx, dy = w.dir.x, w.dir.y
-	end
-	w.jumpFrom = { x = w.pos.x, y = w.pos.y, z = w.pos.z }
-	w.jumpTo = {
-		x = w.pos.x + dx * jumpDist,
-		y = w.pos.y + dy * jumpDist,
-		z = (wt.waterZ or w.pos.z) - 0.02,
-		waterZ = wt.waterZ or w.pos.z,
-	}
-	w.jumpT0 = now
-	w.jumpDur = 0.68
-	w.jumpApex = 0.42
-	w.state = "frog_leap"
-	M.WlifePlayClip(w, w.spec.jumpClip or "frog_jump", 1.35, 0.08, false)
-end
-
--- =============================================================================
--- PHASE 2: REPTILES (Grass Snake, Slow Worm, Adder, Sand Lizard, Wall Lizard)
--- =============================================================================
-
-function M.WlifeSpawnReptile(speciesSlug, pos, dirIn, pp, now, wallNormal)
-	local spec = M.wlifeReptileSpecies[speciesSlug]
-	if spec == nil or pos == nil then return nil end
-
-	local dir = dirIn
-	if dir == nil then
-		local yaw = (((M.wlifeSeq or 0) * 97.0) % 360.0) * math.pi / 180.0
-		dir = { x = math.cos(yaw), y = math.sin(yaw), z = 0 }
-	end
-
-	local sp, ang
-	if wallNormal ~= nil then
-		sp = { x = pos.x, y = pos.y, z = pos.z }
-		ang = M.WlifeAnglesFromBasis(dir, wallNormal)
-	else
-		local gz
-		gz, ang = M.WlifeGroundPose(pos.x, pos.y, pos.z, dir, spec.halfSpan or 0.16)
-		sp = { x = pos.x, y = pos.y, z = gz }
-	end
-
-	local ent, nm = spawnWildlifeEntity("rep", spec.cdf, sp, dir, spec.scale or 1.0)
-	if ent == nil then return nil end
-	if ent.SetAngles ~= nil then pcall(function() ent:SetAngles(ang) end) end
-
-	local w = {
-		id = M.wlifeSeq,
-		name = nm,
-		ent = ent,
-		isBfly = false,
-		isWildlife = true,
-		taxon = "reptile",
-		species = speciesSlug,
-		spec = spec,
-		scale = spec.scale or 1.0,
-		pos = sp,
-		dir = dir,
-		wallNormal = wallNormal,
-		state = "rep_bask",
-		stateUntil = now + wlifeRand(4.5, 11.0),
-		clip = "",
-		clipSpeed = 1.0,
-	}
-
-	M.WlifePlayClip(w, spec.idleClip, wlifeRand(0.88, 1.12), 0.16, true)
-	M.wlifeActive[#M.wlifeActive + 1] = w
-	if M.RegisterAmbientEntity ~= nil then M.RegisterAmbientEntity(w, pp, now) end
-	M.WlifeEnsureFastTick()
-	return w
-end
-
--- =============================================================================
--- PHASE 4: MAMMALS (Hedgehog, Eurasian Red Squirrel) & MIDSUMMER GLOW-WORMS
--- =============================================================================
-
-function M.WlifeSpawnHedgehog(pos, dirIn, pp, now)
-	local spec = M.wlifeMammalSpecies.hedgehog
-	if spec == nil or pos == nil then return nil end
-
-	local dir = dirIn
-	if dir == nil then
-		local yaw = (((M.wlifeSeq or 0) * 71.0) % 360.0) * math.pi / 180.0
-		dir = { x = math.cos(yaw), y = math.sin(yaw), z = 0 }
-	end
-	local gz, ang = M.WlifeGroundPose(pos.x, pos.y, pos.z, dir, spec.halfSpan)
-	local sp = { x = pos.x, y = pos.y, z = gz }
-	local ent, nm = spawnWildlifeEntity("mam", spec.cdf, sp, dir, spec.scale or 1.0)
-	if ent == nil then return nil end
-	if ent.SetAngles ~= nil then pcall(function() ent:SetAngles(ang) end) end
-
-	local w = {
-		id = M.wlifeSeq,
-		name = nm,
-		ent = ent,
-		isBfly = false,
-		isWildlife = true,
-		taxon = "mammal",
-		species = "hedgehog",
-		spec = spec,
-		scale = spec.scale or 1.0,
-		pos = sp,
-		dir = dir,
-		state = "hog_walk",
-		stateUntil = now + wlifeRand(6.0, 14.0),
-		clip = "",
-		clipSpeed = 1.0,
-	}
-
-	M.WlifePlayClip(w, spec.walkClip, 1.0, 0.16, true)
-	M.wlifeActive[#M.wlifeActive + 1] = w
-	if M.RegisterAmbientEntity ~= nil then M.RegisterAmbientEntity(w, pp, now) end
-	M.WlifeEnsureFastTick()
-	return w
-end
 
 function M.WlifeSpawnSquirrel(speciesSlug, trunk, pp, now)
 	local slug = (speciesSlug == "dark_squirrel") and "dark_squirrel" or "red_squirrel"
@@ -999,264 +636,14 @@ function M.WlifeSpawnSquirrel(speciesSlug, trunk, pp, now)
 	return w
 end
 
-function M.WlifeSpawnGlowworm(pos, pp, now)
-	local spec = M.wlifeMammalSpecies.glowworm
-	if spec == nil or pos == nil then return nil end
-
-	local yaw = (((M.wlifeSeq or 0) * 149.0) % 360.0) * math.pi / 180.0
-	local dir = { x = math.cos(yaw), y = math.sin(yaw), z = 0 }
-	local gz, ang = M.WlifeGroundPose(pos.x, pos.y, pos.z, dir, 0.04)
-	local sp = { x = pos.x, y = pos.y, z = gz + 0.015 }
-	local ent, nm = spawnWildlifeEntity("glw", spec.cgf, sp, dir, spec.scale or 1.0, spec.mtl)
-	if ent == nil then return nil end
-	if ent.SetAngles ~= nil then pcall(function() ent:SetAngles(ang) end) end
-
-	-- Subtle local chartreuse bioluminescent point light (nCastShadows = 0, radius 0.35 m)
-	local glEnt, glNm = nil, nil
-	if System ~= nil and System.SpawnEntity ~= nil then
-		M.wlifeSeq = (M.wlifeSeq or 0) + 1
-		glNm = "mn_wlife_gll_" .. tostring(M.wlifeSeq)
-		local okL, lt = pcall(System.SpawnEntity, {
-			class = "Light",
-			name = glNm,
-			position = { x = sp.x, y = sp.y, z = sp.z + 0.05 },
-			properties = {
-				bActive = true,
-				Radius = 0.16,
-				fAttenuationBulbSize = 0.025,
-				Color = { clrDiffuse = { x = 0.48, y = 1.0, z = 0.16 }, fDiffuseMultiplier = 0.018, fSpecularMultiplier = 0.0 },
-				Options = { bAmbient = false, bFakeLight = false },
-				Shadows = { nCastShadows = 0 },
-			},
-		})
-		if okL and lt ~= nil then
-			glEnt = lt
-			M.wlifeEntities[glNm] = true
-			pcall(function() if lt.OnPropertyChange ~= nil then lt:OnPropertyChange() end end)
-		end
-	end
-
-	local w = {
-		id = M.wlifeSeq,
-		name = nm,
-		ent = ent,
-		glowLight = glEnt,
-		glowLightName = glNm,
-		isBfly = false,
-		isWildlife = true,
-		taxon = "mammal",
-		species = "glowworm",
-		spec = spec,
-		scale = spec.scale or 1.0,
-		pos = sp,
-		dir = dir,
-		phase = (M.wlifeSeq * 2.13) % 6.28318,
-		state = "glow_rest",
-		onFadeDone = wlifeRemoveAuxiliary,
-	}
-
-	M.wlifeActive[#M.wlifeActive + 1] = w
-	if M.RegisterAmbientEntity ~= nil then M.RegisterAmbientEntity(w, pp, now) end
-	M.WlifeEnsureFastTick()
-	return w
-end
-
 -- =============================================================================
 -- PER-TICK STATE MACHINES (20 ms)
 -- =============================================================================
 
-local function stepAmphibian(w, me, pp, now, stepDt)
-	local dPlayer = math.sqrt((w.pos.x - pp.x) ^ 2 + (w.pos.y - pp.y) ^ 2)
-	if w.spec.kind == "frog" then
-		if w.state == "frog_sit" then
-			if dPlayer < 1.0 then
-				M.WlifeFrogStartLeap(w, now)
-				return true
-			end
-			if dPlayer <= 12.0 and now >= (w.nextCroakAt or 0) then
-				w.nextCroakAt = now + wlifeRand(4.5, 10.5)
-				local trig = "a_l_frogs0" .. tostring((w.id % 4) + 1)
-				M.WlifePlayWorldSound(w.pos.x, w.pos.y, w.pos.z + 0.08, trig)
-			end
-			return true
-
-		elseif w.state == "frog_leap" and w.jumpFrom ~= nil and w.jumpTo ~= nil then
-			local t = math.min(1.0, math.max(0.0, (now - w.jumpT0) / math.max(0.15, w.jumpDur)))
-			local x = w.jumpFrom.x + (w.jumpTo.x - w.jumpFrom.x) * t
-			local y = w.jumpFrom.y + (w.jumpTo.y - w.jumpFrom.y) * t
-			local z = w.jumpFrom.z + (w.jumpTo.z - w.jumpFrom.z) * t + (w.jumpApex or 0.40) * 4.0 * t * (1.0 - t)
-			w.pos = { x = x, y = y, z = z }
-			local pitch = (1.0 - 2.0 * t) * 0.65
-			local yaw = math.atan2(-w.dir.x, w.dir.y)
-			pcall(function()
-				w.ent:SetWorldPos(w.pos)
-				if w.ent.SetAngles ~= nil then w.ent:SetAngles({ x = pitch, y = 0, z = yaw }) end
-			end)
-			if t >= 1.0 then
-				local wz = w.jumpTo.waterZ or w.jumpTo.z
-				M.WlifePlayWorldSound(w.jumpTo.x, w.jumpTo.y, wz, "f_n_water_ground_splash")
-				pcall(function()
-					if Particle ~= nil and Particle.SpawnEffect ~= nil then
-						Particle.SpawnEffect("cinematics.water.water_splash_b",
-							{ x = w.jumpTo.x, y = w.jumpTo.y, z = wz + 0.02 },
-							{ x = 0, y = 0, z = 1 }, 0.45)
-					end
-				end)
-				w.state = "frog_dive"
-				if M.StartAmbientFadeOut ~= nil then
-					M.StartAmbientFadeOut(w, now, M.ambientFadeOutSec)
-				end
-			end
-			return true
-		end
-		return true
-	end
-
-	-- Rainy-weather Fire Salamander slow two-point terrain crawl
-	if w.state == "sal_walk" then
-		local spd = w.spec.walkSpeed or 0.038
-		local nx = w.pos.x + w.dir.x * spd * stepDt
-		local ny = w.pos.y + w.dir.y * spd * stepDt
-		local gz, ang = M.WlifeGroundPose(nx, ny, w.pos.z, w.dir, w.spec.halfSpan or 0.09)
-		w.pos = { x = nx, y = ny, z = gz }
-		pcall(function()
-			w.ent:SetWorldPos(w.pos)
-			if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
-		end)
-		if now >= (w.stateUntil or 0) then
-			w.state = "sal_idle"
-			w.stateUntil = now + wlifeRand(2.5, 6.0)
-			M.WlifePlayClip(w, w.spec.idleClip, 0.95, 0.22, true)
-		end
-	else
-		if now >= (w.stateUntil or 0) then
-			local curYaw = math.atan2(w.dir.y, w.dir.x) + wlifeRand(-0.7, 0.7)
-			w.dir = { x = math.cos(curYaw), y = math.sin(curYaw), z = 0 }
-			w.state = "sal_walk"
-			w.stateUntil = now + wlifeRand(4.0, 8.5)
-			M.WlifePlayClip(w, w.spec.walkClip, 0.95, 0.22, true)
-		end
-	end
-	return true
-end
-
-local function stepReptile(w, me, pp, now, stepDt)
-	local dPlayer = math.sqrt((w.pos.x - pp.x) ^ 2 + (w.pos.y - pp.y) ^ 2)
-	local isSnake = (w.spec.kind == "snake")
-	local startleR = 1.0
-
-	if w.state == "rep_bask" then
-		if dPlayer < startleR then
-			local ax, ay = w.pos.x - pp.x, w.pos.y - pp.y
-			local al = math.sqrt(ax * ax + ay * ay)
-			if al > 1e-3 then w.dir = { x = ax / al, y = ay / al, z = 0 } end
-			w.state = "rep_flee"
-			w.stateUntil = now + (isSnake and 4.8 or 2.1)
-			M.WlifePlayClip(w, w.spec.moveClip, isSnake and 1.15 or 1.45, 0.14, true)
-			return true
-		end
-		if not isSnake and now >= (w.stateUntil or 0) then
-			local curYaw = math.atan2(w.dir.y, w.dir.x) + wlifeRand(-1.1, 1.1)
-			w.dir = { x = math.cos(curYaw), y = math.sin(curYaw), z = 0 }
-			w.state = "rep_reposition"
-			w.stateUntil = now + wlifeRand(0.8, 1.6)
-			M.WlifePlayClip(w, w.spec.moveClip, 1.0, 0.14, true)
-		end
-		return true
-
-	elseif w.state == "rep_flee" or w.state == "rep_reposition" or w.state == "rep_swim" then
-		local spd = isSnake and (w.spec.moveSpeed or 0.38)
-			or ((w.state == "rep_flee") and (w.spec.dartSpeed or 1.75) or (w.spec.walkSpeed or 0.28))
-		local nx = w.pos.x + w.dir.x * spd * stepDt
-		local ny = w.pos.y + w.dir.y * spd * stepDt
-
-		-- Grass snake transitions smoothly into surface swimming when entering water!
-		if w.spec.canSwim and M.StickWaterDepth ~= nil then
-			local gzCheck = M.Ground(nx, ny, w.pos.z + 1.0) or w.pos.z
-			local wd = M.StickWaterDepth({ x = nx, y = ny, z = gzCheck })
-			if type(wd) == "number" and wd > 0.08 then
-				w.state = "rep_swim"
-				local waterZ = gzCheck + wd
-				w.pos = { x = nx, y = ny, z = waterZ - 0.006 }
-				local yaw = math.atan2(-w.dir.x, w.dir.y)
-				pcall(function()
-					w.ent:SetWorldPos(w.pos)
-					if w.ent.SetAngles ~= nil then w.ent:SetAngles({ x = 0.07, y = 0, z = yaw }) end
-				end)
-				if now >= (w.stateUntil or 0) and M.StartAmbientFadeOut ~= nil then
-					M.StartAmbientFadeOut(w, now, M.ambientFadeOutSec)
-				end
-				return true
-			end
-		end
-
-		local gz, ang = M.WlifeGroundPose(nx, ny, w.pos.z, w.dir, w.spec.halfSpan or 0.16)
-		w.pos = { x = nx, y = ny, z = gz }
-		pcall(function()
-			w.ent:SetWorldPos(w.pos)
-			if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
-		end)
-
-		if now >= (w.stateUntil or 0) then
-			if w.state == "rep_flee" then
-				if M.StartAmbientFadeOut ~= nil then M.StartAmbientFadeOut(w, now, M.ambientFadeOutSec) end
-			else
-				w.state = "rep_bask"
-				w.stateUntil = now + wlifeRand(4.0, 9.0)
-				M.WlifePlayClip(w, w.spec.idleClip, 1.0, 0.16, true)
-			end
-		end
-	end
-	return true
-end
-
-local function stepMammal(w, me, pp, now, stepDt)
+local function stepMammal(w, _me, pp, now, stepDt)
 	local dPlayer = math.sqrt((w.pos.x - pp.x) ^ 2 + (w.pos.y - pp.y) ^ 2)
 
-	if w.spec.kind == "hedgehog" then
-		local threatD = dPlayer
-		local dp = M.WlifeFindDogPos(pp)
-		if dp ~= nil then
-			local dd = math.sqrt((w.pos.x - dp.x) ^ 2 + (w.pos.y - dp.y) ^ 2)
-			if dd < threatD then threatD = dd end
-		end
-
-		if w.state == "hog_walk" then
-			if threatD < 1.0 then
-				w.state = "hog_curling"
-				w.curlUntil = now + 3.0
-				M.WlifePlayClip(w, w.spec.curlClip, 1.0, 0.14, false)
-				return true
-			end
-			local spd = w.spec.walkSpeed or 0.18
-			local nx = w.pos.x + w.dir.x * spd * stepDt
-			local ny = w.pos.y + w.dir.y * spd * stepDt
-			local gz, ang = M.WlifeGroundPose(nx, ny, w.pos.z, w.dir, w.spec.halfSpan or 0.11)
-			w.pos = { x = nx, y = ny, z = gz }
-			pcall(function()
-				w.ent:SetWorldPos(w.pos)
-				if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
-			end)
-			if now >= (w.stateUntil or 0) then
-				local curYaw = math.atan2(w.dir.y, w.dir.x) + wlifeRand(-0.9, 0.9)
-				w.dir = { x = math.cos(curYaw), y = math.sin(curYaw), z = 0 }
-				w.stateUntil = now + wlifeRand(5.0, 11.0)
-			end
-		elseif w.state == "hog_curling" then
-			if now >= (w.curlUntil or 0) then
-				w.state = "hog_ball"
-				M.WlifePlayClip(w, w.spec.ballClip, 1.0, 0.10, true)
-			end
-		elseif w.state == "hog_ball" then
-			if threatD > 4.8 then
-				w.state = "hog_walk"
-				w.stateUntil = now + wlifeRand(5.0, 10.0)
-				M.WlifePlayClip(w, w.spec.walkClip, 1.0, 0.25, true)
-			end
-		end
-		return true
-
-	elseif w.spec.kind == "squirrel" then
+	if w.spec.kind == "squirrel" then
 		local tr = w.trunk
 		if w.state == "sq_forage" then
 			if dPlayer < 1.0 and tr ~= nil then
@@ -1367,10 +754,6 @@ local function stepMammal(w, me, pp, now, stepDt)
 			end
 		end
 		return true
-
-	elseif w.spec.kind == "glowworm" then
-		-- Gentle organic bioluminescence breathing (`560 nm` chartreuse)
-		return true
 	end
 	return true
 end
@@ -1421,11 +804,7 @@ function M.WlifeStepOne(w, me, pp, now)
 		return false
 	end
 
-	if w.taxon == "amphibian" then
-		return stepAmphibian(w, me, pp, now, stepDt)
-	elseif w.taxon == "reptile" then
-		return stepReptile(w, me, pp, now, stepDt)
-	elseif w.taxon == "mammal" then
+	if w.taxon == "mammal" then
 		return stepMammal(w, me, pp, now, stepDt)
 	end
 
@@ -1642,9 +1021,6 @@ function M.WlifeFastTick(gen)
 		if M.WlifeStepOne(w, me, pp, now) then
 			kept[#kept + 1] = w
 			if w.fadingOut or w.taxon == "odonata"
-				or w.state == "frog_leap" or w.state == "sal_walk"
-				or w.state == "rep_flee" or w.state == "rep_reposition" or w.state == "rep_swim"
-				or w.state == "hog_walk" or w.state == "hog_curling"
 				or w.state == "sq_bound" or w.state == "sq_climb"
 				or w.state == "sq_descend" or w.state == "sq_return" then
 				anyFastMoving = true
@@ -1657,7 +1033,7 @@ function M.WlifeFastTick(gen)
 	end
 
 	if #M.wlifeActive > 0 then
-		-- Idle stationary frogs/lizards/glow-worms tick at 8 Hz (125 ms) instead of 50 Hz (20 ms)!
+		-- Idle stationary foraging/peeking squirrels tick at 8 Hz (125 ms) instead of 50 Hz (20 ms)!
 		local nextMs = anyFastMoving and M.wlifeTickMs or 125
 		local myGen = M.wlifeTickGen
 		wlifeTimer(nextMs, function() M.WlifeFastTick(myGen) end)
@@ -1712,7 +1088,7 @@ function M.UpdateWildlife(pp)
 
 	local kept = {}
 	local counts = {
-		odonata = 0, amphibian = 0, reptile = 0, mammal = 0, glowworm = 0,
+		odonata = 0, mammal = 0,
 	}
 	local despawnSq = (M.wlifeDespawnM or 25.0) ^ 2
 	for i = 1, #M.wlifeActive do
@@ -1732,12 +1108,8 @@ function M.UpdateWildlife(pp)
 				if M.StartAmbientFadeOut ~= nil then M.StartAmbientFadeOut(w, now, M.ambientFadeOutSec) end
 			end
 			kept[#kept + 1] = w
-			if not w.fadingOut then
-				if w.species == "glowworm" then
-					counts.glowworm = counts.glowworm + 1
-				elseif counts[w.taxon] ~= nil then
-					counts[w.taxon] = counts[w.taxon] + 1
-				end
+			if not w.fadingOut and counts[w.taxon] ~= nil then
+				counts[w.taxon] = counts[w.taxon] + 1
 			end
 		else
 			wlifeRemoveAuxiliary(w)
@@ -1752,142 +1124,52 @@ function M.UpdateWildlife(pp)
 		return math.max(0, maxGlobal - (active - evictableBfly))
 	end
 
-	if not openAir then
+	if not openAir or isRaining or isDark then
 		if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
 		finishCpu()
 		return
 	end
 
-	-- 1. RAINY WEATHER NICHE: European Fire Salamander (`fire_salamander`)
-	if isRaining then
-		if counts.amphibian < 2 and slotsLeft() > 0 then
-			local _, fwd = M.StickCameraBasis(me)
-			local fx, fy = (fwd and fwd.x) or 0.0, (fwd and fwd.y) or 1.0
-			local sx = pp.x + fx * wlifeRand(2.4, 5.2) + (-fy) * wlifeRand(-1.8, 1.8)
-			local sy = pp.y + fy * wlifeRand(2.4, 5.2) + fx * wlifeRand(-1.8, 1.8)
-			local wd = M.StickWaterDepth ~= nil and M.StickWaterDepth({ x = sx, y = sy, z = pp.z }) or -1000
-			if type(wd) ~= "number" or wd <= 0.02 then
-				M.WlifeSpawnAmphibian("fire_salamander", { x = sx, y = sy, z = pp.z }, nil, pp, now)
-			end
-		end
-		if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
-		finishCpu()
-		return
-	end
-
-	-- 3. WATERSIDE SCAN (Odonata, Pond Frogs, Grass Snakes, Night Glow-Worms)
+	-- 1. DAYTIME WATERSIDE: Odonata (Dragonflies & Damselflies)
 	local info = M.WlifeScanWaterside(pp, false)
 	local hasWater = (info ~= nil and info.hasWater)
-
-	-- 3A. NIGHT DARKNESS: Midsummer Glow-Worms (`glowworm`) & Dusk/Night Hedgehogs (`hedgehog`)
-	if isDark then
-		local nearBrightLight = (#(M.bflyCachedLights or {}) > 0)
-		if counts.glowworm < 2 and slotsLeft() > 0 and not nearBrightLight and hasWater and #info.shores > 0 then
-			local sh = info.shores[((M.wlifeSeq or 0) % #info.shores) + 1]
-			M.WlifeSpawnGlowworm({ x = sh.x, y = sh.y, z = sh.z }, pp, now)
-		end
-		if counts.mammal == 0 and slotsLeft() > 0 then
-			local _, fwd = M.StickCameraBasis(me)
-			local fx, fy = (fwd and fwd.x) or 0.0, (fwd and fwd.y) or 1.0
-			local hx = pp.x + fx * wlifeRand(4.2, 7.5) + (-fy) * wlifeRand(-2.2, 2.2)
-			local hy = pp.y + fy * wlifeRand(4.2, 7.5) + fx * wlifeRand(-2.2, 2.2)
-			local wd = M.StickWaterDepth ~= nil and M.StickWaterDepth({ x = hx, y = hy, z = pp.z }) or -1000
-			if type(wd) ~= "number" or wd <= 0.02 then
-				M.WlifeSpawnHedgehog({ x = hx, y = hy, z = pp.z }, nil, pp, now)
-			end
-		end
-		if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
-		finishCpu()
-		return
-	end
-
-	-- 3B. DUSK/DAWN HEDGEHOG WINDOW (`18:30..20:45` or `05:00..06:18`)
-	if (hour >= 18.5 or hour <= 6.3) and counts.mammal == 0 and slotsLeft() > 0 then
-		local _, fwd = M.StickCameraBasis(me)
-		local fx, fy = (fwd and fwd.x) or 0.0, (fwd and fwd.y) or 1.0
-		local hx = pp.x + fx * wlifeRand(4.5, 8.0)
-		local hy = pp.y + fy * wlifeRand(4.5, 8.0)
-		M.WlifeSpawnHedgehog({ x = hx, y = hy, z = pp.z }, nil, pp, now)
-	end
-
-	-- 4. DAYTIME WATERSIDE: Odonata + Pond Frogs + Grass Snake
-	if hasWater then
-		local odonataDay = (hour >= 7.0 and hour <= 19.6)
-		if odonataDay then
-			local wantOdo = math.min(M.wlifeMaxOdonata or 3, math.max(2, math.min(3, math.ceil(#info.samples / 3))))
-			local freeSlots = math.max(0, math.min(slotsLeft(), wantOdo - counts.odonata))
-			if freeSlots == 0 and counts.odonata == 0 and (info.closestDist or 99) <= 8.5 then
-				local farD = 0.0
-				for i = 1, #(M.ambientPool or {}) do
-					local r = M.ambientPool[i]
-					if not r.fadingOut and (M.AmbientEntityLive == nil or M.AmbientEntityLive(r)) and r ~= M.bflyHandButterfly then
-						local rp = r.pos or pp
-						local d = math.sqrt((rp.x - pp.x) ^ 2 + (rp.y - pp.y) ^ 2)
-						if d > farD then farD = d end
-					end
-				end
-				if farD > (info.closestDist or 5.0) + 2.5 then
-					freeSlots = math.min(2, wantOdo)
+	if hasWater and hour >= 7.0 and hour <= 19.6 then
+		local wantOdo = math.min(M.wlifeMaxOdonata or 3, math.max(2, math.min(3, math.ceil(#info.samples / 3))))
+		local freeSlots = math.max(0, math.min(slotsLeft(), wantOdo - counts.odonata))
+		if freeSlots == 0 and counts.odonata == 0 and (info.closestDist or 99) <= 8.5 then
+			local farD = 0.0
+			for i = 1, #(M.ambientPool or {}) do
+				local r = M.ambientPool[i]
+				if not r.fadingOut and (M.AmbientEntityLive == nil or M.AmbientEntityLive(r)) and r ~= M.bflyHandButterfly then
+					local rp = r.pos or pp
+					local d = math.sqrt((rp.x - pp.x) ^ 2 + (rp.y - pp.y) ^ 2)
+					if d > farD then farD = d end
 				end
 			end
-			for k = 1, freeSlots do
-				local seed = math.floor(pp.x * 5 + pp.y * 11 + M.wlifeSeq + k * 7)
-				local slug = M.WlifePickOdonataSpecies(info.habitat, seed)
-				M.WlifeSpawnOdonata(slug, info, pp, now, k)
+			if farD > (info.closestDist or 5.0) + 2.5 then
+				freeSlots = math.min(2, wantOdo)
 			end
 		end
-
-		-- Pond Frogs (`edible_frog` / `marsh_frog`) on shoreline facing water
-		if counts.amphibian == 0 and slotsLeft() > 0 and #info.shores > 0 and hour >= 7.0 and hour <= 21.5 then
-			local sh = info.shores[((M.wlifeSeq or 0) % #info.shores) + 1]
-			local frogSlug = ((math.floor(pp.x + pp.y) % 3) == 0) and "marsh_frog" or "edible_frog"
-			M.WlifeSpawnAmphibian(frogSlug, { x = sh.x, y = sh.y, z = sh.z },
-				{ x = sh.waterX, y = sh.waterY, waterZ = sh.waterZ, depth = sh.waterDepth }, pp, now)
-		end
-
-		-- Grass Snake basking on sunny waterside bank
-		if counts.reptile == 0 and slotsLeft() > 0 and #info.shores > 0 and hour >= 8.5 and hour <= 18.0 then
-			local sh = info.shores[((M.wlifeSeq or 0) % #info.shores) + 1]
-			local awayX, awayY = sh.x - sh.waterX, sh.y - sh.waterY
-			local al = math.sqrt(awayX * awayX + awayY * awayY)
-			if al > 1e-3 then awayX, awayY = awayX / al, awayY / al else awayX, awayY = 0, 1 end
-			M.WlifeSpawnReptile("grass_snake",
-				{ x = sh.x + awayX * 0.85, y = sh.y + awayY * 0.85, z = sh.z },
-				{ x = -awayY, y = awayX, z = 0 }, pp, now)
+		for k = 1, freeSlots do
+			local seed = math.floor(pp.x * 5 + pp.y * 11 + M.wlifeSeq + k * 7)
+			local slug = M.WlifePickOdonataSpecies(info.habitat, seed)
+			M.WlifeSpawnOdonata(slug, info, pp, now, k)
 		end
 	end
 
-	-- 4. DAYTIME WOODLAND / VILLAGE / MEADOW NICHES: Squirrel, Lizards & Upland Snakes
-	if slotsLeft() > 0 and hour >= 6.8 and hour <= 19.3 then
-		-- Eurasian Red Squirrel (65% rufous / 35% dark Bohemian morph) near vertical tree trunks
+	-- 2. DAYTIME WOODLAND: Eurasian Red Squirrel (65% rufous / 35% dark Bohemian morph) near vertical tree trunks
+	if counts.mammal == 0 and slotsLeft() > 0 and hour >= 6.8 and hour <= 19.3 then
 		local trOrg = M.wlifeTrunkScanPos
 		local canScanTrunk = (now >= (M.wlifeTrunkScanAt or 0))
 			or (trOrg == nil)
 			or (((pp.x - trOrg.x) ^ 2 + (pp.y - trOrg.y) ^ 2) >= 16.0)
-		if counts.mammal == 0 and slotsLeft() > 0 and canScanTrunk then
+		if canScanTrunk then
 			M.wlifeTrunkScanAt = now + 4.0
 			M.wlifeTrunkScanPos = { x = pp.x, y = pp.y, z = pp.z }
 			local trunk = M.WlifeFindTreeTrunk(pp, me)
 			if trunk ~= nil then
 				local sqSlug = ((math.abs(math.floor(trunk.x * 7 + trunk.y * 13)) % 20) < 13) and "red_squirrel" or "dark_squirrel"
 				M.WlifeSpawnSquirrel(sqSlug, trunk, pp, now)
-			end
-		end
-
-		-- Upland Sand/Wall Lizard or Slow Worm / Adder on sunny dry banks/walls
-		if counts.reptile == 0 and slotsLeft() > 0 and hour >= 9.0 and hour <= 17.8 then
-			local _, fwd = M.StickCameraBasis(me)
-			local fx, fy = (fwd and fwd.x) or 0.0, (fwd and fwd.y) or 1.0
-			local rx = pp.x + fx * wlifeRand(4.5, 8.0) + (-fy) * wlifeRand(-2.0, 2.0)
-			local ry = pp.y + fy * wlifeRand(4.5, 8.0) + fx * wlifeRand(-2.0, 2.0)
-			local wd = M.StickWaterDepth ~= nil and M.StickWaterDepth({ x = rx, y = ry, z = pp.z }) or -1000
-			if type(wd) ~= "number" or wd <= 0.02 then
-				local roll = math.abs(math.floor(rx * 3 + ry * 7)) % 10
-				local repSlug = (roll < 4) and "sand_lizard"
-					or (roll < 7) and "wall_lizard"
-					or (roll < 9) and "slow_worm"
-					or "adder"
-				M.WlifeSpawnReptile(repSlug, { x = rx, y = ry, z = pp.z }, nil, pp, now)
 			end
 		end
 	end

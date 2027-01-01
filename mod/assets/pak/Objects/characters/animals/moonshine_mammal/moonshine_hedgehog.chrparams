@@ -1,7 +1,0 @@
-<?xml version="1.0" ?>
-<Params>
-	<AnimationList>
-		<Animation name="#filepath" path="Animations\animals\moonshine_mammal"/>
-		<Animation name="*" path="\*.caf"/>
-	</AnimationList>
-</Params>

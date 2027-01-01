@@ -23,12 +23,6 @@ PAK = REPO / "mod/assets/pak"
 IDENT9 = (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0)
 
 RIG_LAYOUT = [
-    ("moonshine_frog",       "Objects/characters/animals/moonshine_amphibian", "Animations/animals/moonshine_amphibian"),
-    ("moonshine_salamander", "Objects/characters/animals/moonshine_amphibian", "Animations/animals/moonshine_amphibian"),
-    ("moonshine_natrix",     "Objects/characters/animals/moonshine_reptile",   "Animations/animals/moonshine_reptile"),
-    ("moonshine_vipera",     "Objects/characters/animals/moonshine_reptile",   "Animations/animals/moonshine_reptile"),
-    ("moonshine_lizard",     "Objects/characters/animals/moonshine_reptile",   "Animations/animals/moonshine_reptile"),
-    ("moonshine_hedgehog",   "Objects/characters/animals/moonshine_mammal",    "Animations/animals/moonshine_mammal"),
     ("moonshine_squirrel",   "Objects/characters/animals/moonshine_mammal",    "Animations/animals/moonshine_mammal"),
 ]
 
