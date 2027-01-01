@@ -88,15 +88,15 @@ case("wildlife_odonata_flight_hover_perch_no_shadow_and_weather_guards", functio
 	check(w1.state == "hover_guard", "skim_dart brakes cleanly into mid-air hover_guard, got " .. tostring(w1.state))
 	check(w1.pos.z >= 96.18, "Odonata stays above water surface elevation")
 
-	-- Test bankside perching + startle out over water when Henry draws a weapon nearby
-	w1.perchAnchor = { x = 600.5, y = 602.2, z = 96.45, lift = 0.35, bendK = 0.01, isShorePerch = true, waterZ = 96.20 }
+	-- Test continuous flight: hovering Odonata never perch and startle out over water when Henry draws a weapon nearby
+	w1.hoverOrigin = { x = 600.5, y = 602.2, z = 96.45 }
 	w1.pos = { x = 600.5, y = 602.2, z = 96.45 }
-	w1.state = "perch_bank"
+	w1.state = "hover_guard"
 	w1.stateUntil = M.Now() + 20.0
 	player:SetWorldPos({ x = 600.5, y = 600.9, z = 95.0 })
 	player.human:DrawWeapon()
 	E.advance(120)
-	check(w1.state == "skim_dart", "drawing weapon near perched Odonata startles it out over water")
+	check(w1.state == "skim_dart", "drawing weapon near hovering Odonata startles it out over water")
 	player.human:HolsterWeapon()
 
 	-- Nightfall fades out diurnal Odonata cleanly
@@ -159,14 +159,20 @@ case("wildlife_phase1b_frogs_splash_and_rainy_salamander", function(E, M, check)
 	check(frog ~= nil and frog.state == "frog_sit", "edible_frog spawned sitting on shoreline")
 	check(frog.ent.castsShadow == false and (frog.ent:GetFlags() % 4) < 2, "frog casts no world shadow")
 
-	-- Approach within 3.6 m -> leaps along ballistic arc into water & splashes!
+	-- Approach within 2.2 m -> leaps along ballistic arc into water & splashes with ripple effect!
 	M.wlifeLastSound = nil
-	player:SetWorldPos({ x = 610.0, y = 612.0, z = 95.0 })
+	local splashFx = nil
+	local origSpawnFx = Particle.SpawnEffect
+	Particle.SpawnEffect = function(name, pos, dir, scale) splashFx = { name = name, pos = pos, scale = scale } end
+	player:SetWorldPos({ x = 610.0, y = 612.8, z = 95.0 })
 	E.advance(80)
 	check(frog.state == "frog_leap", "approaching shoreline frog triggers ballistic frog_leap, got " .. tostring(frog.state))
 	E.advance(800)
+	Particle.SpawnEffect = origSpawnFx
 	check(M.wlifeLastSound ~= nil and M.wlifeLastSound.trigger == "f_n_water_ground_splash",
 		"frog water entry triggers f_n_water_ground_splash, got " .. tostring(M.wlifeLastSound and M.wlifeLastSound.trigger))
+	check(splashFx ~= nil and splashFx.name == "cinematics.water.water_splash_b",
+		"frog water entry spawns water splash/ripple particle effect")
 	E.advance(600)
 	check(System.GetEntityByName(frog.name) == nil, "dived frog fades out and removes cleanly beneath waterZ")
 

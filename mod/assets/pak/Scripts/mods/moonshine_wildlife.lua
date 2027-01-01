@@ -495,13 +495,6 @@ function M.WlifeScanWaterside(pp, force)
 						x = shore.x, y = shore.y, z = shore.z,
 						waterX = ws.x, waterY = ws.y, waterZ = ws.waterZ, waterDepth = ws.depth,
 					}
-					if #perches < 6 then
-						local pz = math.max(ws.waterZ + 0.24, shore.z + 0.30)
-						perches[#perches + 1] = {
-							x = shore.x, y = shore.y, z = pz, topZ = pz,
-							lift = 0.30, bendK = 0.008, isShorePerch = true, waterZ = ws.waterZ,
-						}
-					end
 				end
 			end
 			if #shores >= 6 then break end
@@ -667,10 +660,7 @@ function M.WlifeStartSkimDart(w, target, now, fastStartle)
 	w.dartDur = math.max(0.42, math.min(4.2, dist / spd))
 	w.dartArcZ = (w.spec.suborder == "zygoptera") and wlifeRand(0.10, 0.24) or wlifeRand(0.03, 0.11)
 	w.dartSide = ((w.id % 2 == 0) and 1.0 or -1.0) * math.min(0.45, dist * 0.08)
-	w.state = target.isPerchDest and "approach_perch" or "skim_dart"
-	if target.isPerchDest then
-		w.perchAnchor = target
-	end
+	w.state = "skim_dart"
 	local clipSpd = (w.spec.suborder == "zygoptera") and 0.92 or (fastStartle and 1.55 or 1.30)
 	M.WlifePlayClip(w, w.spec.dartClip or "odonata_fly_dart", clipSpd, 0.12)
 end
@@ -718,23 +708,12 @@ function M.WlifeSpawnOdonata(speciesSlug, info, pp, now, slotIdx)
 	local yaw = (((M.wlifeSeq or 0) * 137.5) % 360.0) * math.pi / 180.0
 	local fx, fy = math.cos(yaw), math.sin(yaw)
 
-	local startPerched = (math.random() < (spec.perchChance or 0.35))
-	local perch = startPerched and pickWatersidePerch(info, pp, nil, nil) or nil
-	local sx, sy, sz
-	local initState = "hover_guard"
-	if perch ~= nil then
-		local bx, by, bz = 0.0, 0.0, 0.0
-		if perch.isPlantPerch and M.BflyBloomSwayOffset ~= nil then
-			bx, by, bz = M.BflyBloomSwayOffset(perch, M.BflyShaderTime and M.BflyShaderTime(now) or now)
-		end
-		sx, sy, sz = perch.x + bx, perch.y + by, perch.z + bz
-		initState = "perch_bank"
-	else
-		local skimPt = pickWaterSkimTarget(info, pp, nil, (M.wlifeSeq or 0) + (slotIdx or 1) * 7)
-		if skimPt == nil then return nil end
-		sx, sy, sz = skimPt.x, skimPt.y, skimPt.z
-		initState = (((M.wlifeSeq or 0) % 2) == 0) and "hover_guard" or "skim_dart"
-	end
+	-- Odonata fly continuously over water (alternating skim_dart and hover_guard) so they never
+	-- perch on non-existent bankside vegetation.
+	local skimPt = pickWaterSkimTarget(info, pp, nil, (M.wlifeSeq or 0) + (slotIdx or 1) * 7)
+	if skimPt == nil then return nil end
+	local sx, sy, sz = skimPt.x, skimPt.y, skimPt.z
+	local initState = (((M.wlifeSeq or 0) % 2) == 0) and "hover_guard" or "skim_dart"
 
 	local ent, nm = spawnWildlifeEntity("odo", spec.cdf, { x = sx, y = sy, z = sz }, { x = fx, y = fy, z = 0 }, scale)
 	if ent == nil then return nil end
@@ -753,17 +732,14 @@ function M.WlifeSpawnOdonata(speciesSlug, info, pp, now, slotIdx)
 		dir = { x = fx, y = fy, z = 0 },
 		phase = (M.wlifeSeq * 1.91) % 6.28318,
 		state = initState,
-		perchAnchor = perch,
 		hoverOrigin = (initState == "hover_guard") and { x = sx, y = sy, z = sz } or nil,
-		stateUntil = now + (initState == "perch_bank" and wlifeRand(4.5, 9.8) or wlifeRand(1.6, 3.4)),
+		stateUntil = now + wlifeRand(1.6, 3.4),
 		nextYawSnapAt = now + wlifeRand(0.7, 1.5),
 		clip = "",
 		clipSpeed = 1.0,
 	}
 
-	if initState == "perch_bank" then
-		M.WlifePlayClip(w, spec.perchClip, wlifeRand(0.88, 1.12), 0.12)
-	elseif initState == "skim_dart" then
+	if initState == "skim_dart" then
 		local nxt = pickWaterSkimTarget(info, pp, w.pos, M.wlifeSeq + 13)
 		if nxt ~= nil then
 			M.WlifeStartSkimDart(w, nxt, now, false)
@@ -785,21 +761,7 @@ function M.WlifeChooseNextAction(w, info, pp, now)
 		if M.StartAmbientFadeOut ~= nil then M.StartAmbientFadeOut(w, now, M.ambientFadeOutSec) end
 		return
 	end
-	local roll = math.random()
-	if roll < (w.spec.perchChance or 0.30) then
-		local perch = pickWatersidePerch(info, pp, w.pos, w)
-		if perch ~= nil then
-			local dest = {
-				x = perch.x, y = perch.y, z = perch.z,
-				lift = perch.lift, bendK = perch.bendK,
-				isPlantPerch = perch.isPlantPerch, isShorePerch = perch.isShorePerch,
-				waterZ = perch.waterZ, isPerchDest = true,
-			}
-			M.WlifeStartSkimDart(w, dest, now, false)
-			return
-		end
-	end
-	if w.state ~= "hover_guard" and roll < ((w.spec.perchChance or 0.30) + (w.spec.hoverChance or 0.32)) then
+	if w.state ~= "hover_guard" and math.random() < (w.spec.hoverChance or 0.35) then
 		M.WlifeStartHoverGuard(w, now)
 		return
 	end
@@ -849,7 +811,7 @@ function M.WlifeSpawnAmphibian(speciesSlug, pos, waterTarget, pp, now)
 		dir = dir,
 		state = (spec.kind == "frog") and "frog_sit" or "sal_walk",
 		waterTarget = waterTarget,
-		nextCroakAt = now + wlifeRand(2.5, 7.5),
+		nextCroakAt = now + wlifeRand(1.2, 4.0),
 		stateUntil = now + wlifeRand(4.0, 9.0),
 		clip = "",
 		clipSpeed = 1.0,
@@ -1108,13 +1070,13 @@ local function stepAmphibian(w, me, pp, now, stepDt)
 		if w.state == "frog_sit" then
 			local wep = false
 			pcall(function() if me.human and me.human.IsWeaponDrawn and me.human:IsWeaponDrawn() then wep = true end end)
-			local startleDist = ((M.bflyPlayerSpeed or 0) > 2.4 or wep) and 5.2 or 3.6
+			local startleDist = ((M.bflyPlayerSpeed or 0) > 2.4 or wep) and 3.6 or 2.2
 			if dPlayer < startleDist then
 				M.WlifeFrogStartLeap(w, now)
 				return true
 			end
-			if dPlayer <= 10.5 and now >= (w.nextCroakAt or 0) then
-				w.nextCroakAt = now + wlifeRand(6.5, 14.0)
+			if dPlayer <= 12.0 and now >= (w.nextCroakAt or 0) then
+				w.nextCroakAt = now + wlifeRand(4.5, 10.5)
 				local trig = "a_l_frogs0" .. tostring((w.id % 4) + 1)
 				M.WlifePlayWorldSound(w.pos.x, w.pos.y, w.pos.z + 0.08, trig)
 			end
@@ -1133,7 +1095,15 @@ local function stepAmphibian(w, me, pp, now, stepDt)
 				if w.ent.SetAngles ~= nil then w.ent:SetAngles({ x = pitch, y = 0, z = yaw }) end
 			end)
 			if t >= 1.0 then
-				M.WlifePlayWorldSound(w.jumpTo.x, w.jumpTo.y, w.jumpTo.waterZ or w.jumpTo.z, "f_n_water_ground_splash")
+				local wz = w.jumpTo.waterZ or w.jumpTo.z
+				M.WlifePlayWorldSound(w.jumpTo.x, w.jumpTo.y, wz, "f_n_water_ground_splash")
+				pcall(function()
+					if Particle ~= nil and Particle.SpawnEffect ~= nil then
+						Particle.SpawnEffect("cinematics.water.water_splash_b",
+							{ x = w.jumpTo.x, y = w.jumpTo.y, z = wz + 0.02 },
+							{ x = 0, y = 0, z = 1 }, 0.45)
+					end
+				end)
 				w.state = "frog_dive"
 				if M.StartAmbientFadeOut ~= nil then
 					M.StartAmbientFadeOut(w, now, M.ambientFadeOutSec)
@@ -1414,10 +1384,10 @@ function M.WlifeStepOne(w, me, pp, now)
 		return stepMammal(w, me, pp, now, stepDt)
 	end
 
-	-- Phase 1A: Odonata
+	-- Phase 1A: Odonata (continuous flight: hover_guard <-> skim_dart over water)
 	local info = M.wlifeWaterCache
 
-	if w.state == "perch_bank" then
+	if w.state == "hover_guard" then
 		local dPlayer = math.sqrt(d2)
 		local wep = false
 		pcall(function() if me.human and me.human.IsWeaponDrawn and me.human:IsWeaponDrawn() then wep = true end end)
@@ -1429,33 +1399,6 @@ function M.WlifeStepOne(w, me, pp, now)
 			end
 		end
 
-		if w.perchAnchor ~= nil then
-			local sx, sy, sz = 0.0, 0.0, 0.0
-			if M.BflyStepBloomSway ~= nil then
-				sx, sy, sz = M.BflyStepBloomSway(w, w.perchAnchor, now, stepDt)
-			end
-			w.pos = { x = w.perchAnchor.x + sx, y = w.perchAnchor.y + sy, z = w.perchAnchor.z + sz }
-			M.WlifePlayClip(w, w.spec.perchClip, 0.90 + (w.id % 4) * 0.06, 0.22)
-			pcall(function()
-				w.ent:SetWorldPos(w.pos)
-				if w.ent.SetAngles ~= nil then
-					local yaw = math.atan2(-w.dir.x, w.dir.y)
-					local stemH = math.max(0.24, tonumber(w.perchAnchor.lift) or 0.40)
-					local pitch = -0.06 - math.max(-0.20, math.min(0.20, ((sx * w.dir.x + sy * w.dir.y) / stemH) * 0.55))
-					local roll = math.max(-0.20, math.min(0.20, ((sx * w.dir.y - sy * w.dir.x) / stemH) * 0.55))
-					w.ent:SetAngles({ x = pitch, y = roll, z = yaw })
-				elseif w.ent.SetDirectionVector ~= nil then
-					w.ent:SetDirectionVector(w.dir)
-				end
-			end)
-		end
-
-		if now >= (w.stateUntil or 0) then
-			M.WlifeChooseNextAction(w, info, pp, now)
-		end
-		return true
-
-	elseif w.state == "hover_guard" then
 		local org = w.hoverOrigin or w.pos
 		local isDem = (w.spec.suborder == "zygoptera")
 		local bobAmp = isDem and 0.036 or 0.010
@@ -1483,12 +1426,8 @@ function M.WlifeStepOne(w, me, pp, now)
 		end
 		return true
 
-	elseif (w.state == "skim_dart" or w.state == "approach_perch") and w.dartFrom ~= nil and w.dartTo ~= nil then
+	elseif w.state == "skim_dart" and w.dartFrom ~= nil and w.dartTo ~= nil then
 		local dest = w.dartTo
-		if w.state == "approach_perch" and w.perchAnchor ~= nil and M.BflyStepBloomSway ~= nil then
-			local lsx, lsy, lsz = M.BflyStepBloomSway(w, w.perchAnchor, now, stepDt)
-			dest = { x = w.perchAnchor.x + lsx, y = w.perchAnchor.y + lsy, z = w.perchAnchor.z + lsz, waterZ = w.dartTo.waterZ }
-		end
 
 		local t = math.min(1.0, math.max(0.0, (now - w.dartT0) / math.max(0.15, w.dartDur)))
 		local u = t * t * (3.0 - 2.0 * t)
@@ -1505,7 +1444,7 @@ function M.WlifeStepOne(w, me, pp, now)
 			y = w.dartFrom.y + dy * u + py * (w.dartSide or 0) * env,
 			z = w.dartFrom.z + (dest.z - w.dartFrom.z) * u + (w.dartArcZ or 0.06) * env + flutterZ,
 		}
-		if dest.waterZ ~= nil and w.state ~= "approach_perch" then
+		if dest.waterZ ~= nil then
 			targetPos.z = math.max(dest.waterZ + 0.18, targetPos.z)
 		end
 
@@ -1515,27 +1454,12 @@ function M.WlifeStepOne(w, me, pp, now)
 				w.ent:SetWorldPos(w.pos)
 				if w.ent.SetDirectionVector ~= nil then w.ent:SetDirectionVector(w.dir) end
 			end)
-			if w.state == "approach_perch" and w.perchAnchor ~= nil then
-				w.state = "perch_bank"
-				w.stateUntil = now + wlifeRand(4.5, 10.2)
-				M.WlifePlayClip(w, w.spec.perchClip, wlifeRand(0.88, 1.10), 0.18)
-			else
-				M.WlifeStartHoverGuard(w, now)
-			end
+			M.WlifeStartHoverGuard(w, now)
 			return true
 		end
 
 		local blocked = false
-		if w.state == "approach_perch" and t >= 0.82 then
-			local mdx, mdy = targetPos.x - w.pos.x, targetPos.y - w.pos.y
-			local mdl = math.sqrt(mdx * mdx + mdy * mdy)
-			if mdl > 1e-4 then w.dir = { x = mdx / mdl, y = mdy / mdl, z = 0 } end
-			w.pos = targetPos
-			pcall(function()
-				w.ent:SetWorldPos(w.pos)
-				if w.ent.SetDirectionVector ~= nil then w.ent:SetDirectionVector(w.dir) end
-			end)
-		elseif M.BflySafeStepMove ~= nil then
+		if M.BflySafeStepMove ~= nil then
 			blocked = M.BflySafeStepMove(w, targetPos)
 		else
 			local mdx, mdy = targetPos.x - w.pos.x, targetPos.y - w.pos.y
