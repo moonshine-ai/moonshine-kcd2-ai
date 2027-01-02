@@ -496,7 +496,7 @@ std::string emit_giver_dialogue(const std::string& modid,
         s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
              xml_escape(v_turnin) + "')==1 AND gvar('" + v_ydir + "')!=1 AND GetActorMoney()[0] &gt;= 120 AND " +
              not_talking + "\" EndType=\"Decision\" Name=\"turnin_topup\">\r\n";
-        s += t(7) + "<UiPrompt StringName=\"" + key("turnin_topup") + "\" Text=\"" + xml_escape(t_topup) + "\" />\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("ui_turnin_topup") + "\" Text=\"Give her all 120 groschen (make up the rest yourself)\" />\r\n";
         s += t(7) + "<Elements>\r\n";
         s += line(8, "HENRY", "turnin_topup", t_topup);
         s += line(8, role, "turnin_topup_reply", t_topup_reply);
@@ -508,7 +508,7 @@ std::string emit_giver_dialogue(const std::string& modid,
         s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
              xml_escape(v_turnin) + "')==1 AND gvar('" + v_ydir + "')==1 AND GetActorMoney()[0] &gt;= 90 AND " +
              not_talking + "\" EndType=\"Decision\" Name=\"turnin_topup_yara\">\r\n";
-        s += t(7) + "<UiPrompt StringName=\"" + key("turnin_topup") + "\" Text=\"" + xml_escape(t_topup) + "\" />\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("ui_turnin_topup") + "\" Text=\"Give her all 120 groschen (make up the rest yourself)\" />\r\n";
         s += t(7) + "<Elements>\r\n";
         s += line(8, "HENRY", "turnin_topup", t_topup);
         s += line(8, role, "turnin_topup_yara_reply", t_topup_yara_reply);
@@ -521,7 +521,7 @@ std::string emit_giver_dialogue(const std::string& modid,
              xml_escape(v_turnin) + "')==1 AND " +
              not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin_lie\" ExitScript=\"Moonshine.CharityTurnIn('" +
              quest.id + "', 'lie', false)\">\r\n";
-        s += t(7) + "<UiPrompt StringName=\"" + key("turnin_lie") + "\" Text=\"" + xml_escape(t_lie) + "\" />\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("ui_turnin_lie") + "\" Text=\"The purse was empty. (Lie)\" />\r\n";
         s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
         s += t(7) + "<Elements>\r\n";
         s += line(8, "HENRY", "turnin_lie", t_lie);
@@ -1586,6 +1586,8 @@ std::vector<std::pair<std::string, std::string>> giver_localization(const std::s
             !quest.giver_turnin_topup_yara_reply.empty()
                 ? quest.giver_turnin_topup_yara_reply
                 : "Ninety groschen, and thirty from Yara makes all hundred and twenty! Bless your kind heart, lad.");
+        add("ui_turnin_topup", "Give her all 120 groschen (make up the rest yourself)");
+        add("ui_turnin_lie", "The purse was empty. (Lie)");
         add("turnin_lie",
             !quest.giver_turnin_lie.empty()
                 ? quest.giver_turnin_lie

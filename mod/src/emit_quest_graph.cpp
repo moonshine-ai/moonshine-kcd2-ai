@@ -2382,7 +2382,7 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
         }
         s += t(4) + "</State>\r\n";
         s += t(4) + "<Timer Name=\"yaraDiceDelay\">\r\n";
-        s += t(5) + "<Constant Name=\"Duration\" Value=\"1s\" />\r\n";
+        s += t(5) + "<Constant Name=\"Duration\" Value=\"1.5s\" />\r\n";
         s += t(5) + "<Constant Name=\"TimeType\" Value=\"RealTime\" />\r\n";
         for (int bi = 0; bi < 11; ++bi) {
             s += t(5) + "<Edge From=\"yaraTalk.start_dice_" + std::to_string(bi) + "\" To=\"SetRunning\" />\r\n";

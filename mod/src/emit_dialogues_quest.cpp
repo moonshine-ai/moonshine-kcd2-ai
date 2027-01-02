@@ -3239,7 +3239,7 @@ std::string emit_yara_dialogue(const std::string& modid, const Quest& raw) {
     s += t(5) + "<Sequences>\r\n";
     // First visit (before mentioning Constance): outrage -> menu (intimidate / Constance / leave)
     s += t(6) + "<Sequence EntryCondition=\"Port('active') AND gvar('" + v_direct + "')!=1 AND " + not_talking +
-         "\" EndType=\"Decision\" Name=\"open\" ExitScript=\"Moonshine.QuestStage('" + quest.id + "', 'yara open')\">\r\n";
+         "\" EndType=\"Decision\" Name=\"open\" ExitScript=\"Moonshine.QuestStage('" + quest.id + "', 'yara open'); Moonshine.CharityUpdateYaraTable('" + quest.id + "')\">\r\n";
     s += prompt(7, "open", y_open);
     s += t(7) + "<Elements>\r\n";
     s += line(8, "HENRY", "open", y_open);
