@@ -924,6 +924,8 @@ void read_helper(sqlite3* db, std::vector<Quest>& quests, const std::set<std::st
             if (q.yara_guid.empty()) {
                 throw std::runtime_error("quest " + q.id + " yara_soul " + q.yara_soul + " has no soul_id");
             }
+            // Dicer-debt quests have their own holder menu (no generic dispute broker line).
+            q.dispute = false;
         }
         // The disputation (debate_*): all of it or none, on a holder who can be talked round.
         if (q.debate_any()) {
@@ -1168,6 +1170,11 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "turnin_topup") return &q.giver_turnin_topup;
         if (field == "turnin_topup_reply") return &q.giver_turnin_topup_reply;
         if (field == "turnin_topup_yara_reply") return &q.giver_turnin_topup_yara_reply;
+        if (field == "spread_ask") return &q.giver_spread_ask;
+        if (field == "spread_yes") return &q.giver_spread_yes;
+        if (field == "spread_yes_reply") return &q.giver_spread_yes_reply;
+        if (field == "spread_no") return &q.giver_spread_no;
+        if (field == "spread_no_reply") return &q.giver_spread_no_reply;
         if (field == "log_vincent_debt") return &q.log_vincent_debt;
         if (field == "log_yara_won") return &q.log_yara_won;
         if (field == "log_yara_lost") return &q.log_yara_lost;

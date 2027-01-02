@@ -1446,7 +1446,7 @@ case("QuestHolderGave: pay moves groschen to the holder", function(E, M, check)
 end)
 
 case("QuestHolderGave: brokered is brokered if the giver apologised, lied if he refused", function(E, M, check)
-    local id, q = byName(M, "Charity Begins at Home")
+    local id, q = byName(M, "A Gentleman's Word")
     check(q.dispute, "a dispute")
     E.soul(q.target)
     M.QuestCommand(id, "accept")
@@ -9752,6 +9752,7 @@ case("Charity Begins at Home: burnt Mass roll, Vincent 30g, Yara gold-badge dice
     local qid = "0ef0965edb4e"
     local q = M.quests[qid]
     check(q ~= nil and q.yara == "kkut_additive_man_62", "0ef0965edb4e has Dicer Yara wired")
+    check(M.questsBySoul["kkut_additive_man_62"] ~= nil, "Dicer Yara is indexed in questsBySoul so GrantHolder grants his role")
     local me = M.Player()
     local money = ItemUtils.itemIDs.money
     -- Ensure at least 100 groschen (1000 tenths) and track relative delta
@@ -9797,9 +9798,11 @@ case("Charity Begins at Home: burnt Mass roll, Vincent 30g, Yara gold-badge dice
     check(me.inventory:GetCountOfClass(money) == m0 + 800, "winning dice pays 75 groschen (+5 + 75 = +80)")
     check(E.gvar(q.yaraWonVar) == 1, "winning dice sets yaraWonVar global")
 
-    -- 6. Secretly topping up with Yara's 30 direct takes 90 groschen (+80 - 90 = -10, plus quest reward) and completes quest
-    M.CharityTurnIn(qid, "topup_yara")
+    -- 6. Secretly topping up with Yara's 30 direct takes 90 groschen (+80 - 90 = -10), gives Nicopolis brass cross, records spreadWord, and completes quest
+    M.CharityTurnIn(qid, "topup_yara", true)
     check(me.inventory:GetCountOfClass(money) == m0 - 100 + (q.reward or 0) * 10, "topup_yara hands Constance 90 groschen (plus Yara's 30 = 120)")
+    check(me.inventory:GetCountOfClass("7a4f2c91-6e1b-5d48-9a3c-4f82e1c70b59") == 1, "Constance rewards Henry with her husband's Nicopolis brass cross")
+    check(M.state.quests[qid].spreadWord == true, "spreadWord choice is recorded")
     check(M.state.quests[qid].done == true, "CharityTurnIn marks quest done")
 end)
 

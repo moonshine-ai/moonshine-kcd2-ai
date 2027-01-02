@@ -900,7 +900,9 @@ function M.AutopilotSetMapOpen(on)
 		M.apMapUi.prevCheckpoint = nil
 		M.apMapUi.cursorOnMap = true
 		M.apMapUi.fadeAnchored = false
+		M.apMapUi.lastFastTravelAt = nil
 		local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+		M.apMapUi.openPlayerPos = (me ~= nil and me.GetWorldPos ~= nil) and apVec(me:GetWorldPos()) or nil
 		M.apMapUi.blockReason = M.AutopilotStartBlockReason(me)
 		local targetAlpha = (M.apMapUi.blockReason ~= nil) and 40 or 100
 		M.apMapUi.openedCount = (M.apMapUi.openedCount or 0) + 1
@@ -1036,12 +1038,21 @@ function M.AutopilotOnMapClosed(why)
 	M.AutopilotSetMapOpen(false)
 	if M.apMapUi.pendingTarget == nil then return end
 	local target = M.apMapUi.pendingTarget
+	local openPos = M.apMapUi.openPlayerPos
 	M.apMapUi.pendingTarget = nil
 	M.apMapUi.launchGen = (M.apMapUi.launchGen or 0) + 1
 	local gen = M.apMapUi.launchGen
 	local function launch()
 		if gen ~= M.apMapUi.launchGen then return end
 		if not M.AutopilotIsEnabled() or M.apMapUi.open then return end
+		-- Guard against Fast Travel: if the player's world position jumped > 20 m since the
+		-- map was opened, Fast Travel occurred and we must NOT start a phantom walk.
+		local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+		local curPos = (me ~= nil and me.GetWorldPos ~= nil) and apVec(me:GetWorldPos()) or nil
+		if openPos ~= nil and curPos ~= nil and apDist2d(openPos, curPos) > 20.0 then
+			apLog(string.format("BRIDGE autopilot map_launch aborted_fast_travel moved=%.1fm", apDist2d(openPos, curPos)))
+			return
+		end
 		local ok, why = M.AutopilotGo(target)
 		apLog("BRIDGE autopilot map_launch target=" .. tostring(target.label)
 			.. " ok=" .. tostring(ok) .. " why=" .. tostring(why))
@@ -1149,11 +1160,17 @@ function M.AutopilotOnMapEvent(event, args, instance)
 			local ftRaw = (args.Text ~= nil) and args.Text or ((args[1] ~= nil) and args[1] or ((args.Id ~= nil) and args.Id or args[0]))
 			local ftTxt = M.AutopilotFormatMapLabel(ftRaw)
 			if ftTxt ~= "" then M.apMapUi.hoveredFastTravel = ftTxt end
+			M.apMapUi.lastFastTravelAt = apNow()
 			M.AutopilotRenderHud()
 		elseif ev == "OnUnhighlightFastTravelPoint" then
 			M.apMapUi.hoveredFastTravel = nil
+			M.apMapUi.lastFastTravelAt = apNow()
 			M.AutopilotRenderHud()
 		end
+	elseif ev == "OnFastTravel" or ev == "StartFastTravel" or ev == "OnFastTravelStarted" or ev == "OnShowFastTravelDialog" then
+		M.apMapUi.pendingTarget = nil
+		M.apMapUi.lastFastTravelAt = apNow()
+		M.AutopilotClearMapMarker()
 	elseif ev == "OnPlayAudio" and type(args) == "table" then
 		local trigRaw = (args.TriggerName ~= nil) and args.TriggerName or ((args[0] ~= nil) and args[0] or args[1])
 		local trig = tostring(trigRaw or "")

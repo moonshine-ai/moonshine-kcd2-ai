@@ -48,7 +48,7 @@ const CustomItem kCustomItems[] = {
     // own, with a shipped model and icon.
     {"4bd373af-31e7-5def-a343-04017ace78b4", "moonshine_purse", "Purse",
      "A drawstring purse of worn leather, with coin in it. Whose it is depends on who is asked.",
-     "manmade/common_furniture/sacks/sack_wearable.cgf", "ztratyANalezy_purse", "0.3", "20"},
+     "manmade/common_furniture/sacks/sack_wearable.cgf", "valuables_bag", "0.3", "20"},
     {"f1c7428b-7de4-5067-8d07-e42320397005", "moonshine_copper_groschen", "Copper groschen",
      "Four groschen struck in copper and washed with silver, from no mint the king knows of.",
      "manmade/common_furniture/sacks/sack_items/sack_items.cgf", "taborCertovka_exoticItem_romanCoins", "0.1", "1"},
@@ -74,6 +74,11 @@ const CustomItem kCustomItems[] = {
     {kCharityDiceLeftClass, "moonshine_dice_left_tok", "Dice token",
      "Internal quest token.",
      "manmade/common_tools/keys_lockpicks/key_a", "rutina_rustyAxe", "0", "0"},
+    {kNicopolisCrossClass, "moonshine_nicopolis_cross", "Dented brass cross",
+     "A plain brass cross on a worn leather cord, dented deep across the centre where a Turkish arrow "
+     "struck it at Nicopolis and turned aside from Constance's late husband's heart. No bishop blessed "
+     "it and no pedlar would pay more than five groschen for it, yet she kept it all these years.",
+     "manmade/common_furniture/sacks/sack_items/sack_items.cgf", "azZaHrob_smallBrassCross", "0.1", "50"},
     {kQaParcelClass, "moonshine_qa_parcel", "Wrapped parcel",
      "A tied bundle someone asked Henry to deliver as a small favour.",
      "manmade/common_furniture/sacks/sack_items/sack_items.cgf", "foodInSack", "0.5", "0"},
@@ -207,7 +212,8 @@ std::vector<const CustomItem*> custom_items_used(const std::vector<Quest>& quest
                  (std::string(kCharityParchmentClass) == item.guid ||
                   std::string(kCharityDiceWonClass) == item.guid ||
                   std::string(kCharityDiceLostClass) == item.guid ||
-                  std::string(kCharityDiceLeftClass) == item.guid))) {
+                  std::string(kCharityDiceLeftClass) == item.guid ||
+                  std::string(kNicopolisCrossClass) == item.guid))) {
                 out.push_back(&item);
                 break;
             }

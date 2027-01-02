@@ -415,71 +415,112 @@ std::string emit_giver_dialogue(const std::string& modid,
         const std::string t_lie_reply = !quest.giver_turnin_lie_reply.empty()
                                             ? quest.giver_turnin_lie_reply
                                             : std::string("Empty? All my years of scrubbing, gone to the dice... God forgive him, for I never will.");
+        const std::string t_spread_ask = !quest.giver_spread_ask.empty()
+                                             ? quest.giver_spread_ask
+                                             : std::string("Take this little brass cross, lad. My Tomash wore it at Nicopolis when a Turkish arrow struck him square in the chest and turned aside. It's worth barely five groschen, not a relic, just all I have left to thank you with. Tell me one thing though: are you going to let the parish know what Father Vincent did with their Mass silver?");
+        const std::string t_spread_yes = !quest.giver_spread_yes.empty()
+                                             ? quest.giver_spread_yes
+                                             : std::string("Aye. Folks ought to know what kind of priest is taking their coin for the dead.");
+        const std::string t_spread_yes_reply = !quest.giver_spread_yes_reply.empty()
+                                                   ? quest.giver_spread_yes_reply
+                                                   : std::string("Good. Let him face the widows himself, for once. God keep you, lad.");
+        const std::string t_spread_no = !quest.giver_spread_no.empty()
+                                            ? quest.giver_spread_no
+                                            : std::string("No. I gave him my word I'd hold my tongue once he paid up. Better let it lie.");
+        const std::string t_spread_no_reply = !quest.giver_spread_no_reply.empty()
+                                                  ? quest.giver_spread_no_reply
+                                                  : std::string("A man who keeps his word, even to a scoundrel. May that little cross watch over you, lad.");
+        auto emit_spread_dec = [&](const std::string& dec_name, const std::string& mode) {
+            std::string d;
+            d += t(7) + "<Decision Name=\"" + dec_name + "\" Priority=\"General\">\r\n";
+            d += t(8) + "<Sequences>\r\n";
+            d += t(9) + "<Sequence EndType=\"EndDialogue\" Name=\"" + dec_name + "_yes\" ExitScript=\"Moonshine.CharityTurnIn('" +
+                 quest.id + "', '" + mode + "', true)\">\r\n";
+            d += t(10) + "<UiPrompt StringName=\"" + key("spread_yes") + "\" Text=\"" + xml_escape(t_spread_yes) + "\" />\r\n";
+            d += t(10) + "<Triggers>\r\n" + t(11) + "<Port Name=\"complete\" />\r\n" + t(10) + "</Triggers>\r\n";
+            d += t(10) + "<Elements>\r\n";
+            d += line(11, "HENRY", "spread_yes", t_spread_yes);
+            d += line(11, role, "spread_yes_reply", t_spread_yes_reply);
+            d += t(10) + "</Elements>\r\n";
+            d += t(9) + "</Sequence>\r\n";
+            d += t(9) + "<Sequence EndType=\"EndDialogue\" Name=\"" + dec_name + "_no\" ExitScript=\"Moonshine.CharityTurnIn('" +
+                 quest.id + "', '" + mode + "', false)\">\r\n";
+            d += t(10) + "<UiPrompt StringName=\"" + key("spread_no") + "\" Text=\"" + xml_escape(t_spread_no) + "\" />\r\n";
+            d += t(10) + "<Triggers>\r\n" + t(11) + "<Port Name=\"complete\" />\r\n" + t(10) + "</Triggers>\r\n";
+            d += t(10) + "<Elements>\r\n";
+            d += line(11, "HENRY", "spread_no", t_spread_no);
+            d += line(11, role, "spread_no_reply", t_spread_no_reply);
+            d += t(10) + "</Elements>\r\n";
+            d += t(9) + "</Sequence>\r\n";
+            d += t(8) + "</Sequences>\r\n";
+            d += t(7) + "</Decision>\r\n";
+            return d;
+        };
         // 1a. Recovered 30 groschen (no Yara direct)
         s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
              xml_escape(v_turnin) + "')==1 AND gvar('" + v_ydir + "')!=1 AND gvar('" + v_ywon + "')!=1 AND " +
-             not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin\" ExitScript=\"Moonshine.CharityTurnIn('" +
-             quest.id + "', 'partial')\">\r\n";
+             not_talking + "\" EndType=\"Decision\" Name=\"turnin\">\r\n";
         s += t(7) + "<UiPrompt StringName=\"" + key("turnin") + "\" Text=\"" + xml_escape(turnin_prompt) + "\" />\r\n";
-        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
         s += t(7) + "<Elements>\r\n";
         s += line(8, "HENRY", "turnin", turnin_prompt);
         s += line(8, role, "thanks", thanks);
+        s += line(8, role, "spread_ask", t_spread_ask);
         s += t(7) + "</Elements>\r\n";
+        s += emit_spread_dec("spread_partial_dec", "partial");
         s += t(6) + "</Sequence>\r\n";
         // 1b. Recovered 30 groschen + Yara promised 30 direct (did not win dice)
         s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
              xml_escape(v_turnin) + "')==1 AND gvar('" + v_ydir + "')==1 AND gvar('" + v_ywon + "')!=1 AND " +
-             not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin_partial_yara\" ExitScript=\"Moonshine.CharityTurnIn('" +
-             quest.id + "', 'partial_yara')\">\r\n";
+             not_talking + "\" EndType=\"Decision\" Name=\"turnin_partial_yara\">\r\n";
         s += t(7) + "<UiPrompt StringName=\"" + key("turnin_partial_yara") + "\" Text=\"" + xml_escape(t_partial_yara) + "\" />\r\n";
-        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
         s += t(7) + "<Elements>\r\n";
         s += line(8, "HENRY", "turnin_partial_yara", t_partial_yara);
         s += line(8, role, "turnin_partial_yara_reply", t_partial_yara_reply);
+        s += line(8, role, "spread_ask", t_spread_ask);
         s += t(7) + "</Elements>\r\n";
+        s += emit_spread_dec("spread_py_dec", "partial_yara");
         s += t(6) + "</Sequence>\r\n";
         // 1c. Recovered 80 groschen (Vincent 30 + won Yara 50) + Yara direct 30
         s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
              xml_escape(v_turnin) + "')==1 AND gvar('" + v_ywon + "')==1 AND " +
-             not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin_won\" ExitScript=\"Moonshine.CharityTurnIn('" +
-             quest.id + "', 'won')\">\r\n";
+             not_talking + "\" EndType=\"Decision\" Name=\"turnin_won\">\r\n";
         s += t(7) + "<UiPrompt StringName=\"" + key("turnin_won") + "\" Text=\"" + xml_escape(t_won) + "\" />\r\n";
-        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
         s += t(7) + "<Elements>\r\n";
         s += line(8, "HENRY", "turnin_won", t_won);
         s += line(8, role, "turnin_won_reply", t_won_reply);
+        s += line(8, role, "spread_ask", t_spread_ask);
         s += t(7) + "</Elements>\r\n";
+        s += emit_spread_dec("spread_won_dec", "won");
         s += t(6) + "</Sequence>\r\n";
         // 2a. Secretly top up to full 120 groschen (no Yara direct -> Henry hands 120)
         s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
              xml_escape(v_turnin) + "')==1 AND gvar('" + v_ydir + "')!=1 AND GetActorMoney()[0] &gt;= 120 AND " +
-             not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin_topup\" ExitScript=\"Moonshine.CharityTurnIn('" +
-             quest.id + "', 'topup')\">\r\n";
+             not_talking + "\" EndType=\"Decision\" Name=\"turnin_topup\">\r\n";
         s += t(7) + "<UiPrompt StringName=\"" + key("turnin_topup") + "\" Text=\"" + xml_escape(t_topup) + "\" />\r\n";
-        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
         s += t(7) + "<Elements>\r\n";
         s += line(8, "HENRY", "turnin_topup", t_topup);
         s += line(8, role, "turnin_topup_reply", t_topup_reply);
+        s += line(8, role, "spread_ask", t_spread_ask);
         s += t(7) + "</Elements>\r\n";
+        s += emit_spread_dec("spread_topup_dec", "topup");
         s += t(6) + "</Sequence>\r\n";
         // 2b. Secretly top up to full 120 groschen (with Yara direct 30 -> Henry hands 90)
         s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
              xml_escape(v_turnin) + "')==1 AND gvar('" + v_ydir + "')==1 AND GetActorMoney()[0] &gt;= 90 AND " +
-             not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin_topup_yara\" ExitScript=\"Moonshine.CharityTurnIn('" +
-             quest.id + "', 'topup_yara')\">\r\n";
+             not_talking + "\" EndType=\"Decision\" Name=\"turnin_topup_yara\">\r\n";
         s += t(7) + "<UiPrompt StringName=\"" + key("turnin_topup") + "\" Text=\"" + xml_escape(t_topup) + "\" />\r\n";
-        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
         s += t(7) + "<Elements>\r\n";
         s += line(8, "HENRY", "turnin_topup", t_topup);
         s += line(8, role, "turnin_topup_yara_reply", t_topup_yara_reply);
+        s += line(8, role, "spread_ask", t_spread_ask);
         s += t(7) + "</Elements>\r\n";
+        s += emit_spread_dec("spread_topupy_dec", "topup_yara");
         s += t(6) + "</Sequence>\r\n";
         // 3. Lie and keep all recovered coin
         s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
              xml_escape(v_turnin) + "')==1 AND " +
              not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin_lie\" ExitScript=\"Moonshine.CharityTurnIn('" +
-             quest.id + "', 'lie')\">\r\n";
+             quest.id + "', 'lie', false)\">\r\n";
         s += t(7) + "<UiPrompt StringName=\"" + key("turnin_lie") + "\" Text=\"" + xml_escape(t_lie) + "\" />\r\n";
         s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
         s += t(7) + "<Elements>\r\n";
@@ -1553,6 +1594,26 @@ std::vector<std::pair<std::string, std::string>> giver_localization(const std::s
             !quest.giver_turnin_lie_reply.empty()
                 ? quest.giver_turnin_lie_reply
                 : "Empty? All my years of scrubbing, gone to the dice... God forgive him, for I never will.");
+        add("spread_ask",
+            !quest.giver_spread_ask.empty()
+                ? quest.giver_spread_ask
+                : "Take this little brass cross, lad. My Tomash wore it at Nicopolis when a Turkish arrow struck him square in the chest and turned aside. It's worth barely five groschen, not a relic, just all I have left to thank you with. Tell me one thing though: are you going to let the parish know what Father Vincent did with their Mass silver?");
+        add("spread_yes",
+            !quest.giver_spread_yes.empty()
+                ? quest.giver_spread_yes
+                : "Aye. Folks ought to know what kind of priest is taking their coin for the dead.");
+        add("spread_yes_reply",
+            !quest.giver_spread_yes_reply.empty()
+                ? quest.giver_spread_yes_reply
+                : "Good. Let him face the widows himself, for once. God keep you, lad.");
+        add("spread_no",
+            !quest.giver_spread_no.empty()
+                ? quest.giver_spread_no
+                : "No. I gave him my word I'd hold my tongue once he paid up. Better let it lie.");
+        add("spread_no_reply",
+            !quest.giver_spread_no_reply.empty()
+                ? quest.giver_spread_no_reply
+                : "A man who keeps his word, even to a scoundrel. May that little cross watch over you, lad.");
     }
     const bool has_opinion = !quest.giver_opinion_ask.empty() && !quest.giver_opinion_rows[0].empty();
     if (next_quest != nullptr && auto_next_offer.empty() && !has_opinion && !quest.giver_thanks_onward.empty()) {

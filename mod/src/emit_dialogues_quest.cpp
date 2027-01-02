@@ -1646,9 +1646,9 @@ std::string emit_holder_dialogue(const std::string& modid,
         s += t(13) + "</Elements>\r\n";
         s += t(12) + "</Sequence>\r\n";
         s += t(12) + "<Sequence EndType=\"EndDialogue\" Name=\"leave_after_30\">\r\n";
-        s += prompt(13, "leave", p_done);
+        s += prompt(13, "leave_30", p_done);
         s += t(13) + "<Elements>\r\n";
-        s += line(14, "HENRY", "leave", p_done);
+        s += line(14, "HENRY", "leave_30", p_done);
         s += line(14, role, "leave_reply", quest.holder_leave_reply);
         s += t(13) + "</Elements>\r\n";
         s += t(12) + "</Sequence>\r\n";
@@ -2524,6 +2524,7 @@ std::vector<std::pair<std::string, std::string>> holder_localization(const std::
     if (quest.has_dice_debtor()) {
         if (!quest.holder_push_debt.empty()) rows.emplace_back(key("push_debt"), quest.holder_push_debt);
         if (!quest.holder_push_debt_reply.empty()) rows.emplace_back(key("push_debt_reply"), quest.holder_push_debt_reply);
+        rows.emplace_back(key("leave_30"), "I'll take the thirty groschen back to " + quest.giver_name + ".");
     }
     if (quest.dispute) {
         rows.emplace_back(key("broker"), quest.holder_broker);

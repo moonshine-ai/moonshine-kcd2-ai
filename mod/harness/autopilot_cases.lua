@@ -928,4 +928,34 @@ case("autopilot_map_no_reentrant_inst0", function(E, M, check)
 	check(teardownGetArrays == 0, "must not call UIAction.GetArray during OnInit/OnUpdateTooltip/teardown, got " .. tostring(teardownGetArrays))
 end)
 
+case("autopilot_fast_travel_never_launches_phantom_walk", function(E, M, check)
+	setupWorld(E, M)
+	E.hud.callResults = {
+		["ApseMap:GetCurrentCursorPosX"] = 220,
+		["ApseMap:GetCurrentCursorPosY"] = 260,
+	}
+
+	-- 1. Hovering Fast Travel point must not arm walk, and OnFastTravel clears any armed target
+	M.AutopilotOnMapEvent("OnShow", {}, 130725)
+	M.AutopilotOnMapEvent("OnHighlightFastTravelPoint", { [0] = "Kuttenberg West Gate" }, 130725)
+	check(M.AutopilotOnAction("map_ui_walk_kb", "press") == false,
+		"pressing confirm while hovering Fast Travel point must not arm map walk")
+	M.AutopilotOnMapEvent("OnFastTravel", {}, 130725)
+	M.AutopilotOnMapEvent("OnHide", {}, 130725)
+	E.advance(700)
+	check(M.AutopilotState().active == false, "no phantom walk after fast travel event")
+
+	-- 2. Even if a target was somehow armed, a >20m teleport (Fast Travel) aborts launch on close
+	M.AutopilotOnMapEvent("OnShow", {}, 130725)
+	E.advance(2000)
+	M.AutopilotOnMapEvent("OnShowTooltipPos", { [0] = "Hole in the Wall", [1] = 400, [2] = 300 }, 130725)
+	check(M.AutopilotOnAction("map_ui_walk_kb", "press") == true, "arming normal map point succeeds")
+	-- Simulate Fast Travel moving player 150m away before map closes / timer fires
+	M.Player():SetWorldPos({ x = 250, y = 250, z = 10 })
+	M.AutopilotOnMapEvent("OnHide", {}, 130725)
+	E.advance(700)
+	check(M.AutopilotState().active == false,
+		"teleporting >20m between map open and launch must abort phantom autopilot walk")
+end)
+
 return { cases = cases, order = order }

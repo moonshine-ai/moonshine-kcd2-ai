@@ -196,6 +196,11 @@ struct Quest {
     std::string giver_turnin_topup;
     std::string giver_turnin_topup_reply;
     std::string giver_turnin_topup_yara_reply;
+    std::string giver_spread_ask;
+    std::string giver_spread_yes;
+    std::string giver_spread_yes_reply;
+    std::string giver_spread_no;
+    std::string giver_spread_no_reply;
     std::string log_vincent_debt;
     std::string log_yara_won;
     std::string log_yara_lost;

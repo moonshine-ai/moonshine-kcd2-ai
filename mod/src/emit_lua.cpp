@@ -1165,7 +1165,7 @@ std::string emit_conversation_lua(const std::string& modid,
             s += "table.insert(" + g + ".questsBySoul[\"" + lua_escape(soul) + "\"], \"" +
                  lua_escape(q.id) + "\")\n";
         };
-        for (const std::string* soul : {&q.giver_soul, &q.target_soul, &q.onward_soul, &q.helper_soul, &q.counsel_soul, &q.alt_soul}) {
+        for (const std::string* soul : {&q.giver_soul, &q.target_soul, &q.onward_soul, &q.helper_soul, &q.counsel_soul, &q.alt_soul, &q.yara_soul}) {
             add_party(*soul);
         }
         for (const Quest::Clue& c : q.clues) {

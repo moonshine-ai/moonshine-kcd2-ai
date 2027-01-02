@@ -293,6 +293,7 @@ constexpr const char* kCharityParchmentClass = "7a4f2c91-6e1b-5d48-9a3c-4f82e1c7
 constexpr const char* kCharityDiceWonClass = "7a4f2c91-6e1b-5d48-9a3c-4f82e1c70b56";
 constexpr const char* kCharityDiceLostClass = "7a4f2c91-6e1b-5d48-9a3c-4f82e1c70b57";
 constexpr const char* kCharityDiceLeftClass = "7a4f2c91-6e1b-5d48-9a3c-4f82e1c70b58";
+constexpr const char* kNicopolisCrossClass = "7a4f2c91-6e1b-5d48-9a3c-4f82e1c70b59";
 // The warning promised (npcdb.hpp warn_soul; bugs.txt 23 Nov 2026): "Find <name> and warn
 // him off", marker on him from the promise until he has had it or the errand is over.
 constexpr const char* kWarnObjective = "warn_off";
