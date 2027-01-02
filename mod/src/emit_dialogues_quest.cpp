@@ -3141,7 +3141,8 @@ std::string emit_yara_dialogue(const std::string& modid, const Quest& raw) {
                                           : std::string("Old Constance? God's wounds, I didn't know he'd been staking her savings. I'll put thirty groschen in her hand myself. For the other fifty, put up twenty-five and play me for it, and I'll lend you any golden badge you like for the game.");
     const std::string y_play_offer = !quest.yara_play_offer.empty()
                                          ? quest.yara_play_offer
-                                         : std::string("Deal. Let me pick a golden badge and roll. (25 groschen)");
+                                         : std::string("It's a deal. Lend me a golden badge and let's roll for the fifty groschen.");
+    const std::string y_ui_play_offer = "Play Yara for 50 groschen (25 groschen)";
     const std::string y_no_coin = !quest.yara_play_not_enough.empty()
                                       ? quest.yara_play_not_enough
                                       : std::string("Come back when you've got twenty-five groschen to put on the board.");
@@ -3168,7 +3169,7 @@ std::string emit_yara_dialogue(const std::string& modid, const Quest& raw) {
         // Option 1: Henry has >= 25 groschen and Yara is at the dice table -> choose any golden badge
         p += t(depth + 2) + "<Sequence EntryCondition=\"GetActorMoney()[0] &gt;= 25 AND gvar('" + v_table +
              "')==1\" EndType=\"Decision\" Name=\"" + dec_name + "_pick\">\r\n";
-        p += prompt(depth + 3, "play_offer", y_play_offer);
+        p += prompt(depth + 3, "ui_play_offer", y_ui_play_offer);
         p += t(depth + 3) + "<Elements>\r\n";
         p += line(depth + 4, "HENRY", "play_offer", y_play_offer);
         p += t(depth + 3) + "</Elements>\r\n";
@@ -3199,7 +3200,7 @@ std::string emit_yara_dialogue(const std::string& modid, const Quest& raw) {
         // Option 2: Henry is short on coin
         p += t(depth + 2) + "<Sequence EntryCondition=\"GetActorMoney()[0] &lt; 25\" EndType=\"EndDialogue\" Name=\"" +
              dec_name + "_nocoin\">\r\n";
-        p += prompt(depth + 3, "play_offer", y_play_offer);
+        p += prompt(depth + 3, "ui_play_offer", y_ui_play_offer);
         p += t(depth + 3) + "<Elements>\r\n";
         p += line(depth + 4, role, "play_not_enough", y_no_coin);
         p += t(depth + 3) + "</Elements>\r\n";
@@ -3207,7 +3208,7 @@ std::string emit_yara_dialogue(const std::string& modid, const Quest& raw) {
         // Option 3: Yara isn't at his dice table right now
         p += t(depth + 2) + "<Sequence EntryCondition=\"GetActorMoney()[0] &gt;= 25 AND gvar('" + v_table +
              "')!=1\" EndType=\"EndDialogue\" Name=\"" + dec_name + "_notable\">\r\n";
-        p += prompt(depth + 3, "play_offer", y_play_offer);
+        p += prompt(depth + 3, "ui_play_offer", y_ui_play_offer);
         p += t(depth + 3) + "<Elements>\r\n";
         p += line(depth + 4, role, "play_not_at_table", y_no_table);
         p += t(depth + 3) + "</Elements>\r\n";
@@ -3308,7 +3309,8 @@ std::vector<std::pair<std::string, std::string>> yara_localization(const std::st
         {key("intimidate_reply"), !quest.yara_intimidate_reply.empty() ? quest.yara_intimidate_reply : "Ha! Touch a hair on my head and you won't leave this tavern alive, lad. I'm among friends here."},
         {key("constance"), !quest.yara_constance.empty() ? quest.yara_constance : "Forget the priest. That coin is old Constance's life savings, and he threw her out."},
         {key("constance_reply"), !quest.yara_constance_reply.empty() ? quest.yara_constance_reply : "Old Constance? God's wounds, I didn't know he'd been staking her savings. I'll put thirty groschen in her hand myself. For the other fifty, put up twenty-five and play me for it, and I'll lend you any golden badge you like for the game."},
-        {key("play_offer"), !quest.yara_play_offer.empty() ? quest.yara_play_offer : "Deal. Let me pick a golden badge and roll. (25 groschen)"},
+        {key("ui_play_offer"), "Play Yara for 50 groschen (25 groschen)"},
+        {key("play_offer"), !quest.yara_play_offer.empty() ? quest.yara_play_offer : "It's a deal. Lend me a golden badge and let's roll for the fifty groschen."},
         {key("play_not_enough"), !quest.yara_play_not_enough.empty() ? quest.yara_play_not_enough : "Come back when you've got twenty-five groschen to put on the board."},
         {key("play_not_at_table"), !quest.yara_play_not_at_table.empty() ? quest.yara_play_not_at_table : "Catch me when I'm sitting at the dice table and we'll roll for it."},
         {key("play_start"), !quest.yara_play_start.empty() ? quest.yara_play_start : "Good choice. Keep it clean, and give it back when we're done. Let's roll."},
