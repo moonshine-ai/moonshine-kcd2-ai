@@ -47,8 +47,13 @@ NON_TEXT_FIELD_PREFIXES = (
     "alt_soul", "reward_class", "brawl_with", "open_on", "cue_sound", "path",
     "gift_classes", "onward_soul", "loot_classes",
 )
+NON_TEXT_FIELD_SUFFIXES = (
+    "_soul", "_souls", "_wuid", "_guid", "_pos", "_class", "_classes",
+    "_sound", "_prefab", "_tag",
+)
 UUID_RE = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
 COORD_OR_NUM_RE = re.compile(r"^-?[0-9]+(\.[0-9]+)?(,-?[0-9]+(\.[0-9]+)?)*$")
+SNAKE_ID_RE = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)+$")
 
 LANG_DIRECTIVES: dict[str, str] = {
     "de": (
@@ -137,7 +142,9 @@ def is_translatable_quest_field(field: str, text: str) -> bool:
     fl = field.lower()
     if any(fl.startswith(p) for p in NON_TEXT_FIELD_PREFIXES):
         return False
-    if UUID_RE.match(t) or COORD_OR_NUM_RE.match(t):
+    if any(fl.endswith(s) for s in NON_TEXT_FIELD_SUFFIXES):
+        return False
+    if UUID_RE.match(t) or COORD_OR_NUM_RE.match(t) or SNAKE_ID_RE.match(t):
         return False
     if t.startswith("use@") or t.startswith("Idle/"):
         return False
