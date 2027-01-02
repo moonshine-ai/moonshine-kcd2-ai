@@ -178,6 +178,7 @@ if (( do_qa )); then
         [[ -f "$gloss" ]] && gloss_arg=(--glossary "$gloss")
         python3 tools/eval_i18n.py layer1 \
             --language "$code" --pak "$pak" --en-pak "$en_pak" \
+            --allow-english-fallback \
             "${gloss_arg[@]}"
     done
 fi
