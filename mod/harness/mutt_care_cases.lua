@@ -158,4 +158,31 @@ case("mutt_feed_positions_food_and_prevents_slope_rolling", function(E, M, check
 	check(#M.muttPinnedFoods == 0, "pinned food record must be cleaned up once Mutt eats the food")
 end)
 
+case("mutt_feed_ignores_farkle_dice_badges_and_sitting_player", function(E, M, check)
+	E.arrive()
+	local me = M.Player()
+	me.pos = { x = 0, y = 0, z = 10 }
+	M.MuttCareInstall()
+
+	local mutt = E.soul("mutt_dog")
+	mutt:SetWorldPos({ x = 2.0, y = 0.0, z = 10.0 })
+	mutt.class = "Dog"
+	mutt.dog = { CanBondNow = function() return true end, Bond = function() end }
+	M.FindMutt = function() return mutt end
+
+	-- 1. Dice and golden badges spawned during Farkle must NEVER be captured even while standing
+	local die = System.SpawnEntity({ class = "PickableItem", name = "die_basic008842", position = { x = 0.6, y = 0.2, z = 10.8 } })
+	local badge = System.SpawnEntity({ class = "PickableItem", name = "ExtraValuebadgeGold008849", position = { x = 0.5, y = 0.3, z = 10.8 } })
+	local tankard = System.SpawnEntity({ class = "PickableItem", name = "tankard_beer007838", position = { x = 0.7, y = 0.1, z = 10.8 } })
+	check(M.MuttFeedCapture(die) == false, "mutt_feed must never capture Farkle dice")
+	check(M.MuttFeedCapture(badge) == false, "mutt_feed must never capture Farkle golden badges")
+	check(M.MuttFeedCapture(tankard) == false, "mutt_feed must never capture tavern tankards")
+
+	-- 2. Opening ItemSelection while Henry is sitting (e.g. at a Farkle dice table) must not arm mutt_feed
+	me.human = { IsSitting = function() return 1 end }
+	M.muttFeedMenuOpen = false
+	M.muttFeedListener:OnMuttFeedUiEvent("ItemSelection", 1, "OnOpened", {})
+	check(M.muttFeedMenuOpen == false, "ItemSelection opened while sitting must not arm mutt_feed")
+end)
+
 return { order = order, cases = cases }

@@ -433,6 +433,21 @@ local function mcIsPickableFoodCandidate(e)
 	if nm ~= "" then
 		if M.stickEntities ~= nil and M.stickEntities[nm] then return false end
 		if string.find(nm, "moonshine_", 1, true) == 1 then return false end
+		local low = string.lower(nm)
+		-- Never capture Farkle dice, dice badges, tavern props, instruments, or weapons
+		if string.find(low, "^die") ~= nil
+			or string.find(low, "dice", 1, true) ~= nil
+			or string.find(low, "badge", 1, true) ~= nil
+			or string.find(low, "tankard", 1, true) ~= nil
+			or string.find(low, "flute", 1, true) ~= nil
+			or string.find(low, "lute", 1, true) ~= nil
+			or string.find(low, "mace", 1, true) ~= nil
+			or string.find(low, "sword", 1, true) ~= nil
+			or string.find(low, "dagger", 1, true) ~= nil
+			or string.find(low, "torch", 1, true) ~= nil
+			or string.find(low, "cup", 1, true) ~= nil then
+			return false
+		end
 	end
 	local hidden = false
 	if e.IsHidden ~= nil then
@@ -544,10 +559,18 @@ end
 
 function M.MuttFeedCapture(ent)
 	if not M.muttCareEnabled or not mcIsPickableFoodCandidate(ent) then return false end
-	local k = mcEntityKey(ent)
-	if k == nil or M.muttFeedSnapshot[k] or mcIsAlreadyPinned(k) then return false end
 	local me = M.Player()
 	if me == nil or me.GetWorldPos == nil then return false end
+	local busy = false
+	pcall(function()
+		if me.human ~= nil then
+			if me.human.IsSitting ~= nil and mcTruthy(me.human:IsSitting()) then busy = true end
+			if me.human.IsInDialog ~= nil and mcTruthy(me.human:IsInDialog()) then busy = true end
+		end
+	end)
+	if busy then return false end
+	local k = mcEntityKey(ent)
+	if k == nil or M.muttFeedSnapshot[k] or mcIsAlreadyPinned(k) then return false end
 	local pp = me:GetWorldPos()
 	local ep = ent.GetWorldPos ~= nil and ent:GetWorldPos() or nil
 	if pp == nil or ep == nil or mcDist2d(pp, ep) > 5.5 then return false end
@@ -671,6 +694,14 @@ function M.muttFeedListener:OnMuttFeedUiEvent(element, instance, event, args)
 	local ev = tostring(event or "")
 	if ev == "OnOpened" then
 		local me = M.Player()
+		local busy = false
+		pcall(function()
+			if me ~= nil and me.human ~= nil then
+				if me.human.IsSitting ~= nil and mcTruthy(me.human:IsSitting()) then busy = true end
+				if me.human.IsInDialog ~= nil and mcTruthy(me.human:IsInDialog()) then busy = true end
+			end
+		end)
+		if busy then return end
 		local mutt = (M.FindMutt ~= nil) and M.FindMutt(me, 20.0) or nil
 		if mutt ~= nil then
 			M.muttFeedMenuOpen = true
