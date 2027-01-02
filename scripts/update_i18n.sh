@@ -27,7 +27,8 @@ do_build=1
 do_qa=1
 do_voices=1
 model="${MOONSHINE_TRANSLATE_MODEL:-claude-sonnet-5-6}"
-translate_workers="${MOONSHINE_TRANSLATE_WORKERS:-4}"
+translate_workers="${MOONSHINE_TRANSLATE_WORKERS:-3}"
+lang_parallel="${MOONSHINE_LANG_PARALLEL:-5}"
 gemini_workers="${MOONSHINE_GEMINI_WORKERS:-6}"
 gemini_rpm="${MOONSHINE_GEMINI_RPM:-35}"
 
@@ -89,12 +90,11 @@ VOICE_LANGS=(
 
 if (( do_translations )); then
     mkdir -p build/translations
-    echo "=== [i18n 1/3] Incremental translation update across ${#ALL_LANGS[@]} languages (db=$db) ==="
-    for entry in "${ALL_LANGS[@]}"; do
-        code="${entry%%:*}"
-        kcd_name="${entry##*:}"
-        gloss="build/glossaries/${code}.json"
-        gloss_arg=()
+    echo "=== [i18n 1/3] Incremental translation update across ${#ALL_LANGS[@]} languages (db=$db, parallel=$lang_parallel) ==="
+    update_one_lang() {
+        local code="$1" kcd_name="$2"
+        local gloss="build/glossaries/${code}.json"
+        local gloss_arg=()
         [[ -f "$gloss" ]] && gloss_arg=(--glossary "$gloss")
 
         echo "  -> $kcd_name ($code): quests + tier2"
@@ -144,7 +144,20 @@ with out_tsv.open("w", encoding="utf-8", newline="\n") as f:
         f.write(f"{esc(en)}\t{esc(tg)}\n")
 print(f"     exported {len(merged)} strings -> {out_tsv}")
 PY
+    }
+
+    pids=()
+    for entry in "${ALL_LANGS[@]}"; do
+        code="${entry%%:*}"
+        kcd_name="${entry##*:}"
+        update_one_lang "$code" "$kcd_name" &
+        pids+=("$!")
+        if (( ${#pids[@]} >= lang_parallel )); then
+            for pid in "${pids[@]}"; do wait "$pid"; done
+            pids=()
+        fi
     done
+    for pid in "${pids[@]}"; do wait "$pid"; done
 fi
 
 if (( do_build )); then

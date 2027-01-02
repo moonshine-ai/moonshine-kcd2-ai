@@ -566,18 +566,27 @@ def main(argv: list[str] | None = None) -> int:
         gdata = json.loads(args.glossary.read_text(encoding="utf-8"))
         glossary = gdata.get("canonical_terms", gdata)
 
-    # Load resumable checkpoint
+    # Load resumable checkpoint: skip any batch whose (batch_id, batch_sha) is already done
+    # OR whose English prose lines are already 100% present with non-empty translations.
     done_keys: set[tuple[str, str]] = set()
+    cached_en: set[str] = set()
     if args.out.is_file():
         for line in args.out.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             obj = json.loads(line)
             done_keys.add((obj.get("batch_id", ""), obj.get("batch_sha", "")))
+            for it in obj.get("items", []):
+                if it.get("en") and it.get("target"):
+                    cached_en.add(it["en"])
 
-    todo = [b for b in batches if (b["batch_id"], batch_sha(b)) not in done_keys]
+    todo = [
+        b for b in batches
+        if (b["batch_id"], batch_sha(b)) not in done_keys
+        and not all(it["en"] in cached_en for it in b["items"])
+    ]
     if not todo:
-        print(f"All {len(batches)} batches already present in {args.out}; nothing to do.")
+        print(f"All {len(batches)} batches already covered by {args.out}; nothing to do.")
         return 0
 
     api_key = resolve_api_key(args.provider)
