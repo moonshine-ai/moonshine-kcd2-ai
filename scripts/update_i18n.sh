@@ -157,7 +157,7 @@ PY
             pids=()
         fi
     done
-    for pid in "${pids[@]}"; do wait "$pid"; done
+    for pid in ${pids[@]+"${pids[@]}"}; do wait "$pid"; done
 fi
 
 if (( do_build )); then
