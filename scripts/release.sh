@@ -69,6 +69,7 @@ publish_only=0
 quick=0
 skip_tests=0
 skip_mod=0
+skip_i18n=0
 audio_dir="${MOONSHINE_AUDIO_DIR:-build/tier1_baked_audio}"
 dirty=0
 nosign=""
@@ -78,10 +79,11 @@ while (( $# )); do
         --version=*) version="${1#--version=}"; shift ;;
         --audio-dir) audio_dir="$2"; shift 2 ;;
         --audio-dir=*) audio_dir="${1#--audio-dir=}"; shift ;;
-        --skip-mod) skip_mod=1; shift ;;
+        --skip-mod) skip_mod=1; skip_i18n=1; shift ;;
+        --skip-i18n) skip_i18n=1; shift ;;
         --stage-only) stage_only=1; shift ;;
         --publish-only) publish_only=1; shift ;;
-        --quick) quick=1; stage_only=1; skip_mod=1; shift ;;
+        --quick) quick=1; stage_only=1; skip_mod=1; skip_i18n=1; shift ;;
         --skip-tests) skip_tests=1; shift ;;
         --dirty) dirty=1; shift ;;
         --no-sign) nosign="-NoSign"; shift ;;
@@ -188,11 +190,19 @@ restore() {
 }
 trap 'restore' ERR
 
-# --- mod + baked English.pak, over to the build machine ----------------------------------------
+# --- mod + incremental i18n + baked voice paks, over to the build machine ----------------------
 if (( ! skip_mod )); then
     [[ -d "$audio_dir" ]] || { echo "no baked voice audio directory at '$audio_dir' (set MOONSHINE_AUDIO_DIR or --audio-dir; pass --skip-mod if release/mod on $host is already baked)" >&2; exit 1; }
+    if (( ! skip_i18n )); then
+        step "incremental i18n translations (scripts/update_i18n.sh --translations-only)"
+        scripts/update_i18n.sh --translations-only
+    fi
     step "building mod + baking English.pak (scripts/build_mod.sh --audio-dir $audio_dir)"
     MOD_VERSION="$version" scripts/build_mod.sh release/mod/moonshine_names --audio-dir "$audio_dir"
+    if (( ! skip_i18n )); then
+        step "incremental i18n QA + non-English voice paks (scripts/update_i18n.sh --voices-only)"
+        scripts/update_i18n.sh --voices-only --mod-dir release/mod/moonshine_names
+    fi
     step "mod to $host:$checkout\\release\\mod"
     remote 'if exist release\mod\moonshine_names rmdir /s /q release\mod\moonshine_names'
     remote 'if not exist release\mod mkdir release\mod'
