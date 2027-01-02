@@ -284,6 +284,9 @@ std::string emit_holder_dialogue(const std::string& modid,
     if (quest.settles_on_truth()) {
         s += t(4) + "<Port Name=\"truth\" Direction=\"Out\" Type=\"trigger\" />\r\n";
     }
+    if (quest.has_dice_debtor()) {
+        s += t(4) + "<Port Name=\"debt_named\" Direction=\"Out\" Type=\"trigger\" />\r\n";
+    }
     // Henry turned from the asking to the man behind it (npcdb.hpp holder_turn): the
     // `threatened` ending; and the errand given up to the one asked's face.
     if (quest.has_turn()) {
@@ -1611,6 +1614,47 @@ std::string emit_holder_dialogue(const std::string& modid,
     // only way. No persuade, no threat and no coin beside it -- a man at prayer is not
     // talked, scared or bought out of his pride, and the three stages are the test.
     if (quest.has_debate() || quest.has_inspect()) {
+    } else if (quest.has_dice_debtor()) {
+        // Confronting Father Vincent with Constance's half-burnt Mass roll: he yields the
+        // 30 groschen left in the purse (church coin) in exchange for the burnt parchment,
+        // then Henry may push further to learn that Dicer Yara at the Hole in the Wall owes
+        // him 80 groschen, or simply take the 30 groschen back to Constance.
+        const std::string p_push = !quest.holder_push_debt.empty()
+                                       ? quest.holder_push_debt
+                                       : std::string("That's only thirty groschen. Where is the rest of her hundred and twenty?");
+        const std::string p_push_reply = !quest.holder_push_debt_reply.empty()
+                                             ? quest.holder_push_debt_reply
+                                             : std::string("Dicer Yara at the Hole in the Wall owes me eighty groschen from a win. Try getting it from him if you dare.");
+        const std::string p_done = "I'll take the thirty groschen back to " + quest.giver_name + ".";
+        s += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"Decision\" Name=\"persuade\" ExitScript=\"Moonshine.CharityVincentHandover('" +
+             quest.id + "', 'persuaded')\">\r\n";
+        s += prompt(10, "persuade", quest.holder_persuade);
+        s += t(10) + "<Triggers>\r\n" + t(11) + "<Port Name=\"handover\" />\r\n" + t(10) + "</Triggers>\r\n";
+        s += t(10) + "<Elements>\r\n";
+        s += line(11, "HENRY", "persuade", quest.holder_persuade);
+        s += line(11, role, "persuade_yes", quest.holder_persuade_yes);
+        s += t(10) + "</Elements>\r\n";
+        s += t(10) + "<Decision Name=\"debt_dec\" Priority=\"General\">\r\n";
+        s += t(11) + "<Sequences>\r\n";
+        s += t(12) + "<Sequence EndType=\"EndDialogue\" Name=\"push_debt\" ExitScript=\"Moonshine.CharityVincentDebt('" +
+             quest.id + "')\">\r\n";
+        s += prompt(13, "push_debt", p_push);
+        s += t(13) + "<Triggers>\r\n" + t(14) + "<Port Name=\"debt_named\" />\r\n" + t(13) + "</Triggers>\r\n";
+        s += t(13) + "<Elements>\r\n";
+        s += line(14, "HENRY", "push_debt", p_push);
+        s += line(14, role, "push_debt_reply", p_push_reply);
+        s += t(13) + "</Elements>\r\n";
+        s += t(12) + "</Sequence>\r\n";
+        s += t(12) + "<Sequence EndType=\"EndDialogue\" Name=\"leave_after_30\">\r\n";
+        s += prompt(13, "leave", p_done);
+        s += t(13) + "<Elements>\r\n";
+        s += line(14, "HENRY", "leave", p_done);
+        s += line(14, role, "leave_reply", quest.holder_leave_reply);
+        s += t(13) + "</Elements>\r\n";
+        s += t(12) + "</Sequence>\r\n";
+        s += t(11) + "</Sequences>\r\n";
+        s += t(10) + "</Decision>\r\n";
+        s += t(9) + "</Sequence>\r\n";
     } else if (quest.is_unyielding()) {
         s += rebuff("persuade", "persuade", quest.holder_persuade, "persuade_no", quest.holder_persuade_no);
         if (quest.has_door_duel()) {
@@ -2477,6 +2521,10 @@ std::vector<std::pair<std::string, std::string>> holder_localization(const std::
         rows.emplace_back(key("probe3"), quest.holder_probe3);
         rows.emplace_back(key("probe3_reply"), quest.holder_probe3_reply);
     }
+    if (quest.has_dice_debtor()) {
+        if (!quest.holder_push_debt.empty()) rows.emplace_back(key("push_debt"), quest.holder_push_debt);
+        if (!quest.holder_push_debt_reply.empty()) rows.emplace_back(key("push_debt_reply"), quest.holder_push_debt_reply);
+    }
     if (quest.dispute) {
         rows.emplace_back(key("broker"), quest.holder_broker);
         rows.emplace_back(key("broker_reply"), quest.holder_broker_reply);
@@ -3035,6 +3083,242 @@ std::vector<std::pair<std::string, std::string>> alt_localization(const std::str
         {key("leave"), a_leave},
         {key("leave_reply"), a_leave_reply},
     };
+}
+
+namespace {
+struct GoldBadgeSpec {
+    int subtype;
+    const char* tag;
+    const char* label;
+    const char* guid;
+};
+constexpr GoldBadgeSpec kGoldBadges[] = {
+    {0, "badge_0", "Gold Headstart badge", "b9d08c7e-94cf-48ea-a82e-6abdf8c48b33"},
+    {1, "badge_1", "Priest's Advantage badge", "d9d807a4-58d1-4504-a904-7c2c8d15c092"},
+    {2, "badge_2", "Gold Defence badge", "b26e6c86-2970-4106-a25b-9e4ffa181972"},
+    {3, "badge_3", "Gold Emperor's badge", "24da7902-d6be-4410-b774-e8907fe71714"},
+    {4, "badge_4", "Gold Resurrection badge", "b26e6c86-2970-4106-a25b-9e4ffa181979"},
+    {5, "badge_5", "Gold Doppelganger badge", "1ee30641-d703-4556-80d9-db9ece7cbfd3"},
+    {6, "badge_6", "Gold Warlord badge", "a16e6c86-2970-4106-a25b-9f4ffa181983"},
+    {7, "badge_7", "Gold Might badge", "6d2453f5-e251-4604-ae1e-863322604399"},
+    {8, "badge_8", "Gold Fortune badge", "d55221a0-e40c-11ec-8fea-0242ac120002"},
+    {9, "badge_9", "Gold Transmutation badge", "f16e6c86-2970-4106-a21c-9f4ffa181983"},
+    {10, "badge_10", "Gold Swap-out badge", "6692bde3-cd11-48e6-a796-06e6cda4a690"},
+};
+}  // namespace
+
+std::string emit_yara_dialogue(const std::string& modid, const Quest& raw) {
+    if (!raw.has_dice_debtor()) {
+        throw std::runtime_error("quest " + raw.id + " has no dice debtor");
+    }
+    const Quest quest = with_holder_lines(raw);
+    const std::string node = yara_node(quest.id);
+    const std::string role = xml_escape(yara_role(quest.id));
+    auto key = [&](const std::string& field) {
+        return xml_escape(quest_key(modid, quest.id, "yara_" + field));
+    };
+    auto t = [](int n) { return std::string(static_cast<std::size_t>(n), '\t'); };
+    auto line = [&](int depth, const std::string& who, const std::string& field, const std::string& words) {
+        return talk_response(depth, who, key(field), words);
+    };
+    auto prompt = [&](int depth, const std::string& field, const std::string& words) {
+        return t(depth) + "<UiPrompt StringName=\"" + key(field) + "\" Text=\"" + xml_escape(words) + "\" />\r\n";
+    };
+    const std::string y_open = quest.yara_open;
+    const std::string y_outrage = quest.yara_outrage;
+    const std::string y_intim = !quest.yara_intimidate.empty()
+                                    ? quest.yara_intimidate
+                                    : std::string("Pay up, or I'll knock the teeth out of your head.");
+    const std::string y_intim_reply = !quest.yara_intimidate_reply.empty()
+                                          ? quest.yara_intimidate_reply
+                                          : std::string("Ha! Touch a hair on my head and you won't leave this tavern alive, lad. I'm among friends here.");
+    const std::string y_const = !quest.yara_constance.empty()
+                                    ? quest.yara_constance
+                                    : std::string("Forget the priest. That coin is old Constance's life savings, and he threw her out.");
+    const std::string y_const_reply = !quest.yara_constance_reply.empty()
+                                          ? quest.yara_constance_reply
+                                          : std::string("Old Constance? God's wounds, I didn't know he'd been staking her savings. I'll put thirty groschen in her hand myself. For the other fifty, put up twenty-five and play me for it, and I'll lend you any golden badge you like for the game.");
+    const std::string y_play_offer = !quest.yara_play_offer.empty()
+                                         ? quest.yara_play_offer
+                                         : std::string("Deal. Let me pick a golden badge and roll. (25 groschen)");
+    const std::string y_no_coin = !quest.yara_play_not_enough.empty()
+                                      ? quest.yara_play_not_enough
+                                      : std::string("Come back when you've got twenty-five groschen to put on the board.");
+    const std::string y_no_table = !quest.yara_play_not_at_table.empty()
+                                       ? quest.yara_play_not_at_table
+                                       : std::string("Catch me when I'm sitting at the dice table and we'll roll for it.");
+    const std::string y_start = !quest.yara_play_start.empty()
+                                    ? quest.yara_play_start
+                                    : std::string("Good choice. Keep it clean, and give it back when we're done. Let's roll.");
+    const std::string y_rematch = !quest.yara_rematch.empty()
+                                      ? quest.yara_rematch
+                                      : std::string("About that fifty groschen for Constance. I'm ready to play you for it.");
+    const std::string y_leave = !quest.yara_leave.empty() ? quest.yara_leave : std::string("I'll leave it for now.");
+    const std::string y_leave_reply = !quest.yara_leave_reply.empty() ? quest.yara_leave_reply : std::string("You know where to find me.");
+    const std::string v_table = xml_escape(quest_flag_variable(modid, quest.id, "yara_table"));
+    const std::string v_won = xml_escape(quest_flag_variable(modid, quest.id, "yara_won"));
+    const std::string v_direct = xml_escape(quest_flag_variable(modid, quest.id, "yara_direct"));
+    const std::string not_talking = "gvar('" + xml_escape(talking_variable(modid)) + "')!=1";
+
+    auto emit_play_decision = [&](int depth, const std::string& dec_name, const std::string& badge_dec_name) {
+        std::string p;
+        p += t(depth) + "<Decision Name=\"" + dec_name + "\" Priority=\"General\">\r\n";
+        p += t(depth + 1) + "<Sequences>\r\n";
+        // Option 1: Henry has >= 25 groschen and Yara is at the dice table -> choose any golden badge
+        p += t(depth + 2) + "<Sequence EntryCondition=\"GetActorMoney()[0] &gt;= 25 AND gvar('" + v_table +
+             "')==1\" EndType=\"Decision\" Name=\"" + dec_name + "_pick\">\r\n";
+        p += prompt(depth + 3, "play_offer", y_play_offer);
+        p += t(depth + 3) + "<Elements>\r\n";
+        p += line(depth + 4, "HENRY", "play_offer", y_play_offer);
+        p += t(depth + 3) + "</Elements>\r\n";
+        p += t(depth + 3) + "<Decision Name=\"" + badge_dec_name + "\" Priority=\"General\">\r\n";
+        p += t(depth + 4) + "<Sequences>\r\n";
+        for (const GoldBadgeSpec& b : kGoldBadges) {
+            p += t(depth + 5) + "<Sequence EndType=\"EndDialogue\" Name=\"" + badge_dec_name + "_" + b.tag +
+                 "\" ExitScript=\"Moonshine.CharityStartDice('" + quest.id + "', " + std::to_string(b.subtype) +
+                 ", '" + b.guid + "')\">\r\n";
+            p += prompt(depth + 6, b.tag, b.label);
+            p += t(depth + 6) + "<Triggers>\r\n" + t(depth + 7) + "<Port Name=\"start_dice_" +
+                 std::to_string(b.subtype) + "\" />\r\n" + t(depth + 6) + "</Triggers>\r\n";
+            p += t(depth + 6) + "<Elements>\r\n";
+            p += line(depth + 7, role, "play_start", y_start);
+            p += t(depth + 6) + "</Elements>\r\n";
+            p += t(depth + 5) + "</Sequence>\r\n";
+        }
+        p += t(depth + 5) + "<Sequence EndType=\"EndDialogue\" Name=\"" + badge_dec_name + "_cancel\">\r\n";
+        p += prompt(depth + 6, "leave", y_leave);
+        p += t(depth + 6) + "<Elements>\r\n";
+        p += line(depth + 7, "HENRY", "leave", y_leave);
+        p += line(depth + 7, role, "leave_reply", y_leave_reply);
+        p += t(depth + 6) + "</Elements>\r\n";
+        p += t(depth + 5) + "</Sequence>\r\n";
+        p += t(depth + 4) + "</Sequences>\r\n";
+        p += t(depth + 3) + "</Decision>\r\n";
+        p += t(depth + 2) + "</Sequence>\r\n";
+        // Option 2: Henry is short on coin
+        p += t(depth + 2) + "<Sequence EntryCondition=\"GetActorMoney()[0] &lt; 25\" EndType=\"EndDialogue\" Name=\"" +
+             dec_name + "_nocoin\">\r\n";
+        p += prompt(depth + 3, "play_offer", y_play_offer);
+        p += t(depth + 3) + "<Elements>\r\n";
+        p += line(depth + 4, role, "play_not_enough", y_no_coin);
+        p += t(depth + 3) + "</Elements>\r\n";
+        p += t(depth + 2) + "</Sequence>\r\n";
+        // Option 3: Yara isn't at his dice table right now
+        p += t(depth + 2) + "<Sequence EntryCondition=\"GetActorMoney()[0] &gt;= 25 AND gvar('" + v_table +
+             "')!=1\" EndType=\"EndDialogue\" Name=\"" + dec_name + "_notable\">\r\n";
+        p += prompt(depth + 3, "play_offer", y_play_offer);
+        p += t(depth + 3) + "<Elements>\r\n";
+        p += line(depth + 4, role, "play_not_at_table", y_no_table);
+        p += t(depth + 3) + "</Elements>\r\n";
+        p += t(depth + 2) + "</Sequence>\r\n";
+        // Option 4: Decline for now
+        p += t(depth + 2) + "<Sequence EndType=\"EndDialogue\" Name=\"" + dec_name + "_later\">\r\n";
+        p += prompt(depth + 3, "leave", y_leave);
+        p += t(depth + 3) + "<Elements>\r\n";
+        p += line(depth + 4, "HENRY", "leave", y_leave);
+        p += line(depth + 4, role, "leave_reply", y_leave_reply);
+        p += t(depth + 3) + "</Elements>\r\n";
+        p += t(depth + 2) + "</Sequence>\r\n";
+        p += t(depth + 1) + "</Sequences>\r\n";
+        p += t(depth) + "</Decision>\r\n";
+        return p;
+    };
+
+    std::string s = skald_header(modid);
+    s += t(2) + "<FaderDialog Name=\"" + node + "\">\r\n";
+    s += t(3) + "<Ports>\r\n";
+    s += t(4) + "<Port Name=\"active\" Direction=\"In\" Type=\"bool\" />\r\n";
+    for (const GoldBadgeSpec& b : kGoldBadges) {
+        s += t(4) + "<Port Name=\"start_dice_" + std::to_string(b.subtype) + "\" Direction=\"Out\" Type=\"trigger\" />\r\n";
+    }
+    s += t(3) + "</Ports>\r\n";
+    s += t(3) + "<Text Text=\"" + xml_escape(quest.name + " (Dicer Yara)") + "\" />\r\n";
+    s += t(3) + kMenuDialogue;
+    s += t(4) + "<Decision Name=\"dec1\" Priority=\"General\">\r\n";
+    s += t(5) + "<Sequences>\r\n";
+    // First visit (before mentioning Constance): outrage -> menu (intimidate / Constance / leave)
+    s += t(6) + "<Sequence EntryCondition=\"Port('active') AND gvar('" + v_direct + "')!=1 AND " + not_talking +
+         "\" EndType=\"Decision\" Name=\"open\" ExitScript=\"Moonshine.QuestStage('" + quest.id + "', 'yara open')\">\r\n";
+    s += prompt(7, "open", y_open);
+    s += t(7) + "<Elements>\r\n";
+    s += line(8, "HENRY", "open", y_open);
+    s += line(8, role, "outrage", y_outrage);
+    s += t(7) + "</Elements>\r\n";
+    s += t(7) + "<Decision Name=\"yara_menu\" Priority=\"General\">\r\n";
+    s += t(8) + "<Sequences>\r\n";
+    // Intimidate: Yara laughs it off ("among friends") and returns to menu
+    s += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"yara_menu\" Name=\"intimidate\">\r\n";
+    s += prompt(10, "intimidate", y_intim);
+    s += t(10) + "<Elements>\r\n";
+    s += line(11, "HENRY", "intimidate", y_intim);
+    s += line(11, role, "intimidate_reply", y_intim_reply);
+    s += t(10) + "</Elements>\r\n";
+    s += t(9) + "</Sequence>\r\n";
+    // Mention Constance: Yara softens, agrees to give 30 direct, offers 25-for-50 dice with gold badge loan
+    s += t(9) + "<Sequence EndType=\"Decision\" Name=\"constance\" ExitScript=\"Moonshine.CharityYaraDirect('" +
+         quest.id + "')\">\r\n";
+    s += prompt(10, "constance", y_const);
+    s += t(10) + "<Elements>\r\n";
+    s += line(11, "HENRY", "constance", y_const);
+    s += line(11, role, "constance_reply", y_const_reply);
+    s += t(10) + "</Elements>\r\n";
+    s += emit_play_decision(10, "play_dec", "badge_dec");
+    s += t(9) + "</Sequence>\r\n";
+    // Leave
+    s += t(9) + "<Sequence EndType=\"EndDialogue\" Name=\"leave\">\r\n";
+    s += prompt(10, "leave", y_leave);
+    s += t(10) + "<Elements>\r\n";
+    s += line(11, "HENRY", "leave", y_leave);
+    s += line(11, role, "leave_reply", y_leave_reply);
+    s += t(10) + "</Elements>\r\n";
+    s += t(9) + "</Sequence>\r\n";
+    s += t(8) + "</Sequences>\r\n";
+    s += t(7) + "</Decision>\r\n";
+    s += t(6) + "</Sequence>\r\n";
+    // Return visit (after softening, before winning the 50 groschen game)
+    s += t(6) + "<Sequence EntryCondition=\"Port('active') AND gvar('" + v_direct + "')==1 AND gvar('" + v_won +
+         "')!=1 AND " + not_talking + "\" EndType=\"Decision\" Name=\"rematch\">\r\n";
+    s += prompt(7, "rematch", y_rematch);
+    s += t(7) + "<Elements>\r\n";
+    s += line(8, "HENRY", "rematch", y_rematch);
+    s += t(7) + "</Elements>\r\n";
+    s += emit_play_decision(7, "rematch_play_dec", "rematch_badge_dec");
+    s += t(6) + "</Sequence>\r\n";
+    s += t(5) + "</Sequences>\r\n";
+    s += t(4) + "</Decision>\r\n";
+    s += t(3) + "</Dialogue>\r\n";
+    s += t(2) + "</FaderDialog>\r\n";
+    s += "\t</Skald>\r\n";
+    s += "</Database>\r\n";
+    return voiced_dialogue(s, "male", quest.yara_soul);
+}
+
+std::vector<std::pair<std::string, std::string>> yara_localization(const std::string& modid,
+                                                                   const Quest& raw) {
+    if (!raw.has_dice_debtor()) return {};
+    const Quest quest = with_holder_lines(raw);
+    auto key = [&](const std::string& field) {
+        return quest_key(modid, quest.id, "yara_" + field);
+    };
+    std::vector<std::pair<std::string, std::string>> rows = {
+        {key("open"), quest.yara_open},
+        {key("outrage"), quest.yara_outrage},
+        {key("intimidate"), !quest.yara_intimidate.empty() ? quest.yara_intimidate : "Pay up, or I'll knock the teeth out of your head."},
+        {key("intimidate_reply"), !quest.yara_intimidate_reply.empty() ? quest.yara_intimidate_reply : "Ha! Touch a hair on my head and you won't leave this tavern alive, lad. I'm among friends here."},
+        {key("constance"), !quest.yara_constance.empty() ? quest.yara_constance : "Forget the priest. That coin is old Constance's life savings, and he threw her out."},
+        {key("constance_reply"), !quest.yara_constance_reply.empty() ? quest.yara_constance_reply : "Old Constance? God's wounds, I didn't know he'd been staking her savings. I'll put thirty groschen in her hand myself. For the other fifty, put up twenty-five and play me for it, and I'll lend you any golden badge you like for the game."},
+        {key("play_offer"), !quest.yara_play_offer.empty() ? quest.yara_play_offer : "Deal. Let me pick a golden badge and roll. (25 groschen)"},
+        {key("play_not_enough"), !quest.yara_play_not_enough.empty() ? quest.yara_play_not_enough : "Come back when you've got twenty-five groschen to put on the board."},
+        {key("play_not_at_table"), !quest.yara_play_not_at_table.empty() ? quest.yara_play_not_at_table : "Catch me when I'm sitting at the dice table and we'll roll for it."},
+        {key("play_start"), !quest.yara_play_start.empty() ? quest.yara_play_start : "Good choice. Keep it clean, and give it back when we're done. Let's roll."},
+        {key("rematch"), !quest.yara_rematch.empty() ? quest.yara_rematch : "About that fifty groschen for Constance. I'm ready to play you for it."},
+        {key("leave"), !quest.yara_leave.empty() ? quest.yara_leave : "I'll leave it for now."},
+        {key("leave_reply"), !quest.yara_leave_reply.empty() ? quest.yara_leave_reply : "You know where to find me."},
+    };
+    for (const GoldBadgeSpec& b : kGoldBadges) {
+        rows.emplace_back(key(b.tag), b.label);
+    }
+    return rows;
 }
 
 std::string emit_clue_dialogue(const std::string& modid, const Quest& quest, std::size_t index) {

@@ -526,6 +526,12 @@ void append_lua_watchers(std::string& s, const std::string& g, const std::string
     s += "\t\t\tout[#out + 1] = \"@pie\"\n";
     s += "\t\tend\n";
     s += "\tend)\n";
+    s += "\tfor id, q in pairs(" + g + ".quests) do\n";
+    s += "\t\tlocal f = " + g + ".state.quests[id]\n";
+    s += "\t\tif q.yara ~= nil and type(f) == \"table\" and f.accepted and not f.done then\n";
+    s += "\t\t\tout[#out + 1] = \"@charity:\" .. id\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
     s += "\treturn out\n";
     s += "end\n";
     s += "\n";
@@ -587,6 +593,7 @@ void append_lua_watchers(std::string& s, const std::string& g, const std::string
     s += "\t" + g + ".watchQuick = false\n";
     s += "\t" + g + ".giverSwitches = 0\n";
     s += "\tif pp ~= nil then\n";
+    s += "\t\tpcall(" + g + ".WatchCharityDice, pp)\n";
     s += "\t\t" + g + ".WatchRoad(pp, now)\n";
     s += "\t\tif System.GetEntitiesInSphere ~= nil then\n";
     s += "\t\t\tlocal gsPos = " + g + ".guardScanPos\n";

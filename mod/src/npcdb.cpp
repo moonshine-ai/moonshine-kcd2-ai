@@ -907,6 +907,24 @@ void read_helper(sqlite3* db, std::vector<Quest>& quests, const std::set<std::st
             q.alt_gender = p ? reinterpret_cast<const char*>(p) : "";
             if (!renamed.count(q.alt_soul)) q.alt_guid.clear();
         }
+        if (!q.yara_soul.empty()) {
+            if (!q.has_holder()) {
+                throw std::runtime_error("quest " + q.id + " names yara_soul without a holder");
+            }
+            if (q.yara_name.empty()) q.yara_name = "Dicer Yara";
+            sqlite3_reset(stmt.get());
+            sqlite3_bind_text(stmt.get(), 1, q.yara_soul.c_str(), -1, SQLITE_TRANSIENT);
+            const int rc = sqlite3_step(stmt.get());
+            if (rc == SQLITE_DONE) {
+                throw std::runtime_error("quest " + q.id + " yara_soul names " + q.yara_soul + ", which npc does not have");
+            }
+            if (rc != SQLITE_ROW) fail(db, "reading yara soul failed");
+            const unsigned char* p = sqlite3_column_text(stmt.get(), 0);
+            q.yara_guid = p ? reinterpret_cast<const char*>(p) : "";
+            if (q.yara_guid.empty()) {
+                throw std::runtime_error("quest " + q.id + " yara_soul " + q.yara_soul + " has no soul_id");
+            }
+        }
         // The disputation (debate_*): all of it or none, on a holder who can be talked round.
         if (q.debate_any()) {
             if (!q.has_holder() || q.is_unyielding()) {
@@ -1124,6 +1142,36 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "probe2_reply") return &q.holder_probe2_reply;
         if (field == "probe3") return &q.holder_probe3;
         if (field == "probe3_reply") return &q.holder_probe3_reply;
+        if (field == "push_debt") return &q.holder_push_debt;
+        if (field == "push_debt_reply") return &q.holder_push_debt_reply;
+        if (field == "yara_soul") return &q.yara_soul;
+        if (field == "yara_name") return &q.yara_name;
+        if (field == "yara_open") return &q.yara_open;
+        if (field == "yara_outrage") return &q.yara_outrage;
+        if (field == "yara_intimidate") return &q.yara_intimidate;
+        if (field == "yara_intimidate_reply") return &q.yara_intimidate_reply;
+        if (field == "yara_constance") return &q.yara_constance;
+        if (field == "yara_constance_reply") return &q.yara_constance_reply;
+        if (field == "yara_play_offer") return &q.yara_play_offer;
+        if (field == "yara_play_not_enough") return &q.yara_play_not_enough;
+        if (field == "yara_play_not_at_table") return &q.yara_play_not_at_table;
+        if (field == "yara_play_start") return &q.yara_play_start;
+        if (field == "yara_rematch") return &q.yara_rematch;
+        if (field == "yara_leave") return &q.yara_leave;
+        if (field == "yara_leave_reply") return &q.yara_leave_reply;
+        if (field == "turnin_lie") return &q.giver_turnin_lie;
+        if (field == "turnin_lie_reply") return &q.giver_turnin_lie_reply;
+        if (field == "turnin_partial_yara") return &q.giver_turnin_partial_yara;
+        if (field == "turnin_partial_yara_reply") return &q.giver_turnin_partial_yara_reply;
+        if (field == "turnin_won") return &q.giver_turnin_won;
+        if (field == "turnin_won_reply") return &q.giver_turnin_won_reply;
+        if (field == "turnin_topup") return &q.giver_turnin_topup;
+        if (field == "turnin_topup_reply") return &q.giver_turnin_topup_reply;
+        if (field == "turnin_topup_yara_reply") return &q.giver_turnin_topup_yara_reply;
+        if (field == "log_vincent_debt") return &q.log_vincent_debt;
+        if (field == "log_yara_won") return &q.log_yara_won;
+        if (field == "log_yara_lost") return &q.log_yara_lost;
+        if (field == "log_completed_topup") return &q.log_completed_topup;
         if (field == "persuade") return &q.holder_persuade;
         if (field == "persuade_yes") return &q.holder_persuade_yes;
         if (field == "persuade_no") return &q.holder_persuade_no;

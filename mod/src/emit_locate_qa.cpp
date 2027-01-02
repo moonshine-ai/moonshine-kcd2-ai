@@ -730,6 +730,13 @@ std::vector<std::pair<std::string, std::string>> quest_localization(const std::s
         rows.emplace_back(quest_key(modid, quest.id, "objective_alt"), a_obj);
         if (!quest.log_alt.empty()) rows.emplace_back(quest_key(modid, quest.id, "log_alt"), quest.log_alt);
     }
+    if (quest.has_dice_debtor()) {
+        rows.emplace_back(quest_key(modid, quest.id, "objective_yara"), "Talk to " + quest.yara_name + " at the Hole in the Wall");
+        if (!quest.log_vincent_debt.empty()) rows.emplace_back(quest_key(modid, quest.id, "log_vincent_debt"), quest.log_vincent_debt);
+        if (!quest.log_yara_won.empty()) rows.emplace_back(quest_key(modid, quest.id, "log_yara_won"), quest.log_yara_won);
+        if (!quest.log_yara_lost.empty()) rows.emplace_back(quest_key(modid, quest.id, "log_yara_lost"), quest.log_yara_lost);
+        if (!quest.log_completed_topup.empty()) rows.emplace_back(quest_key(modid, quest.id, "log_completed_topup"), quest.log_completed_topup);
+    }
     // The warning promised (npcdb.hpp warn_soul): the optional objective and its line.
     if (quest.has_warn()) {
         rows.emplace_back(quest_key(modid, quest.id, "objective_warn"), quest.objective_warn);

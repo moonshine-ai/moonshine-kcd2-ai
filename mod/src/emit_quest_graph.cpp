@@ -739,6 +739,9 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
     if (quest.has_alt()) {
         out.definitions += t(4) + "<Definition File=\"" + xml_escape(alt_node(quest.id) + ".xml") + "\" />\r\n";
     }
+    if (quest.has_dice_debtor()) {
+        out.definitions += t(4) + "<Definition File=\"" + xml_escape(yara_node(quest.id) + ".xml") + "\" />\r\n";
+    }
     if (!quest.hail.empty()) {
         out.definitions += t(4) + "<Definition File=\"" + xml_escape(hail_node(quest.id) + ".xml") + "\" />\r\n";
     }
@@ -878,6 +881,7 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
     const bool counselled = quest.has_counsel();
     if (counselled) s += t(5) + "<Edge From=\"counselTalk.asked\" To=\"SetCounselled\" />\r\n";
     const bool alt_opt = quest.has_alt();
+    const bool yara_opt = quest.has_dice_debtor();
     if (alt_opt && !quest.log_alt.empty()) s += t(5) + "<Edge From=\"altTalk.paid\" To=\"SetAlt\" />\r\n";
     // The warning promised (npcdb.hpp warn_soul): its own optional objective, below; the
     // fetch objective has no line of it.
@@ -2347,6 +2351,121 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
         s += t(5) + "<Edge From=\"altOpen.State\" To=\"active\" />\r\n";
         s += t(4) + "</" + alt_node(quest.id) + ">\r\n";
     }
+    if (yara_opt) {
+        s += t(4) + "<State Name=\"yaraState\"" + rfo + " TypeT=\"ProgressFailable\">\r\n";
+        s += t(5) + "<Edge From=\"holder.debt_named\" To=\"SetActive\" />\r\n";
+        s += t(5) + "<Edge From=\"questState.OnDone\" To=\"SetDone\" />\r\n";
+        s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetCanceled\" />\r\n";
+        s += t(4) + "</State>\r\n";
+        s += t(4) + "<" + std::string(kYaraObjective) + " Name=\"objectiveVisualYara\"" + rfo + ">\r\n";
+        s += t(5) + "<Edge From=\"yaraState.State\" To=\"Progress\" />\r\n";
+        s += t(4) + "</" + std::string(kYaraObjective) + ">\r\n";
+        s += t(4) + "<State Name=\"yaraOpen\" TypeT=\"bool\">\r\n";
+        s += t(5) + "<Edge From=\"holder.debt_named\" To=\"SetTrue\" />\r\n";
+        for (const std::string& src : plain_completes) s += t(5) + "<Edge From=\"" + src + "\" To=\"SetFalse\" />\r\n";
+        for (const std::string& how : ways) {
+            s += t(5) + "<Edge From=\"" + P("complete_" + how) + "\" To=\"SetFalse\" />\r\n";
+        }
+        s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
+        s += t(4) + "</State>\r\n";
+        s += t(4) + "<" + yara_node(quest.id) + " Name=\"yaraTalk\">\r\n";
+        s += t(5) + "<Edge From=\"yaraOpen.State\" To=\"active\" />\r\n";
+        s += t(4) + "</" + yara_node(quest.id) + ">\r\n";
+        // Native gold-badge quest dice launch (isQuest=true skips vanilla money/badge transfer)
+        static const char* const kBadgeEnums[11] = {
+            "headstart", "formations", "null", "extraValue", "antibust",
+            "doubleTake", "multiplier", "extraDice", "rerollDice", "setDice", "rerollPips"
+        };
+        s += t(4) + "<State Name=\"yaraBadge\" TypeT=\"dice_badgeEffects\">\r\n";
+        for (int bi = 0; bi < 11; ++bi) {
+            s += t(5) + "<Edge From=\"yaraTalk.start_dice_" + std::to_string(bi) + "\" To=\"Set" + kBadgeEnums[bi] + "\" />\r\n";
+        }
+        s += t(4) + "</State>\r\n";
+        s += t(4) + "<Timer Name=\"yaraDiceDelay\">\r\n";
+        s += t(5) + "<Constant Name=\"Duration\" Value=\"1s\" />\r\n";
+        s += t(5) + "<Constant Name=\"TimeType\" Value=\"RealTime\" />\r\n";
+        for (int bi = 0; bi < 11; ++bi) {
+            s += t(5) + "<Edge From=\"yaraTalk.start_dice_" + std::to_string(bi) + "\" To=\"SetRunning\" />\r\n";
+        }
+        s += t(4) + "</Timer>\r\n";
+        s += t(4) + "<Switch Name=\"yaraBadgeInt\" TypeT=\"dice_badgeEffects\" ValueTypes=\"int\" "
+                    "SwitchValues=\"headstart null extraValue antibust doubleTake multiplier extraDice rerollDice setDice rerollPips\">\r\n";
+        s += t(5) + "<Constant Name=\"headstartValue1\" Value=\"0\" />\r\n";
+        s += t(5) + "<Constant Name=\"nullValue1\" Value=\"2\" />\r\n";
+        s += t(5) + "<Constant Name=\"extraValueValue1\" Value=\"3\" />\r\n";
+        s += t(5) + "<Constant Name=\"antibustValue1\" Value=\"4\" />\r\n";
+        s += t(5) + "<Constant Name=\"doubleTakeValue1\" Value=\"5\" />\r\n";
+        s += t(5) + "<Constant Name=\"multiplierValue1\" Value=\"6\" />\r\n";
+        s += t(5) + "<Constant Name=\"extraDiceValue1\" Value=\"7\" />\r\n";
+        s += t(5) + "<Constant Name=\"rerollDiceValue1\" Value=\"8\" />\r\n";
+        s += t(5) + "<Constant Name=\"setDiceValue1\" Value=\"9\" />\r\n";
+        s += t(5) + "<Constant Name=\"rerollPipsValue1\" Value=\"10\" />\r\n";
+        s += t(5) + "<Constant Name=\"DefaultValue1\" Value=\"1\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraBadge.State\" To=\"Switch\" />\r\n";
+        s += t(4) + "</Switch>\r\n";
+        s += t(4) + "<InstantSendMessage Name=\"yaraStartDice\" MessageType=\"dice:initDialogResult\">\r\n";
+        s += t(5) + "<Constant Name=\"Content_type\" Value=\"startMinigame\" />\r\n";
+        s += t(5) + "<Constant Name=\"Content_isQuest\" Value=\"true\" />\r\n";
+        s += t(5) + "<Constant Name=\"Content_gameLevel\" Value=\"cardinal\" />\r\n";
+        s += t(5) + "<Asset Name=\"Receiver\" Alias=\"yara\" />\r\n";
+        s += t(5) + "<Asset Name=\"Content_opponent\" Alias=\"yara\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraBadgeInt.Value1\" To=\"Content_forceBadgeSubtype\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceDelay.OnFinished\" To=\"Exec\" />\r\n";
+        s += t(4) + "</InstantSendMessage>\r\n";
+        s += t(4) + "<State Name=\"yaraDiceActive\" TypeT=\"bool\">\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceDelay.OnFinished\" To=\"SetTrue\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceResult.OnNotification\" To=\"SetFalse\" />\r\n";
+        s += t(5) + "<Edge From=\"questState.OnDone\" To=\"SetFalse\" />\r\n";
+        s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
+        s += t(4) + "</State>\r\n";
+        s += t(4) + "<AIConceptSignalTrigger Name=\"yaraDiceResult\" NotificationName=\"dice_minigameResult\">\r\n";
+        s += t(5) + "<Asset Name=\"opponent_filter\" Alias=\"yara\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceActive.State\" To=\"IsActive\" />\r\n";
+        s += t(4) + "</AIConceptSignalTrigger>\r\n";
+        s += t(4) + "<ObjectProperties Name=\"yaraPlayerSoul\" DeclaringType=\"wh::rpgmodule::I_Soul\">\r\n";
+        s += t(5) + "<Asset Name=\"I_Soul\" Alias=\"player\" />\r\n";
+        s += t(4) + "</ObjectProperties>\r\n";
+        s += t(4) + "<IfFunction Name=\"yaraIfWon\" TypeT=\"dice_minigameResult\" MethodName=\"Control::Compare\" DeclaringType=\"Control\">\r\n";
+        s += t(5) + "<Constant Name=\"Op\" Value=\"Equals\" />\r\n";
+        s += t(5) + "<Constant Name=\"ValueB\" Value=\"playerWon\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceResult.result\" To=\"ValueA\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceResult.OnNotification\" To=\"Exec\" />\r\n";
+        s += t(4) + "</IfFunction>\r\n";
+        s += t(4) + "<IfFunction Name=\"yaraIfLost\" TypeT=\"dice_minigameResult\" MethodName=\"Control::Compare\" DeclaringType=\"Control\">\r\n";
+        s += t(5) + "<Constant Name=\"Op\" Value=\"Equals\" />\r\n";
+        s += t(5) + "<Constant Name=\"ValueB\" Value=\"playerLost\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceResult.result\" To=\"ValueA\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceResult.OnNotification\" To=\"Exec\" />\r\n";
+        s += t(4) + "</IfFunction>\r\n";
+        s += t(4) + "<IfFunction Name=\"yaraIfLeft\" TypeT=\"dice_minigameResult\" MethodName=\"Control::Compare\" DeclaringType=\"Control\">\r\n";
+        s += t(5) + "<Constant Name=\"Op\" Value=\"Equals\" />\r\n";
+        s += t(5) + "<Constant Name=\"ValueB\" Value=\"playerLeft\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceResult.result\" To=\"ValueA\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceResult.OnNotification\" To=\"Exec\" />\r\n";
+        s += t(4) + "</IfFunction>\r\n";
+        s += t(4) + "<IfFunction Name=\"yaraIfInt\" TypeT=\"dice_minigameResult\" MethodName=\"Control::Compare\" DeclaringType=\"Control\">\r\n";
+        s += t(5) + "<Constant Name=\"Op\" Value=\"Equals\" />\r\n";
+        s += t(5) + "<Constant Name=\"ValueB\" Value=\"gameInterrupted\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceResult.result\" To=\"ValueA\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceResult.OnNotification\" To=\"Exec\" />\r\n";
+        s += t(4) + "</IfFunction>\r\n";
+        s += t(4) + "<EventMemberFunction Name=\"yaraGiveWon\" MethodName=\"CreateItems\" DeclaringType=\"wh::entitymodule::Inventory\">\r\n";
+        s += t(5) + "<Constant Name=\"ItemClass\" Value=\"" + std::string(kCharityDiceWonClass) + "\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraPlayerSoul.Inventory\" To=\"Inventory\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraIfWon.True\" To=\"Exec\" />\r\n";
+        s += t(4) + "</EventMemberFunction>\r\n";
+        s += t(4) + "<EventMemberFunction Name=\"yaraGiveLost\" MethodName=\"CreateItems\" DeclaringType=\"wh::entitymodule::Inventory\">\r\n";
+        s += t(5) + "<Constant Name=\"ItemClass\" Value=\"" + std::string(kCharityDiceLostClass) + "\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraPlayerSoul.Inventory\" To=\"Inventory\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraIfLost.True\" To=\"Exec\" />\r\n";
+        s += t(4) + "</EventMemberFunction>\r\n";
+        s += t(4) + "<EventMemberFunction Name=\"yaraGiveLeft\" MethodName=\"CreateItems\" DeclaringType=\"wh::entitymodule::Inventory\">\r\n";
+        s += t(5) + "<Constant Name=\"ItemClass\" Value=\"" + std::string(kCharityDiceLeftClass) + "\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraPlayerSoul.Inventory\" To=\"Inventory\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraIfLeft.True\" To=\"Exec\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraIfInt.True\" To=\"Exec\" />\r\n";
+        s += t(4) + "</EventMemberFunction>\r\n";
+    }
     // The warning promised (npcdb.hpp warn_soul; bugs.txt 23 Nov 2026: "the Paul objective
     // never seemed to appear"): the Lua's warn token on the app's `warn` -- said beside the
     // accept when the accept_warn row is picked -- opens the optional objective with the
@@ -2682,6 +2801,9 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
     }
     if (alt_opt) {
         s += t(4) + "<SoulAsset Name=\"alt\" SharedSoulGuids=\"" + xml_escape(quest.alt_guid) + "\" />\r\n";
+    }
+    if (yara_opt) {
+        s += t(4) + "<SoulAsset Name=\"yara\" SharedSoulGuids=\"" + xml_escape(quest.yara_guid) + "\" />\r\n";
     }
     // The one to be warned, for the warning's objective marker.
     if (warned) {
@@ -3027,6 +3149,19 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
         s += t(5) + "</Logs>\r\n";
         s += t(4) + "</Objective>\r\n";
     }
+    if (yara_opt) {
+        const std::string y_obj = "Talk to " + quest.yara_name + " at the Hole in the Wall";
+        s += t(4) + "<Objective TypeT=\"ProgressFailable\" Name=\"" + std::string(kYaraObjective) + "\" IsOptional=\"true\">\r\n";
+        s += t(5) + "<LocalizedName StringName=\"" + key("objective_yara") + "\" Text=\"" +
+             xml_escape(y_obj) + "\" />\r\n";
+        s += t(5) + "<Logs>\r\n";
+        s += t(6) + "<EnumLog Type=\"None\" Name=\"None\" />\r\n";
+        s += t(6) + "<EnumLog Type=\"Started\" Name=\"Active\" IsTracked=\"true\" Marker=\"yara\" />\r\n";
+        s += t(6) + "<EnumLog Type=\"Completed\" Name=\"Done\" />\r\n";
+        s += t(6) + "<EnumLog Type=\"Canceled\" Name=\"Canceled\" />\r\n";
+        s += t(5) + "</Logs>\r\n";
+        s += t(4) + "</Objective>\r\n";
+    }
     // The warning promised, "Find <warn_name> and warn him off": IsOptional, tracked with
     // the marker on him from the promise until he has had it or the errand is over, with
     // the journal's log_warn as its Started line where one is written.
@@ -3162,7 +3297,7 @@ std::string suffix_leg(LegOut& leg, const std::string& sfx) {
     for (std::sregex_iterator it(leg.assets_a.begin(), leg.assets_a.end(), clue_re), end; it != end; ++it) {
         names.insert((*it)[1].str());
     }
-    std::vector<std::string> objectives = {"fetch", kReturnObjective, kOnwardObjective, kArrangedObjective, kHelperObjective, kCounselObjective, kAltObjective, kWarnObjective};
+    std::vector<std::string> objectives = {"fetch", kReturnObjective, kOnwardObjective, kArrangedObjective, kHelperObjective, kCounselObjective, kAltObjective, kYaraObjective, kWarnObjective};
     static const std::regex objective_re("<Objective TypeT=\"[^\"]*\" Name=\"([A-Za-z_0-9]+)\"");
     for (std::sregex_iterator it(leg.objectives.begin(), leg.objectives.end(), objective_re), end; it != end; ++it) {
         if (std::find(objectives.begin(), objectives.end(), (*it)[1].str()) == objectives.end()) {

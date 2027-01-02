@@ -61,6 +61,19 @@ const CustomItem kCustomItems[] = {
     {"ac5e3fab-7909-5f0f-b4d1-33c60b325d48", "moonshine_sealed_letter", "Sealed letter",
      "A letter under a family's seal, the wax unbroken. Whoever holds it holds the family.",
      "characters/assets/parchment_folded/parchment_folded.cdf", "letter_fancy", "0.1", "5"},
+    {kCharityParchmentClass, "moonshine_burnt_parchment", "Half-burnt Mass roll",
+     "A scorched strip of parchment pulled from Father Vincent's kitchen hearth. Dozens of names of "
+     "the dead are still legible beside the sums their families paid for Masses never said.",
+     "characters/assets/parchment_folded/parchment_folded.cdf", "letter_fancy", "0.1", "0"},
+    {kCharityDiceWonClass, "moonshine_dice_won_tok", "Dice token",
+     "Internal quest token.",
+     "manmade/common_tools/keys_lockpicks/key_a", "rutina_rustyAxe", "0", "0"},
+    {kCharityDiceLostClass, "moonshine_dice_lost_tok", "Dice token",
+     "Internal quest token.",
+     "manmade/common_tools/keys_lockpicks/key_a", "rutina_rustyAxe", "0", "0"},
+    {kCharityDiceLeftClass, "moonshine_dice_left_tok", "Dice token",
+     "Internal quest token.",
+     "manmade/common_tools/keys_lockpicks/key_a", "rutina_rustyAxe", "0", "0"},
     {kQaParcelClass, "moonshine_qa_parcel", "Wrapped parcel",
      "A tied bundle someone asked Henry to deliver as a small favour.",
      "manmade/common_furniture/sacks/sack_items/sack_items.cgf", "foodInSack", "0.5", "0"},
@@ -189,7 +202,12 @@ std::vector<const CustomItem*> custom_items_used(const std::vector<Quest>& quest
                 (q.has_inspect() && q.inspect_item == item.guid) ||
                 (q.has_stakeout() && !q.stakeout_chair.empty() &&
                  (std::string(kChairMarkClass) == item.guid || std::string(kCellarKeyClass) == item.guid ||
-                  std::string(kSilverBarClass) == item.guid))) {
+                  std::string(kSilverBarClass) == item.guid)) ||
+                (q.has_dice_debtor() &&
+                 (std::string(kCharityParchmentClass) == item.guid ||
+                  std::string(kCharityDiceWonClass) == item.guid ||
+                  std::string(kCharityDiceLostClass) == item.guid ||
+                  std::string(kCharityDiceLeftClass) == item.guid))) {
                 out.push_back(&item);
                 break;
             }

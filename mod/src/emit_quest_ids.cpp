@@ -806,6 +806,9 @@ std::string counsel_node(const std::string& quest_id) { return quest_node(quest_
 std::string alt_metarole(const std::string& quest_id) { return holder_metarole(quest_id) + "_ALT"; }
 std::string alt_role(const std::string& quest_id) { return alt_metarole(quest_id) + "_ROLE"; }
 std::string alt_node(const std::string& quest_id) { return quest_node(quest_id) + "_alt"; }
+std::string yara_metarole(const std::string& quest_id) { return holder_metarole(quest_id) + "_YARA"; }
+std::string yara_role(const std::string& quest_id) { return yara_metarole(quest_id) + "_ROLE"; }
+std::string yara_node(const std::string& quest_id) { return quest_node(quest_id) + "_yara"; }
 std::string clue_metarole(const std::string& quest_id, std::size_t index) {
     return holder_metarole(quest_id) + "_CLUEHOLDER" + std::to_string(index);
 }

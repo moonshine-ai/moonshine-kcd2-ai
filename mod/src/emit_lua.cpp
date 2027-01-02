@@ -1073,6 +1073,17 @@ std::string emit_conversation_lua(const std::string& modid,
                  lua_escape(alt_metarole(q.id)) + "\", altName = \"" + lua_escape(q.alt_name) +
                  "\", altPrice = " + std::to_string(q.alt_groschen);
         }
+        if (q.has_dice_debtor()) {
+            s += ", yara = \"" + lua_escape(q.yara_soul) + "\", yaraMeta = \"" +
+                 lua_escape(yara_metarole(q.id)) + "\", yaraName = \"" + lua_escape(q.yara_name) +
+                 "\", yaraTableVar = \"" + lua_escape(quest_flag_variable(modid, q.id, "yara_table")) +
+                 "\", yaraDirectVar = \"" + lua_escape(quest_flag_variable(modid, q.id, "yara_direct")) +
+                 "\", yaraWonVar = \"" + lua_escape(quest_flag_variable(modid, q.id, "yara_won")) +
+                 "\", charityParchment = \"" + std::string(kCharityParchmentClass) +
+                 "\", charityWonTok = \"" + std::string(kCharityDiceWonClass) +
+                 "\", charityLostTok = \"" + std::string(kCharityDiceLostClass) +
+                 "\", charityLeftTok = \"" + std::string(kCharityDiceLeftClass) + "\"";
+        }
         if (q.has_turn()) {
             // The turn to the man behind the asking (npcdb.hpp holder_turn): the global the
             // one asked's menu reads for his persuasion having failed (QuestStage raises

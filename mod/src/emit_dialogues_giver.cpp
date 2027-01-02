@@ -309,9 +309,12 @@ std::string emit_giver_dialogue(const std::string& modid,
         s += t(10) + "</Elements>\r\n";
         s += t(9) + "</Sequence>\r\n";
     } else {
+        const std::string charity_accept = quest.has_dice_debtor()
+                                               ? ("; Moonshine.CharityAccept('" + quest.id + "')")
+                                               : std::string();
         s += t(9) + "<Sequence EndType=\"" + std::string(has_accept_ft ? "GoTo\" GoToDecision=\"accept_ft_dec" : "EndDialogue") +
              "\" Name=\"accept\" ExitScript=\"Moonshine.QuestCommand('" +
-             quest.id + "', 'accept', true)\">\r\n";
+             quest.id + "', 'accept', true)" + charity_accept + "\">\r\n";
         s += t(10) + "<UiPrompt StringName=\"" + key("accept") + "\" Text=\"" + xml_escape(accept) + "\" />\r\n";
         s += t(10) + "<Triggers>\r\n" + t(11) + "<Port Name=\"accept\" />\r\n" + t(10) + "</Triggers>\r\n";
         s += t(10) + "<Elements>\r\n";
@@ -378,6 +381,113 @@ std::string emit_giver_dialogue(const std::string& modid,
     const bool plain_give = !plain_told && !quest.giver_give.empty();
     const std::string keepsake_guard =
         has_keepsake_turnin ? " AND gvar('" + xml_escape(v_keepsake) + "')!=1" : "";
+    if (quest.has_dice_debtor()) {
+        // Charity Begins at Home 3-way turn-in:
+        // 1) Hand over what was recovered (30 from Vincent, or 30 + Yara's 30 direct, or 80 + Yara's 30 direct)
+        // 2) Secretly top up from Henry's own purse to give her the full 120 groschen
+        // 3) Lie and pocket everything ("there was nothing left")
+        const std::string v_ydir = xml_escape(quest_flag_variable(modid, quest.id, "yara_direct"));
+        const std::string v_ywon = xml_escape(quest_flag_variable(modid, quest.id, "yara_won"));
+        const std::string t_partial_yara = !quest.giver_turnin_partial_yara.empty()
+                                               ? quest.giver_turnin_partial_yara
+                                               : std::string("Father Vincent only had thirty groschen left, and Dicer Yara promised to bring you thirty more himself.");
+        const std::string t_partial_yara_reply = !quest.giver_turnin_partial_yara_reply.empty()
+                                                     ? quest.giver_turnin_partial_yara_reply
+                                                     : std::string("Sixty groschen out of a hundred and twenty... Well, it will keep the wolf from my door this winter. God bless you, lad.");
+        const std::string t_won = !quest.giver_turnin_won.empty()
+                                      ? quest.giver_turnin_won
+                                      : std::string("I got thirty groschen from Father Vincent, and I won another fifty back from Dicer Yara at dice. Yara's bringing you thirty more himself.");
+        const std::string t_won_reply = !quest.giver_turnin_won_reply.empty()
+                                            ? quest.giver_turnin_won_reply
+                                            : std::string("Saints above, a hundred and ten groschen! I never dared hope to see the half of it again. Bless you, lad.");
+        const std::string t_topup = !quest.giver_turnin_topup.empty()
+                                        ? quest.giver_turnin_topup
+                                        : std::string("Here is your full hundred and twenty groschen, Constance. Every last coin.");
+        const std::string t_topup_reply = !quest.giver_turnin_topup_reply.empty()
+                                              ? quest.giver_turnin_topup_reply
+                                              : std::string("Every single groschen... All hundred and twenty! May the Virgin watch over you, lad, you've saved an old woman's life.");
+        const std::string t_topup_yara_reply = !quest.giver_turnin_topup_yara_reply.empty()
+                                                   ? quest.giver_turnin_topup_yara_reply
+                                                   : std::string("Ninety groschen, and thirty from Yara makes all hundred and twenty! Bless your kind heart, lad.");
+        const std::string t_lie = !quest.giver_turnin_lie.empty()
+                                      ? quest.giver_turnin_lie
+                                      : std::string("I'm sorry, Constance. The purse was empty. Father Vincent gambled every last groschen away.");
+        const std::string t_lie_reply = !quest.giver_turnin_lie_reply.empty()
+                                            ? quest.giver_turnin_lie_reply
+                                            : std::string("Empty? All my years of scrubbing, gone to the dice... God forgive him, for I never will.");
+        // 1a. Recovered 30 groschen (no Yara direct)
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+             xml_escape(v_turnin) + "')==1 AND gvar('" + v_ydir + "')!=1 AND gvar('" + v_ywon + "')!=1 AND " +
+             not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin\" ExitScript=\"Moonshine.CharityTurnIn('" +
+             quest.id + "', 'partial')\">\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("turnin") + "\" Text=\"" + xml_escape(turnin_prompt) + "\" />\r\n";
+        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
+        s += t(7) + "<Elements>\r\n";
+        s += line(8, "HENRY", "turnin", turnin_prompt);
+        s += line(8, role, "thanks", thanks);
+        s += t(7) + "</Elements>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+        // 1b. Recovered 30 groschen + Yara promised 30 direct (did not win dice)
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+             xml_escape(v_turnin) + "')==1 AND gvar('" + v_ydir + "')==1 AND gvar('" + v_ywon + "')!=1 AND " +
+             not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin_partial_yara\" ExitScript=\"Moonshine.CharityTurnIn('" +
+             quest.id + "', 'partial_yara')\">\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("turnin_partial_yara") + "\" Text=\"" + xml_escape(t_partial_yara) + "\" />\r\n";
+        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
+        s += t(7) + "<Elements>\r\n";
+        s += line(8, "HENRY", "turnin_partial_yara", t_partial_yara);
+        s += line(8, role, "turnin_partial_yara_reply", t_partial_yara_reply);
+        s += t(7) + "</Elements>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+        // 1c. Recovered 80 groschen (Vincent 30 + won Yara 50) + Yara direct 30
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+             xml_escape(v_turnin) + "')==1 AND gvar('" + v_ywon + "')==1 AND " +
+             not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin_won\" ExitScript=\"Moonshine.CharityTurnIn('" +
+             quest.id + "', 'won')\">\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("turnin_won") + "\" Text=\"" + xml_escape(t_won) + "\" />\r\n";
+        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
+        s += t(7) + "<Elements>\r\n";
+        s += line(8, "HENRY", "turnin_won", t_won);
+        s += line(8, role, "turnin_won_reply", t_won_reply);
+        s += t(7) + "</Elements>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+        // 2a. Secretly top up to full 120 groschen (no Yara direct -> Henry hands 120)
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+             xml_escape(v_turnin) + "')==1 AND gvar('" + v_ydir + "')!=1 AND GetActorMoney()[0] &gt;= 120 AND " +
+             not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin_topup\" ExitScript=\"Moonshine.CharityTurnIn('" +
+             quest.id + "', 'topup')\">\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("turnin_topup") + "\" Text=\"" + xml_escape(t_topup) + "\" />\r\n";
+        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
+        s += t(7) + "<Elements>\r\n";
+        s += line(8, "HENRY", "turnin_topup", t_topup);
+        s += line(8, role, "turnin_topup_reply", t_topup_reply);
+        s += t(7) + "</Elements>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+        // 2b. Secretly top up to full 120 groschen (with Yara direct 30 -> Henry hands 90)
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+             xml_escape(v_turnin) + "')==1 AND gvar('" + v_ydir + "')==1 AND GetActorMoney()[0] &gt;= 90 AND " +
+             not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin_topup_yara\" ExitScript=\"Moonshine.CharityTurnIn('" +
+             quest.id + "', 'topup_yara')\">\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("turnin_topup") + "\" Text=\"" + xml_escape(t_topup) + "\" />\r\n";
+        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
+        s += t(7) + "<Elements>\r\n";
+        s += line(8, "HENRY", "turnin_topup", t_topup);
+        s += line(8, role, "turnin_topup_yara_reply", t_topup_yara_reply);
+        s += t(7) + "</Elements>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+        // 3. Lie and keep all recovered coin
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+             xml_escape(v_turnin) + "')==1 AND " +
+             not_talking + "\" EndType=\"EndDialogue\" Name=\"turnin_lie\" ExitScript=\"Moonshine.CharityTurnIn('" +
+             quest.id + "', 'lie')\">\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("turnin_lie") + "\" Text=\"" + xml_escape(t_lie) + "\" />\r\n";
+        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
+        s += t(7) + "<Elements>\r\n";
+        s += line(8, "HENRY", "turnin_lie", t_lie);
+        s += line(8, role, "turnin_lie_reply", t_lie_reply);
+        s += t(7) + "</Elements>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+    } else {
     s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
          xml_escape(v_turnin) + "')==1" + keepsake_guard + " AND " + not_talking + "\" EndType=\"" +
          std::string(has_opinion ? "Decision" : (has_chained_plain ? "GoTo" : "EndDialogue")) + "\"" +
@@ -441,6 +551,7 @@ std::string emit_giver_dialogue(const std::string& modid,
         s += t(7) + "</Decision>\r\n";
     }
     s += t(6) + "</Sequence>\r\n";
+    }
     if (has_keepsake_turnin) {
         s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
              xml_escape(v_turnin) + "')==1 AND gvar('" + xml_escape(v_keepsake) + "')==1 AND " +
@@ -1405,6 +1516,44 @@ std::vector<std::pair<std::string, std::string>> giver_localization(const std::s
     }
     add("turnin", giver_default_turnin_prompt(quest));
     add("thanks", giver_default_thanks(quest));
+    if (quest.has_dice_debtor()) {
+        add("turnin_partial_yara",
+            !quest.giver_turnin_partial_yara.empty()
+                ? quest.giver_turnin_partial_yara
+                : "Father Vincent only had thirty groschen left, and Dicer Yara promised to bring you thirty more himself.");
+        add("turnin_partial_yara_reply",
+            !quest.giver_turnin_partial_yara_reply.empty()
+                ? quest.giver_turnin_partial_yara_reply
+                : "Sixty groschen out of a hundred and twenty... Well, it will keep the wolf from my door this winter. God bless you, lad.");
+        add("turnin_won",
+            !quest.giver_turnin_won.empty()
+                ? quest.giver_turnin_won
+                : "I got thirty groschen from Father Vincent, and I won another fifty back from Dicer Yara at dice. Yara's bringing you thirty more himself.");
+        add("turnin_won_reply",
+            !quest.giver_turnin_won_reply.empty()
+                ? quest.giver_turnin_won_reply
+                : "Saints above, a hundred and ten groschen! I never dared hope to see the half of it again. Bless you, lad.");
+        add("turnin_topup",
+            !quest.giver_turnin_topup.empty()
+                ? quest.giver_turnin_topup
+                : "Here is your full hundred and twenty groschen, Constance. Every last coin.");
+        add("turnin_topup_reply",
+            !quest.giver_turnin_topup_reply.empty()
+                ? quest.giver_turnin_topup_reply
+                : "Every single groschen... All hundred and twenty! May the Virgin watch over you, lad, you've saved an old woman's life.");
+        add("turnin_topup_yara_reply",
+            !quest.giver_turnin_topup_yara_reply.empty()
+                ? quest.giver_turnin_topup_yara_reply
+                : "Ninety groschen, and thirty from Yara makes all hundred and twenty! Bless your kind heart, lad.");
+        add("turnin_lie",
+            !quest.giver_turnin_lie.empty()
+                ? quest.giver_turnin_lie
+                : "I'm sorry, Constance. The purse was empty. Father Vincent gambled every last groschen away.");
+        add("turnin_lie_reply",
+            !quest.giver_turnin_lie_reply.empty()
+                ? quest.giver_turnin_lie_reply
+                : "Empty? All my years of scrubbing, gone to the dice... God forgive him, for I never will.");
+    }
     const bool has_opinion = !quest.giver_opinion_ask.empty() && !quest.giver_opinion_rows[0].empty();
     if (next_quest != nullptr && auto_next_offer.empty() && !has_opinion && !quest.giver_thanks_onward.empty()) {
         add("thanks_onward", quest.giver_thanks_onward);

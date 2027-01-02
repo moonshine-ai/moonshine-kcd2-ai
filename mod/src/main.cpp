@@ -641,6 +641,12 @@ int main(int argc, char** argv) {
                         loc_extras.push_back(std::move(row));
                     }
                 }
+                if (q.has_dice_debtor()) {
+                    add_dialogue_xml(level_dir + kcd2::yara_node(q.id) + ".xml", kcd2::emit_yara_dialogue(o.modid, q));
+                    for (auto& row : kcd2::yara_localization(o.modid, q)) {
+                        loc_extras.push_back(std::move(row));
+                    }
+                }
                 // And a seek's clue-holders (Plump as a Friar's neighbours), their native Talk rows.
                 if (!q.clues.empty()) {
                     for (std::size_t i = 1; i <= q.clues.size(); ++i) {

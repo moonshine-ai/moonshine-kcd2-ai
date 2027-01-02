@@ -163,6 +163,9 @@ std::string emit_metarole_table(const std::string& modid, const std::string& met
         if (q.has_alt()) {
             s += "\t\t<metarole metarole_name=\"" + alt_metarole(q.id) + "\" />\r\n";
         }
+        if (q.has_dice_debtor()) {
+            s += "\t\t<metarole metarole_name=\"" + yara_metarole(q.id) + "\" />\r\n";
+        }
         // And one for each of a seek's clue-holders (Plump as a Friar's neighbours).
         for (std::size_t i = 1; i <= q.clues.size(); ++i) {
             s += "\t\t<metarole metarole_name=\"" + clue_metarole(q.id, i) + "\" />\r\n";
@@ -239,6 +242,7 @@ std::string emit_role_table(const std::string& modid,
         if (q.has_helper()) triple(helper_role(q.id), helper_metarole(q.id));
         if (q.has_counsel()) triple(counsel_role(q.id), counsel_metarole(q.id));
         if (q.has_alt()) triple(alt_role(q.id), alt_metarole(q.id));
+        if (q.has_dice_debtor()) triple(yara_role(q.id), yara_metarole(q.id));
         for (std::size_t i = 1; i <= q.clues.size(); ++i) {
             triple(clue_role(q.id, i), clue_metarole(q.id, i));
         }
@@ -310,6 +314,7 @@ std::string emit_storm_roles(const std::string& modid,
         if (q.has_helper()) rule("helper", q.helper_soul, helper_role(q.id));
         if (q.has_counsel()) rule("counsel", q.counsel_soul, counsel_role(q.id));
         if (q.has_alt()) rule("alt", q.alt_soul, alt_role(q.id));
+        if (q.has_dice_debtor()) rule("yara", q.yara_soul, yara_role(q.id));
         for (std::size_t i = 1; i <= q.clues.size(); ++i) {
             rule("clue" + std::to_string(i), q.clues[i - 1].soul, clue_role(q.id, i));
         }
@@ -378,6 +383,10 @@ std::string emit_localization(
     s += row("ui_mn_wait_noises", "Wait for the noises");
     s += row("ui_mn_wait_evening", "Wait until midnight");
     s += row("ui_mn_wait_listening", "You wait, listening for any noise...");
+    s += row("ui_mn_talk_yara", "Talk to Dicer Yara");
+    s += row("ui_mn_charity_won", "You won 50 groschen for Constance! Loaned badge returned.");
+    s += row("ui_mn_charity_lost", "You lost the 25 groschen wager. Loaned badge returned.");
+    s += row("ui_mn_charity_refund", "Dice game cancelled. Wager and loaned badge returned.");
     s += row("ui_mn_wait_evening_msg", "You wait until midnight, listening for any noise...");
     s += row("ui_mn_andrew_watch", "You march Andrew upstairs and hand him over to the bailiff...");
     s += row("ui_mn_look_chalk", "Look at chalk marks");

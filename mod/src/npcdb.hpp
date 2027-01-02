@@ -167,6 +167,39 @@ struct Quest {
     std::string holder_probe2_reply;
     std::string holder_probe3;
     std::string holder_probe3_reply;
+    // Charity / dicer-debt follow-up at the holder (e.g. Father Vincent admitting Dicer Yara
+    // at the Hole in the Wall owes him 80 groschen after handing over 30 groschen church coin).
+    std::string holder_push_debt;
+    std::string holder_push_debt_reply;
+    std::string yara_soul;
+    std::string yara_name;
+    std::string yara_guid;
+    std::string yara_open;
+    std::string yara_outrage;
+    std::string yara_intimidate;
+    std::string yara_intimidate_reply;
+    std::string yara_constance;
+    std::string yara_constance_reply;
+    std::string yara_play_offer;
+    std::string yara_play_not_enough;
+    std::string yara_play_not_at_table;
+    std::string yara_play_start;
+    std::string yara_rematch;
+    std::string yara_leave;
+    std::string yara_leave_reply;
+    std::string giver_turnin_lie;
+    std::string giver_turnin_lie_reply;
+    std::string giver_turnin_partial_yara;
+    std::string giver_turnin_partial_yara_reply;
+    std::string giver_turnin_won;
+    std::string giver_turnin_won_reply;
+    std::string giver_turnin_topup;
+    std::string giver_turnin_topup_reply;
+    std::string giver_turnin_topup_yara_reply;
+    std::string log_vincent_debt;
+    std::string log_yara_won;
+    std::string log_yara_lost;
+    std::string log_completed_topup;
     std::string holder_persuade;      // Henry: the reasonable way (a persuade check)
     std::string holder_persuade_yes;  // holder: talked round
     std::string holder_persuade_no;   // holder: not moved
@@ -1341,6 +1374,10 @@ struct Quest {
     bool has_alt() const {
         return has_holder() && !alt_soul.empty() && !alt_guid.empty() && !alt_pay.empty() &&
                !alt_pay_yes.empty() && alt_groschen > 0;
+    }
+    bool has_dice_debtor() const {
+        return has_holder() && !yara_soul.empty() && !yara_guid.empty() &&
+               !yara_open.empty() && !yara_outrage.empty();
     }
     // The disputation: a holder who can be talked round, Henry's row and every stage
     // written (the loader throws on a stage half written), and the concession it ends on.

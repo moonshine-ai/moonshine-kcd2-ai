@@ -9747,4 +9747,60 @@ case("Audit mechanics: Matilda's pie buff clamps nourishment, StripNpcWeapons cl
     end
 end)
 
+case("Charity Begins at Home: burnt Mass roll, Vincent 30g, Yara gold-badge dice loan, and 3-way turn-in", function(E, M, check)
+    E.arrive()
+    local qid = "0ef0965edb4e"
+    local q = M.quests[qid]
+    check(q ~= nil and q.yara == "kkut_additive_man_62", "0ef0965edb4e has Dicer Yara wired")
+    local me = M.Player()
+    local money = ItemUtils.itemIDs.money
+    -- Ensure at least 100 groschen (1000 tenths) and track relative delta
+    me.inventory:CreateItem(money, 100, 1000)
+    local m0 = me.inventory:GetCountOfClass(money)
+
+    -- 1. Accept gives Henry the half-burnt Mass roll
+    M.QuestCommand(qid, "accept", true)
+    M.CharityAccept(qid)
+    check(me.inventory:GetCountOfClass(q.charityParchment) == 1, "CharityAccept puts burnt Mass roll in inventory")
+
+    -- 2. Confronting Father Vincent takes the roll and pays 30 groschen (+300 tenths)
+    M.CharityVincentHandover(qid, "persuaded")
+    check(me.inventory:GetCountOfClass(q.charityParchment) == 0, "Vincent handover removes burnt Mass roll")
+    check(me.inventory:GetCountOfClass(money) == m0 + 300, "Vincent hands over 30 groschen")
+
+    -- 3. Pushing Vincent opens Yara leg + DiceInteractor exposes Talk to Dicer Yara
+    M.CharityVincentDebt(qid)
+    local yara = E.soul("kkut_additive_man_62")
+    yara:SetWorldPos({ x = 3165.6, y = 483.2, z = 81.0 })
+    local board = { GetWorldPos = function() return { x = 3165.8, y = 483.4, z = 81.0 } end }
+    local diceOut = {}
+    M.AddDiceTalkAction(board, me, false, diceOut)
+    local hasTalkYara = false
+    for _, a in ipairs(diceOut) do
+        if a.fields and a.fields.hint == "@ui_mn_talk_yara" then hasTalkYara = true end
+    end
+    check(hasTalkYara, "DiceInteractor exposes secondary Talk to Dicer Yara prompt")
+
+    -- 4. Mentioning Constance softens Yara (30g direct) and starting dice deducts 25g + lends chosen gold badge
+    M.CharityYaraDirect(qid)
+    check(E.gvar(q.yaraDirectVar) == 1, "CharityYaraDirect sets yaraDirectVar global")
+    local badgeGuid = "b9d08c7e-94cf-48ea-a82e-6abdf8c48b33"
+    M.CharityStartDice(qid, 0, badgeGuid)
+    check(me.inventory:GetCountOfClass(money) == m0 + 50, "CharityStartDice deducts 25 groschen stake (+30 - 25 = +5)")
+    check(me.inventory:GetCountOfClass(badgeGuid) == 1, "CharityStartDice lends chosen gold badge")
+
+    -- 5. Winning the dice game via Skald result token reclaims the badge and pays 75g (25 stake back + 50 won)
+    me.inventory:CreateItem(q.charityWonTok, 100, 1)
+    M.WatchCharityDice({ x = 3165.6, y = 483.2, z = 81.0 })
+    check(me.inventory:GetCountOfClass(q.charityWonTok) == 0, "WatchCharityDice consumes won token")
+    check(me.inventory:GetCountOfClass(badgeGuid) == 0, "CharityDiceResult reclaims loaned gold badge")
+    check(me.inventory:GetCountOfClass(money) == m0 + 800, "winning dice pays 75 groschen (+5 + 75 = +80)")
+    check(E.gvar(q.yaraWonVar) == 1, "winning dice sets yaraWonVar global")
+
+    -- 6. Secretly topping up with Yara's 30 direct takes 90 groschen (+80 - 90 = -10, plus quest reward) and completes quest
+    M.CharityTurnIn(qid, "topup_yara")
+    check(me.inventory:GetCountOfClass(money) == m0 - 100 + (q.reward or 0) * 10, "topup_yara hands Constance 90 groschen (plus Yara's 30 = 120)")
+    check(M.state.quests[qid].done == true, "CharityTurnIn marks quest done")
+end)
+
 return { cases = cases, order = order }
