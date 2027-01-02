@@ -7541,8 +7541,7 @@ case("Switches: a new game has the named stories on and every other quest off, a
     local on = {
         "Forget Me Not", "Plump as a Friar", "In the Stocks", "Holy Jest",
         "Words Must Not Fail", "A Beggar's Heart", "A Bump in the Night",
-        "Hard Nut to Crack", "Charity Begins at Home", "The Beggar's Secret",
-        "Words at the Well", "Reap What You Sow",
+        "Hard Nut to Crack", "Charity Begins at Home",
     }
     for _, name in ipairs(on) do
         local id = byName(M, name)
@@ -7552,13 +7551,15 @@ case("Switches: a new game has the named stories on and every other quest off, a
     for _, name in ipairs({
         "Back on the Altar", "A Witness Before the Bailiff", "Letter of the Law",
         "Blind Pride", "Proof Against Her", "Digging in the Dark",
-        "Through the Back Door", "Hush Money", "A Cow in the Dark", "Mending the Flock",
     }) do
         local id = byName(M, name)
         check(id ~= nil and M.QuestOn(id), name .. " goes with its story")
     end
     -- Nothing else: Dirty Linen, and any scene linked only to what is off.
-    for _, name in ipairs({ "Dirty Linen", "A Mason's Due", "The Cursed Coat", "A Little Bird" }) do
+    for _, name in ipairs({
+        "Dirty Linen", "A Mason's Due", "The Cursed Coat", "A Little Bird",
+        "The Beggar's Secret", "Words at the Well", "Reap What You Sow",
+    }) do
         local id = byName(M, name)
         if id ~= nil then check(not M.QuestOn(id), name .. " is off") end
     end
