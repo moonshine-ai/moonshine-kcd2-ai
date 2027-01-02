@@ -335,10 +335,17 @@ def format_quest_packet_for_llm(
     } | {ab["name"] for ab in ctx.circle_absentees}
     for role, prof in ctx.cast_profiles.items():
         r_wins = prof.get("routines", [])
+        seen_r = set()
+        uniq_r = []
+        for w in r_wins:
+            key = (w['start_min'], w['end_min'], w['activity_family'], w.get('place_name') or '')
+            if key not in seen_r:
+                seen_r.add(key)
+                uniq_r.append(w)
         r_str = ", ".join(
             f"{w['start_min']//60:02d}:{w['start_min']%60:02d}-{w['end_min']//60:02d}:{w['end_min']%60:02d} {w['activity_family']}"
             + (f"@{w['place_name']}" if w.get("place_name") else "")
-            for w in r_wins[:6]
+            for w in uniq_r[:12]
         ) or "(no default routine rows)"
         bd = ctx.cast_bios.get(role)
         if bd is None:
