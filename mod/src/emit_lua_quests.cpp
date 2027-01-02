@@ -293,6 +293,11 @@ void append_lua_quests(std::string& s, const std::string& g, const std::string& 
     s += "\t\tend)\n";
     s += "\tend\n";
     s += "\tpcall(" + g + ".WatchArm, \"charity_dice\")\n";
+    s += "\t-- Smooth Scaleform fade curtain hiding the 1.5s table-cleaning and die-spawning transition\n";
+    s += "\tif " + g + ".CellarFade ~= nil and Script ~= nil and Script.SetTimer ~= nil then\n";
+    s += "\t\tpcall(" + g + ".CellarFade, true, 450, \"charity_dice_start\")\n";
+    s += "\t\tScript.SetTimer(2800, function() pcall(" + g + ".CellarFade, false, 500, \"charity_dice_ready\") end)\n";
+    s += "\tend\n";
     s += "\t" + g + ".Log(\"BRIDGE charity \" .. id .. \" started gold-badge dice subtype=\" .. tostring(subtype) .. \" guid=\" .. tostring(badgeGuid))\n";
     s += "end\n";
     s += "\n";

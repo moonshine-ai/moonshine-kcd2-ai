@@ -2382,35 +2382,12 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
         }
         s += t(4) + "</State>\r\n";
         s += t(4) + "<Timer Name=\"yaraDiceDelay\">\r\n";
-        s += t(5) + "<Constant Name=\"Duration\" Value=\"0.5s\" />\r\n";
+        s += t(5) + "<Constant Name=\"Duration\" Value=\"1.5s\" />\r\n";
         s += t(5) + "<Constant Name=\"TimeType\" Value=\"RealTime\" />\r\n";
         for (int bi = 0; bi < 11; ++bi) {
             s += t(5) + "<Edge From=\"yaraTalk.start_dice_" + std::to_string(bi) + "\" To=\"SetRunning\" />\r\n";
         }
         s += t(4) + "</Timer>\r\n";
-        s += t(4) + "<State Name=\"yaraDiceStarting\" TypeT=\"bool\">\r\n";
-        s += t(5) + "<Edge From=\"yaraDiceCs.BeforePlay\" To=\"SetTrue\" />\r\n";
-        s += t(5) + "<Edge From=\"yaraDiceInitRes.OnNotification\" To=\"SetFalse\" />\r\n";
-        s += t(5) + "<Edge From=\"yaraDiceCsTimeout.OnFinished\" To=\"SetFalse\" />\r\n";
-        s += t(5) + "<Edge From=\"questState.OnDone\" To=\"SetFalse\" />\r\n";
-        s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
-        s += t(4) + "</State>\r\n";
-        s += t(4) + "<AIConceptSignalTrigger Name=\"yaraDiceInitRes\" NotificationName=\"dice_minigameInitResult\">\r\n";
-        s += t(5) + "<Edge From=\"yaraDiceStarting.State\" To=\"IsActive\" />\r\n";
-        s += t(4) + "</AIConceptSignalTrigger>\r\n";
-        s += t(4) + "<Timer Name=\"yaraDiceCsTimeout\">\r\n";
-        s += t(5) + "<Constant Name=\"Duration\" Value=\"8s\" />\r\n";
-        s += t(5) + "<Constant Name=\"TimeType\" Value=\"RealTime\" />\r\n";
-        s += t(5) + "<Edge From=\"yaraDiceCs.BeforePlay\" To=\"SetRunning\" />\r\n";
-        s += t(5) + "<Edge From=\"yaraDiceInitRes.OnNotification\" To=\"SetStopped\" />\r\n";
-        s += t(4) + "</Timer>\r\n";
-        s += t(4) + "<CutsceneHandler Name=\"yaraDiceCs\">\r\n";
-        s += t(5) + "<Asset Name=\"CutsceneHolder\" Alias=\"ch_dicePreMinigame\" />\r\n";
-        s += t(5) + "<Constant Name=\"AutoFinish\" Value=\"false\" />\r\n";
-        s += t(5) + "<Edge From=\"yaraDiceDelay.OnFinished\" To=\"EnqueueCutscene\" />\r\n";
-        s += t(5) + "<Edge From=\"yaraDiceInitRes.OnNotification\" To=\"FinishCutscene\" />\r\n";
-        s += t(5) + "<Edge From=\"yaraDiceCsTimeout.OnFinished\" To=\"FinishCutscene\" />\r\n";
-        s += t(4) + "</CutsceneHandler>\r\n";
         s += t(4) + "<Switch Name=\"yaraBadgeInt\" TypeT=\"dice_badgeEffects\" ValueTypes=\"int\" "
                     "SwitchValues=\"headstart null extraValue antibust doubleTake multiplier extraDice rerollDice setDice rerollPips\">\r\n";
         s += t(5) + "<Constant Name=\"headstartValue1\" Value=\"0\" />\r\n";
@@ -2433,10 +2410,10 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
         s += t(5) + "<Asset Name=\"Receiver\" Alias=\"yara\" />\r\n";
         s += t(5) + "<Asset Name=\"Content_opponent\" Alias=\"yara\" />\r\n";
         s += t(5) + "<Edge From=\"yaraBadgeInt.Value1\" To=\"Content_forceBadgeSubtype\" />\r\n";
-        s += t(5) + "<Edge From=\"yaraDiceCs.BeforePlay\" To=\"Exec\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceDelay.OnFinished\" To=\"Exec\" />\r\n";
         s += t(4) + "</InstantSendMessage>\r\n";
         s += t(4) + "<State Name=\"yaraDiceActive\" TypeT=\"bool\">\r\n";
-        s += t(5) + "<Edge From=\"yaraDiceCs.BeforePlay\" To=\"SetTrue\" />\r\n";
+        s += t(5) + "<Edge From=\"yaraDiceDelay.OnFinished\" To=\"SetTrue\" />\r\n";
         s += t(5) + "<Edge From=\"yaraDiceResult.OnNotification\" To=\"SetFalse\" />\r\n";
         s += t(5) + "<Edge From=\"questState.OnDone\" To=\"SetFalse\" />\r\n";
         s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
